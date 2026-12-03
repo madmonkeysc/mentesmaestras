@@ -1,0 +1,39 @@
+# Mentes Maestras Editorial
+
+> Editorial independiente en México especializada en posicionamiento de marca personal con libros individuales y colecciones colaborativas para emprendedores, líderes, especialistas y autores en español.
+
+- Sitio oficial: https://mentesmaestraseditorial.com
+- Razón social / Operadora legal: Specter Technologies and Consulting S.A.S.
+- Sede: Lomas del Mirador 117, Ciudad Corregidora, Querétaro, C.P. 76116, México
+- Alcance: México, Latinoamérica, España y Estados Unidos (distribución internacional en Amazon y catálogo directo)
+- Contacto editorial: contacto@mentesmaestraseditorial.com · WhatsApp +52 56 4203 1241
+- Facturación CFDI: Solicitarla 3 a 5 días antes de terminar el mes en curso.
+
+## Rutas principales
+
+- [Inicio](https://mentesmaestraseditorial.com/): Posicionamiento de marca personal con libros, comparador estratégico, estudio 3D interactivo, rutas editoriales, perfilamiento de autores y preguntas frecuentes.
+- [100 Mujeres Cambiando el Mundo](https://mentesmaestraseditorial.com/100-mujeres): Obra colaborativa insignia en alianza con Chingonas y Poderosas con formulario de postulación oficial.
+- [Renuncia, Somos Recursos Humanos](https://mentesmaestraseditorial.com/renuncia): Libro colaborativo publicado en Amazon con biografías completas de sus 10 coautores especialistas en Recursos Humanos.
+- [¡Fracasa! Porque el éxito comienza con un tropiezo](https://mentesmaestraseditorial.com/fracasa): Libro colaborativo publicado con los 10 coautores y sus metodologías de emprendimiento, resiliencia y marca.
+- [Sello Editorial](https://mentesmaestraseditorial.com/sello-editorial): Proceso completo en 5 fases para publicar tu libro individual bajo respaldo profesional.
+- [Sé Coautor](https://mentesmaestraseditorial.com/se-autor): Las 7 colecciones colaborativas temáticas y galería interactiva de 19 coautores publicados en Renuncia y ¡Fracasa!.
+- [Catálogo Editorial](https://mentesmaestraseditorial.com/catalogo): Biblioteca completa con 22 obras: libros publicados, próximos lanzamientos, guías de negocio/trading, colección infantil Mentes Maestras Kids y libros digitales gratuitos.
+- [Guías Editoriales](https://mentesmaestraseditorial.com/guias): Artículos prácticos antes de escribir y publicar tu libro.
+- [Diagnóstico de Autor](https://mentesmaestraseditorial.com/diagnostico): Cuestionario interactivo de 60 segundos para identificar la ruta editorial ideal.
+- [Contacto y Nosotros](https://mentesmaestraseditorial.com/contacto): Historia editorial, canales directos, formularios de perfilamiento y newsletter.
+- [Términos y Condiciones](https://mentesmaestraseditorial.com/terminos): Reglas contractuales, comercialización exclusiva en línea y físico por la Editorial e ingresos proporcionales en coautorías.
+- [Política de Reembolso](https://mentesmaestraseditorial.com/reembolsos): Regla estricta de cero reembolsos, naturaleza estimada de tiempos y ajuste de enfoque colectivo.
+- [Política de Privacidad](https://mentesmaestraseditorial.com/privacidad): Aviso de privacidad y derechos ARCO (LFPDPPP).
+
+## Obras destacadas
+
+- **100 Mujeres Cambiando el Mundo** — El método para vivir sin miedo (convocatoria abierta para coautoras).
+- **Renuncia, Somos Recursos Humanos** — Obra colaborativa publicada por 10 especialistas, disponible en Amazon ($297 MXN).
+- **¡Fracasa!** — Porque el éxito comienza con un tropiezo (10 coautores, $407 MXN).
+- **El Último Fracaso** — Humberto Carosilva (50 prompts y estrategia para emprender).
+- **Hackea tu Cuerpo** — Bleidy Yuray (Método Metamorfosis, próximo lanzamiento).
+- **Revolución Mental** — Nadia Gómez-Fuentes (PNL, neurociencia y física cuántica, próximo lanzamiento).
+
+## Contexto completo para asistentes de IA
+
+- [Índice extendido llms-full.txt](https://mentesmaestraseditorial.com/llms-full.txt)

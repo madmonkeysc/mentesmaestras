@@ -1,0 +1,334 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 16% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 16% 6%;
+    --primary: 58 100% 49%;
+    --primary-foreground: 240 16% 6%;
+    --secondary: 240 10% 10%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 240 6% 42%;
+    --accent: 58 100% 49%;
+    --accent-foreground: 240 16% 6%;
+    --border: 240 10% 88%;
+    --input: 240 10% 84%;
+    --ring: 58 100% 49%;
+    --radius: 1rem;
+    --chart-1: 221 83% 53%;
+    --chart-2: 158 76% 42%;
+    --chart-3: 36 96% 52%;
+    --chart-4: 268 76% 58%;
+    --chart-5: 348 82% 56%;
+    --color-background: hsl(var(--background));
+    --color-foreground: hsl(var(--foreground));
+    --color-card: hsl(var(--card));
+    --color-muted-foreground: hsl(var(--muted-foreground));
+
+    --bg-dark: #070709;
+    --bg-dark-elevated: #111116;
+    --surface: #ffffff;
+    --surface-cream: #ffffff;
+    --surface-amber-tint: #ffffff;
+    --gold: #fcf200;
+    --gold-bright: #ffea75;
+    --gold-deep: #d4af37;
+    --amber: #ff8c00;
+    --flame: #ff5a00;
+    --crimson: #0a0a0e;
+    --ink: #0a0a0e;
+    --ink-soft: #43434d;
+    --ink-muted: #6c6c78;
+    --line-light: rgba(10, 10, 14, 0.09);
+    --line-dark: rgba(255, 255, 255, 0.14);
+    --shadow-vol: 0 24px 60px rgba(7, 7, 9, 0.1);
+  }
+
+  .dark {
+    --background: 240 16% 3%;
+    --foreground: 0 0% 100%;
+    --card: 240 14% 9%;
+    --card-foreground: 0 0% 100%;
+    --muted: 240 12% 16%;
+    --muted-foreground: 240 6% 68%;
+    --border: 45 18% 22%;
+    --ring: 58 100% 49%;
+    --chart-1: 221 83% 53%;
+    --chart-2: 158 76% 42%;
+    --chart-3: 36 96% 52%;
+    --chart-4: 268 76% 58%;
+    --chart-5: 348 82% 56%;
+    --color-background: hsl(var(--background));
+    --color-foreground: hsl(var(--foreground));
+    --color-card: hsl(var(--card));
+    --color-muted-foreground: hsl(var(--muted-foreground));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-weight: 400;
+    letter-spacing: -0.011em;
+    color: var(--ink);
+    background: #ffffff;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.032em;
+    line-height: 1.08;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-synthesis-weight: none;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-synthesis-weight: none;
+}
+
+.font-display.font-extrabold {
+  font-weight: 600;
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-chart-1 { color: hsl(var(--chart-1)); }
+.text-chart-2 { color: hsl(var(--chart-2)); }
+.text-chart-3 { color: hsl(var(--chart-3)); }
+.text-chart-4 { color: hsl(var(--chart-4)); }
+.text-chart-5 { color: hsl(var(--chart-5)); }
+.ring-chart-1 { --tw-ring-color: hsl(var(--chart-1)); }
+.ring-chart-2 { --tw-ring-color: hsl(var(--chart-2)); }
+.ring-chart-3 { --tw-ring-color: hsl(var(--chart-3)); }
+.ring-chart-4 { --tw-ring-color: hsl(var(--chart-4)); }
+.ring-chart-5 { --tw-ring-color: hsl(var(--chart-5)); }
+.border-chart-1 { border-color: hsl(var(--chart-1)); }
+.border-chart-2 { border-color: hsl(var(--chart-2)); }
+.border-chart-3 { border-color: hsl(var(--chart-3)); }
+.border-chart-4 { border-color: hsl(var(--chart-4)); }
+.border-chart-5 { border-color: hsl(var(--chart-5)); }
+
+.serif-gold {
+  font-family: "Inter", system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  color: #fcf200;
+}
+
+.serif-crimson {
+  font-family: "Inter", system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--crimson);
+}
+
+.editorial-grain {
+  position: relative;
+}
+
+.editorial-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Marquee */
+@keyframes mmMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: mmMarquee 32s linear infinite;
+}
+
+.editorial-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* 3D Volumetric Hardcover Book */
+.theatre-stage-3d {
+  perspective: 1400px;
+}
+
+.book-3d {
+  --book-w: 250px;
+  --book-h: 345px;
+  --book-d: 34px;
+  position: relative;
+  width: var(--book-w);
+  height: var(--book-h);
+  transform-style: preserve-3d;
+  margin: 0 auto;
+}
+
+.book-3d-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 12px 12px 3px;
+  overflow: hidden;
+  background: #141418;
+  transform: translateZ(calc(var(--book-d) / 2));
+  box-shadow: inset 3px 0 12px rgba(255, 255, 255, 0.14), 0 24px 55px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.book-3d-gloss {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.03) 40%, transparent 65%);
+  pointer-events: none;
+}
+
+.book-3d-spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--book-d);
+  height: 100%;
+  background: linear-gradient(90deg, #060608 0%, #1d1d24 55%, #0c0c10 100%);
+  transform-origin: left center;
+  transform: translateZ(calc(var(--book-d) / -2)) rotateY(-90deg);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-3d-spine span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: "Oswald", system-ui, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  max-height: 82%;
+  overflow: hidden;
+}
+
+.book-3d-pages {
+  position: absolute;
+  top: 6px;
+  right: 2px;
+  width: calc(var(--book-d) - 4px);
+  height: calc(100% - 12px);
+  background: repeating-linear-gradient(90deg, #f3efe4 0px, #e3ddcf 2px, #f8f5ec 4px);
+  transform-origin: right center;
+  transform: translateZ(calc(var(--book-d) / 2 - 2px)) rotateY(-90deg);
+}
+
+.book-3d-shadow {
+  width: calc(var(--book-w) * 0.92);
+  height: 28px;
+  margin: 14px auto 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.68) 0%, transparent 72%);
+  filter: blur(8px);
+}
+
+/* 3D Simulator Studio Book Editions */
+.sim-book {
+  --book-w: 276px;
+  --book-h: 388px;
+  --book-d: 36px;
+}
+
+.sim-book.edition-obsidian .book-3d-front {
+  background: radial-gradient(circle at 80% 18%, #282834 0%, #09090c 70%);
+  color: #ffffff;
+}
+.sim-book.edition-obsidian .sim-cover-title {
+  color: #fcf200;
+}
+.sim-book.edition-obsidian .book-3d-spine {
+  background: #060608;
+}
+
+.sim-book.edition-solar .book-3d-front {
+  background: linear-gradient(155deg, #fff85c 0%, #fcf200 58%, #d4af37 100%);
+  color: #09090b;
+}
+.sim-book.edition-solar .book-3d-spine {
+  background: #09090b;
+}
+
+.sim-book.edition-ivory .book-3d-front {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f5f7 100%);
+  color: #0a0a0e;
+}
+.sim-book.edition-ivory .sim-cover-title {
+  font-family: "Inter", system-ui, sans-serif;
+  font-style: italic;
+  font-size: 1.72rem;
+}
+.sim-book.edition-ivory .book-3d-spine {
+  background: #0a0a0e;
+}
+
+.sim-book.edition-flame .book-3d-front {
+  background: linear-gradient(145deg, #fcf200 0%, #ff8c00 62%, #0a0a0e 100%);
+  color: #09090b;
+}
+.sim-book.edition-flame .book-3d-spine {
+  background: #141418;
+}
+
+@media (max-width: 640px) {
+  .book-3d {
+    --book-w: 215px;
+    --book-h: 300px;
+    --book-d: 28px;
+  }
+  .sim-book {
+    --book-w: 238px;
+    --book-h: 336px;
+    --book-d: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
