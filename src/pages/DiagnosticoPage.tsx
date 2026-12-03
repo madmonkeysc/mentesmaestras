@@ -21,32 +21,23 @@ export function DiagnosticoPage() {
 
   return (
     <>
-      <section
-        data-character-pose="thinking"
-        data-character-theme="dark"
-        data-character-tip="Pensando..."
-        className="editorial-grain relative overflow-hidden border-b border-white/10 bg-[#070709] py-20 text-white sm:py-24"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(252,242,0,0.14),transparent_68%)] blur-3xl"
-        />
-        <div className="container relative z-10 mx-auto max-w-[1200px] px-5">
+      <section className="border-b border-white/[0.08] bg-[#0C0B0A] py-20 text-[#F3F1EC] sm:py-24">
+        <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
-            <nav className="mb-4 flex items-center gap-2 font-mono text-xs text-white/60" aria-label="Ruta de navegación">
+            <nav className="mb-4 flex items-center gap-2 font-mono text-xs text-[#ABA69D]" aria-label="Ruta de navegación">
               <Link to="/" className="hover:text-[#FCF200]">Inicio</Link>
               <span>/</span>
-              <span className="text-white">Diagnóstico de Autor</span>
+              <span className="text-[#F3F1EC]">Diagnóstico de Autor</span>
             </nav>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#FCF200]/30 bg-white/5 px-3.5 py-1.5 font-mono text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#FCF200]">
-              <span className="h-2 w-2 rounded-full bg-[#FCF200]" aria-hidden="true" />
-              Cuestionario Interactivo · 60 segundos
+            <span className="inline-flex items-center gap-2 font-mono text-xs text-[#FCF200]">
+              <span className="h-px w-5 bg-[#FCF200]" aria-hidden="true" />
+              Cuestionario interactivo · 60 segundos
             </span>
-            <h1 className="mt-5 max-w-3xl font-display text-[clamp(2rem,4.2vw,3.4rem)] font-extrabold leading-tight">
+            <h1 className="mt-4 max-w-3xl font-display text-[clamp(2rem,4.2vw,3.4rem)] font-medium leading-[1.08]">
               Descubre la ruta exacta para convertir tu experiencia en{" "}
-              <em className="serif-gold not-italic">libro</em>.
+              <span className="text-[#FCF200]">libro</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-base text-white/78">
+            <p className="mt-4 max-w-2xl text-base text-[#ABA69D]">
               Evaluamos tu objetivo de marca personal, tu avance actual de escritura, tu
               especialidad y tus tiempos para recomendarte el camino editorial más efectivo.
             </p>
@@ -54,40 +45,35 @@ export function DiagnosticoPage() {
         </div>
       </section>
 
-      <section
-        data-character-pose="magnifying"
-        data-character-theme="light"
-        data-character-tip="Pensando..."
-        className="bg-[#F7F7F9] py-16 text-[#0A0A0E] sm:py-20"
-      >
+      <section className="bg-[#F7F5F0] py-16 text-[#161513] sm:py-20">
         <div className="container mx-auto max-w-[1200px] px-5">
           <div className="grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr]">
             <ScrollReveal>
-              <aside className="rounded-3xl border border-white/10 bg-[#070709] p-7 text-white shadow-xl sm:p-8">
+              <aside className="rounded-2xl border border-white/[0.08] bg-[#171615] p-7 text-[#F3F1EC] sm:p-8">
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#FCF200]">
+                  <span className="font-mono text-xs text-[#FCF200]">
                     ¿Qué obtienes?
                   </span>
                   <img
                     src="/assets/img/sello-mm.png"
                     alt="Sello oficial de Mentes Maestras Editorial"
-                    className="h-12 w-12 object-contain"
+                    className="h-10 w-10 object-contain"
                   />
                 </div>
-                <h2 className="font-display text-2xl font-bold text-white">
+                <h2 className="font-display text-2xl font-medium text-[#F3F1EC]">
                   Tu hoja de ruta personalizada
                 </h2>
-                <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm text-white/80">
+                <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm text-[#ABA69D]">
                   <li>
-                    <strong className="text-white">Modalidad sugerida:</strong> Sello Editorial
+                    <strong className="font-medium text-[#F3F1EC]">Modalidad sugerida:</strong> Sello Editorial
                     Individual, Coautoría Estratégica o Incubación desde cero.
                   </li>
                   <li>
-                    <strong className="text-white">Colección afín:</strong> si eliges coautoría, te
+                    <strong className="font-medium text-[#F3F1EC]">Colección afín:</strong> si eliges coautoría, te
                     vinculamos con la ficha técnica PDF correspondiente.
                   </li>
                   <li>
-                    <strong className="text-white">Envío inmediato:</strong> tu resumen queda listo
+                    <strong className="font-medium text-[#F3F1EC]">Envío inmediato:</strong> tu resumen queda listo
                     para abrir conversación directa por WhatsApp sin repetir datos.
                   </li>
                 </ul>

@@ -24,20 +24,20 @@ export function BookDetailModal({ book, onClose }: BookDetailModalProps) {
             className="mx-auto w-44 rounded-xl border border-black/15 object-cover shadow-xl sm:w-full"
           />
           <div>
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#0A0A0E]">
+            <span className="font-mono text-xs font-medium text-[#736E66]">
               {book.categoryLabel} · {book.priceLabel}
             </span>
-            <h3 id="mm-modal-title" className="mt-1 font-display text-2xl font-extrabold text-[#0A0A0E]">
+            <h3 id="mm-modal-title" className="mt-1 font-display text-2xl font-medium text-[#161513]">
               {book.title}
             </h3>
             {book.author && (
-              <p className="mt-1 font-mono text-xs text-[#6C6C78]">Autor: {book.author}</p>
+              <p className="mt-1 font-mono text-xs text-[#736E66]">Autor: {book.author}</p>
             )}
-            <p className="mt-3 text-sm leading-relaxed text-[#43434D]">{book.summary}</p>
-            <h4 className="mt-4 font-display text-sm font-bold text-[#0A0A0E]">
-              Qué incluye y por qué leerlo:
+            <p className="mt-3 text-sm leading-relaxed text-[#55514B]">{book.summary}</p>
+            <h4 className="mt-4 font-sans text-sm font-medium text-[#161513]">
+              Qué incluye y por qué leerlo
             </h4>
-            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-[#43434D]">
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-[#55514B]">
               {book.highlights.map((h) => (
                 <li key={h}>{h}</li>
               ))}

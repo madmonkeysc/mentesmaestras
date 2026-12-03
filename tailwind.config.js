@@ -13,9 +13,9 @@ export default {
     extend: {
       colors: {
         obsidian: {
-          DEFAULT: "#070709",
-          elevated: "#111116",
-          soft: "#17171f",
+          DEFAULT: "#0C0B0A",
+          elevated: "#171615",
+          soft: "#1E1D1B",
         },
         gold: {
           DEFAULT: "#FFD000",
@@ -68,11 +68,11 @@ export default {
         },
       },
       fontFamily: {
-        display: ["'Inter'", "system-ui", "sans-serif"],
-        editorial: ["'Inter'", "system-ui", "sans-serif"],
-        condensed: ["'Oswald'", "system-ui", "sans-serif"],
+        display: ["'Newsreader'", "Georgia", "serif"],
+        editorial: ["'Newsreader'", "Georgia", "serif"],
+        condensed: ["'IBM Plex Mono'", "ui-monospace", "monospace"],
         sans: ["'Inter'", "system-ui", "sans-serif"],
-        mono: ["'Inter'", "system-ui", "sans-serif"],
+        mono: ["'IBM Plex Mono'", "ui-monospace", "monospace"],
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -5,25 +5,16 @@ import { CrowdCanvas } from "@/components/ui/skiper39";
 export interface CanvasCrowdHeroProps {
   children: React.ReactNode;
   className?: string;
-  characterPose?: string;
-  characterTheme?: "light" | "dark" | "yellow";
-  characterTip?: string;
 }
 
 export function CanvasCrowdHero({
   children,
   className,
-  characterPose = "writing",
-  characterTheme = "light",
-  characterTip = "Escribiendo...",
 }: CanvasCrowdHeroProps) {
   return (
     <section
-      data-character-pose={characterPose}
-      data-character-theme={characterTheme}
-      data-character-tip={characterTip}
       className={cn(
-        "relative overflow-hidden border-b border-black/10 bg-white text-[#0A0A0E]",
+        "relative overflow-hidden border-b border-black/[0.08] bg-white text-[#161513]",
         className,
       )}
     >

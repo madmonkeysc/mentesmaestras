@@ -21,20 +21,20 @@ import { TerminosPage } from "@/pages/TerminosPage";
 
 function NotFoundPage() {
   return (
-    <section className="bg-white py-24 text-[#0A0A0E]">
+    <section className="bg-white py-24 text-[#161513]">
       <div className="container mx-auto max-w-2xl px-5 text-center">
-        <span className="inline-block rounded-full border border-[#0A0A0E] bg-[#FCF200] px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#0A0A0E]">
+        <span className="inline-block rounded-md border border-black/[0.1] bg-[#FCF200] px-2.5 py-0.5 font-mono text-xs font-medium text-[#0C0B0A]">
           Error 404
         </span>
-        <h1 className="mt-4 font-display text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold leading-tight">
-          No encontramos esa página en el catálogo editorial.
+        <h1 className="mt-4 font-display text-[clamp(2rem,4.5vw,3.4rem)] font-medium leading-[1.08]">
+          No encontramos esa página en el catálogo editorial
         </h1>
-        <p className="mt-3 text-base text-[#43434D]">
+        <p className="mt-3 text-base text-[#55514B]">
           Puedes volver al inicio, explorar las obras publicadas o realizar tu diagnóstico de autor en
           60 segundos.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <MagneticButton to="/" variant="sheen">
+          <MagneticButton to="/" variant="gold">
             Volver al inicio →
           </MagneticButton>
           <MagneticButton to="/catalogo" variant="primary">

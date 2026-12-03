@@ -13,13 +13,13 @@ const SIM_EDITIONS: Array<{
   swatchStyle: string;
   logo: string;
 }> = [
-    { key: "obsidian", label: "Obsidiana & Oro", swatchStyle: "#09090c", logo: "/assets/img/logo-white.png" },
+    { key: "obsidian", label: "Obsidiana & Oro", swatchStyle: "#0c0b0a", logo: "/assets/img/logo-white.png" },
     { key: "solar", label: "Amarillo Disruptivo", swatchStyle: "#fcf200", logo: "/assets/img/logo-dark.png" },
-    { key: "ivory", label: "Blanco & Lomo Negro", swatchStyle: "#f4f5f7", logo: "/assets/img/logo-dark.png" },
+    { key: "ivory", label: "Blanco & Lomo Negro", swatchStyle: "#f7f5f0", logo: "/assets/img/logo-dark.png" },
     {
       key: "flame",
       label: "Ámbar Editorial",
-      swatchStyle: "linear-gradient(135deg,#0a0a0e,#fcf200)",
+      swatchStyle: "linear-gradient(135deg,#0c0b0a,#fcf200)",
       logo: "/assets/img/logo-dark.png",
     },
   ];
@@ -85,28 +85,20 @@ export function BookStudio3D() {
   return (
     <section
       id="simulador-libro"
-      data-character-pose="writing"
-      data-character-theme="dark"
-      data-character-tip="¡Diseña la portada de tu idea!"
-      className="editorial-grain relative overflow-hidden bg-[#070709] py-20 text-white"
+      className="relative overflow-hidden bg-[#0C0B0A] py-20 text-[#F3F1EC]"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(252,242,0,0.16),transparent_70%)] blur-3xl"
-      />
-
       <div className="container relative z-10 mx-auto max-w-[1200px] px-5">
         <ScrollReveal>
           <div className="mb-12 max-w-3xl">
-            <span className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#FCF200]">
-              <span className="h-px w-6 bg-[#FCF200]" aria-hidden="true" />
+            <span className="mb-3 inline-flex items-center gap-2.5 font-mono text-xs text-[#ABA69D]">
+              <span className="h-px w-5 bg-white/25" aria-hidden="true" />
               Experiencia interactiva · Estudio 3D
             </span>
-            <h2 className="font-display text-[clamp(1.95rem,3.8vw,3.1rem)] font-extrabold leading-tight">
-              Visualiza <span className="serif-gold">tu propio libro</span> antes de escribir la
-              primera página.
+            <h2 className="font-display text-[clamp(1.95rem,3.8vw,3.1rem)] font-medium leading-[1.08]">
+              Visualiza <span className="text-[#FCF200]">tu propio libro</span> antes de escribir la
+              primera página
             </h2>
-            <p className="mt-3 text-base text-white/75">
+            <p className="mt-3 text-base text-[#ABA69D]">
               Escribe tu nombre, el título tentativo de tu obra y elige un acabado editorial. Mueve
               el cursor sobre el ejemplar 3D para sentir cómo luciría tu legado publicado.
             </p>
@@ -115,10 +107,10 @@ export function BookStudio3D() {
 
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <ScrollReveal>
-            <div className="rounded-3xl border border-white/15 bg-[#111116]/90 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#171615] p-6 sm:p-8">
               <div className="space-y-4">
                 <div>
-                  <label htmlFor="sim-author" className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-white/70">
+                  <label htmlFor="sim-author" className="mb-1.5 block font-mono text-xs text-[#ABA69D]">
                     Tu nombre de autor
                   </label>
                   <input
@@ -128,12 +120,12 @@ export function BookStudio3D() {
                     placeholder="Ej. Sofía Martínez"
                     value={author}
                     onChange={(e) => setAuthor(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#FCF200] focus:outline-none"
+                    className="h-11 w-full rounded-lg border border-white/[0.1] bg-[#0C0B0A] px-3.5 text-sm text-[#F3F1EC] placeholder:text-[#7D7870] focus:border-[#FCF200] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="sim-title" className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-white/70">
+                  <label htmlFor="sim-title" className="mb-1.5 block font-mono text-xs text-[#ABA69D]">
                     Título tentativo de tu libro
                   </label>
                   <input
@@ -143,12 +135,12 @@ export function BookStudio3D() {
                     placeholder="Ej. El Método que Transforma Equipos"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#FCF200] focus:outline-none"
+                    className="h-11 w-full rounded-lg border border-white/[0.1] bg-[#0C0B0A] px-3.5 text-sm text-[#F3F1EC] placeholder:text-[#7D7870] focus:border-[#FCF200] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="sim-subtitle" className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-white/70">
+                  <label htmlFor="sim-subtitle" className="mb-1.5 block font-mono text-xs text-[#ABA69D]">
                     Subtítulo o promesa central
                   </label>
                   <input
@@ -158,12 +150,12 @@ export function BookStudio3D() {
                     placeholder="Ej. Guía práctica para convertir experiencia en autoridad"
                     value={subtitle}
                     onChange={(e) => setSubtitle(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#FCF200] focus:outline-none"
+                    className="h-11 w-full rounded-lg border border-white/[0.1] bg-[#0C0B0A] px-3.5 text-sm text-[#F3F1EC] placeholder:text-[#7D7870] focus:border-[#FCF200] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <span className="mb-2 block font-mono text-xs uppercase tracking-wider text-white/70">
+                  <span className="mb-2 block font-mono text-xs text-[#ABA69D]">
                     Elige la edición del Sello Editorial
                   </span>
                   <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Estilo de edición del libro 3D">
@@ -175,13 +167,13 @@ export function BookStudio3D() {
                           type="button"
                           aria-pressed={active}
                           onClick={() => setEdition(item.key)}
-                          className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-all ${active
-                            ? "border-[#FCF200] bg-[#FCF200]/15 text-white shadow-[0_0_20px_rgba(252,242,0,0.18)]"
-                            : "border-white/15 bg-white/5 text-white/75 hover:border-white/35 hover:text-white"
+                          className={`flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-left text-xs font-medium transition-colors duration-150 ${active
+                            ? "border-[#FCF200] bg-white/[0.08] text-[#F3F1EC]"
+                            : "border-white/[0.08] bg-[#0C0B0A] text-[#ABA69D] hover:border-white/[0.2] hover:text-[#F3F1EC]"
                             }`}
                         >
                           <span
-                            className="h-4 w-4 shrink-0 rounded-full border border-white/30"
+                            className="h-4 w-4 shrink-0 rounded border border-white/25"
                             style={{ background: item.swatchStyle }}
                           />
                           <span>{item.label}</span>
@@ -193,7 +185,7 @@ export function BookStudio3D() {
               </div>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <MagneticButton variant="sheen" onClick={handleToQuiz}>
+                <MagneticButton variant="gold" onClick={handleToQuiz}>
                   Hacer realidad este libro →
                 </MagneticButton>
                 <MagneticButton
@@ -234,14 +226,14 @@ export function BookStudio3D() {
                     />
                   </div>
                   <div className="my-auto">
-                    <div className="sim-cover-title font-display text-2xl font-extrabold leading-[1.08] tracking-tight break-words">
+                    <div className="sim-cover-title font-display text-2xl font-medium leading-[1.08] tracking-tight break-words">
                       {resolvedTitle}
                     </div>
                     <p className="mt-2.5 text-xs leading-relaxed opacity-85 break-words">
                       {resolvedSub}
                     </p>
                   </div>
-                  <div className="border-t border-current pt-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] opacity-90">
+                  <div className="border-t border-current pt-3 font-mono text-xs opacity-90">
                     {resolvedAuthor}
                   </div>
                 </div>
@@ -253,7 +245,7 @@ export function BookStudio3D() {
               <div className="book-3d-pages" aria-hidden="true" />
             </motion.div>
             <div className="book-3d-shadow" aria-hidden="true" />
-            <span className="mt-3 font-mono text-[0.72rem] text-white/55">
+            <span className="mt-3 font-mono text-xs text-[#7D7870]">
               Vista previa 3D interactiva en vivo
             </span>
           </div>

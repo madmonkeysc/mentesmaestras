@@ -165,54 +165,54 @@ export function AuthorProfileForm({
     return (
       <div
         className={cn(
-          "rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-8",
+          "rounded-2xl border border-black/[0.08] bg-white p-6 sm:p-8",
           className
         )}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-4">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#0A0A0E] bg-[#FCF200] px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#0A0A0E]">
-            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.08] pb-4">
+          <span className="inline-flex items-center gap-2 rounded-md border border-black/[0.1] bg-[#FCF200] px-3 py-1 font-mono text-xs font-medium text-[#0C0B0A]">
+            <Check className="h-3.5 w-3.5 stroke-[1.5]" aria-hidden="true" />
             {detected.title}
           </span>
           <button
             type="button"
             onClick={() => setSubmitted(false)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0E]/25 px-3 py-1.5 text-xs font-bold text-[#0A0A0E] transition-colors hover:border-[#0A0A0E]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.14] px-3 text-xs font-medium text-[#161513] transition-colors duration-150 hover:border-black/[0.28]"
           >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <RotateCcw className="h-3.5 w-3.5 stroke-[1.5]" aria-hidden="true" />
             Editar respuestas
           </button>
         </div>
 
-        <h3 className="mt-5 font-display text-2xl font-extrabold text-[#0A0A0E]">
-          ¡Perfil listo, {fullName.trim()}!
+        <h3 className="mt-5 font-display text-2xl font-medium text-[#161513]">
+          Perfil listo, {fullName.trim()}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#43434D]">{detected.note}</p>
+        <p className="mt-2 text-sm leading-relaxed text-[#55514B]">{detected.note}</p>
 
-        <dl className="mt-5 grid gap-3 rounded-2xl border border-[#0A0A0E]/15 bg-white p-4 text-xs sm:grid-cols-2 sm:text-sm">
+        <dl className="mt-5 grid gap-3 rounded-xl border border-black/[0.08] bg-[#F7F5F0] p-4 text-xs sm:grid-cols-2 sm:text-sm">
           <div>
-            <dt className="font-mono text-[0.65rem] uppercase tracking-wider text-[#6C6C78]">
+            <dt className="font-mono text-xs text-[#736E66]">
               Etapa actual
             </dt>
-            <dd className="mt-0.5 font-bold text-[#0A0A0E]">{stage}</dd>
+            <dd className="mt-0.5 font-medium text-[#161513]">{stage}</dd>
           </div>
           <div>
-            <dt className="font-mono text-[0.65rem] uppercase tracking-wider text-[#6C6C78]">
+            <dt className="font-mono text-xs text-[#736E66]">
               Ruta sugerida
             </dt>
-            <dd className="mt-0.5 font-bold text-[#0A0A0E]">{routePreference}</dd>
+            <dd className="mt-0.5 font-medium text-[#161513]">{routePreference}</dd>
           </div>
           <div>
-            <dt className="font-mono text-[0.65rem] uppercase tracking-wider text-[#6C6C78]">
+            <dt className="font-mono text-xs text-[#736E66]">
               Especialidad
             </dt>
-            <dd className="mt-0.5 font-bold text-[#0A0A0E]">{specialty.trim()}</dd>
+            <dd className="mt-0.5 font-medium text-[#161513]">{specialty.trim()}</dd>
           </div>
           <div>
-            <dt className="font-mono text-[0.65rem] uppercase tracking-wider text-[#6C6C78]">
+            <dt className="font-mono text-xs text-[#736E66]">
               Objetivo clave
             </dt>
-            <dd className="mt-0.5 font-bold text-[#0A0A0E]">{goal}</dd>
+            <dd className="mt-0.5 font-medium text-[#161513]">{goal}</dd>
           </div>
         </dl>
 
@@ -221,22 +221,22 @@ export function AuthorProfileForm({
             href={waLink(summaryMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            variant="sheen"
+            variant="gold"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <MessageCircle className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
             Enviar mi perfil por WhatsApp editorial →
           </MagneticButton>
           <MagneticButton href={mailtoHref} variant="primary">
-            <Mail className="h-4 w-4" aria-hidden="true" />
+            <Mail className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
             Enviar por correo
           </MagneticButton>
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-2 rounded-full border border-[#0A0A0E] bg-white px-4 py-2.5 text-xs font-bold text-[#0A0A0E] transition-colors hover:bg-[#FCF200]"
+            className="inline-flex h-11 items-center gap-2 rounded-lg border border-black/[0.14] bg-white px-4 text-xs font-medium text-[#161513] transition-colors duration-150 hover:bg-[#FCF200]"
           >
-            {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-            {copied ? "¡Perfil copiado!" : "Copiar perfil"}
+            {copied ? <Check className="h-4 w-4 stroke-[1.5]" /> : <Copy className="h-4 w-4 stroke-[1.5]" />}
+            {copied ? "Perfil copiado" : "Copiar perfil"}
           </button>
         </div>
       </div>
@@ -248,22 +248,22 @@ export function AuthorProfileForm({
       onSubmit={handleSubmit}
       noValidate
       className={cn(
-        "rounded-3xl border border-black/10 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-[0_20px_50px_rgba(7,7,9,0.07)] sm:p-8",
+        "rounded-2xl border border-black/[0.08] bg-white p-6 sm:p-8",
         className
       )}
     >
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-4">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.08] pb-4">
         <div>
-          <span className="font-condensed text-xs font-semibold uppercase tracking-[0.2em] text-[#0A0A0E]">
+          <span className="font-mono text-xs font-medium text-[#736E66]">
             Perfilamiento editorial · Autores nuevos
           </span>
-          <h3 className="mt-1 font-display text-2xl font-extrabold text-[#0A0A0E]">
+          <h3 className="mt-1 font-display text-2xl font-medium text-[#161513]">
             Cuéntanos qué quieres escribir y en qué etapa estás
           </h3>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-[#F7F7F9] px-3 py-1 font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[#0A0A0E]">
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-black/[0.08] bg-[#F7F5F0] px-2.5 py-1 font-mono text-xs text-[#55514B]">
           <span
-            className="h-1.5 w-1.5 rounded-full bg-[#FCF200] ring-1 ring-[#0A0A0E]/20"
+            className="h-1.5 w-1.5 rounded-full bg-[#16A34A]"
             aria-hidden="true"
           />
           Evaluación directa
@@ -272,7 +272,7 @@ export function AuthorProfileForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="ap-name" className="mb-1.5 block text-xs font-bold text-[#0A0A0E]">
+          <label htmlFor="ap-name" className="mb-1.5 block text-xs font-medium text-[#161513]">
             Nombre completo *
           </label>
           <input
@@ -282,12 +282,12 @@ export function AuthorProfileForm({
             placeholder="Ej. Roberto Méndez"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="w-full rounded-xl border border-black/15 bg-[#F7F7F9] px-3.5 py-2.5 text-sm text-[#0A0A0E] placeholder:text-[#6C6C78] transition-colors focus:border-[#0A0A0E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FCF200]/60"
+            className="h-11 w-full rounded-lg border border-black/[0.12] bg-[#F7F5F0] px-3.5 text-sm text-[#161513] placeholder:text-[#736E66] transition-colors duration-150 focus:border-[#161513] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="ap-email" className="mb-1.5 block text-xs font-bold text-[#0A0A0E]">
+          <label htmlFor="ap-email" className="mb-1.5 block text-xs font-medium text-[#161513]">
             Correo electrónico *
           </label>
           <input
@@ -297,12 +297,12 @@ export function AuthorProfileForm({
             placeholder="tu@correo.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-xl border border-black/15 bg-[#F7F7F9] px-3.5 py-2.5 text-sm text-[#0A0A0E] placeholder:text-[#6C6C78] transition-colors focus:border-[#0A0A0E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FCF200]/60"
+            className="h-11 w-full rounded-lg border border-black/[0.12] bg-[#F7F5F0] px-3.5 text-sm text-[#161513] placeholder:text-[#736E66] transition-colors duration-150 focus:border-[#161513] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="ap-wa" className="mb-1.5 block text-xs font-bold text-[#0A0A0E]">
+          <label htmlFor="ap-wa" className="mb-1.5 block text-xs font-medium text-[#161513]">
             WhatsApp *
           </label>
           <input
@@ -312,12 +312,12 @@ export function AuthorProfileForm({
             placeholder="+52 55 0000 0000"
             value={whatsapp}
             onChange={(e) => setWhatsapp(e.target.value)}
-            className="w-full rounded-xl border border-black/15 bg-[#F7F7F9] px-3.5 py-2.5 text-sm text-[#0A0A0E] placeholder:text-[#6C6C78] transition-colors focus:border-[#0A0A0E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FCF200]/60"
+            className="h-11 w-full rounded-lg border border-black/[0.12] bg-[#F7F5F0] px-3.5 text-sm text-[#161513] placeholder:text-[#736E66] transition-colors duration-150 focus:border-[#161513] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="ap-city" className="mb-1.5 block text-xs font-bold text-[#0A0A0E]">
+          <label htmlFor="ap-city" className="mb-1.5 block text-xs font-medium text-[#161513]">
             Ciudad y país
           </label>
           <input
@@ -326,28 +326,28 @@ export function AuthorProfileForm({
             placeholder="Ej. Ciudad de México, México"
             value={cityCountry}
             onChange={(e) => setCityCountry(e.target.value)}
-            className="w-full rounded-xl border border-black/15 bg-[#F7F7F9] px-3.5 py-2.5 text-sm text-[#0A0A0E] placeholder:text-[#6C6C78] transition-colors focus:border-[#0A0A0E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FCF200]/60"
+            className="h-11 w-full rounded-lg border border-black/[0.12] bg-[#F7F5F0] px-3.5 text-sm text-[#161513] placeholder:text-[#736E66] transition-colors duration-150 focus:border-[#161513] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="ap-specialty" className="mb-1.5 block text-xs font-bold text-[#0A0A0E]">
+          <label htmlFor="ap-specialty" className="mb-1.5 block text-xs font-medium text-[#161513]">
             Especialidad, profesión o industria *
           </label>
           <input
             id="ap-specialty"
             type="text"
             required
-            placeholder="Ej. Consultoría B2B, Recursos Humanos, Finanzas, Bienestar..."
+            placeholder="Ej. Consultoría B2B, Recursos Humanos, Finanzas, Bienestar"
             value={specialty}
             onChange={(e) => setSpecialty(e.target.value)}
-            className="w-full rounded-xl border border-black/15 bg-[#F7F7F9] px-3.5 py-2.5 text-sm text-[#0A0A0E] placeholder:text-[#6C6C78] transition-colors focus:border-[#0A0A0E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FCF200]/60"
+            className="h-11 w-full rounded-lg border border-black/[0.12] bg-[#F7F5F0] px-3.5 text-sm text-[#161513] placeholder:text-[#736E66] transition-colors duration-150 focus:border-[#161513] focus:bg-white focus:outline-none"
           />
         </div>
 
         {/* Etapa actual */}
         <div className="sm:col-span-2">
-          <span className="mb-2 block text-xs font-bold text-[#0A0A0E]">
+          <span className="mb-2 block text-xs font-medium text-[#161513]">
             1. ¿En qué etapa está tu manuscrito o proyecto? *
           </span>
           <div className="grid gap-2.5 sm:grid-cols-2">
@@ -360,16 +360,16 @@ export function AuthorProfileForm({
                   aria-pressed={active}
                   onClick={() => setStage(opt.value)}
                   className={cn(
-                    "rounded-2xl border p-3.5 text-left transition-all",
+                    "rounded-xl border p-3.5 text-left transition-colors duration-150",
                     active
-                      ? "border-[#0A0A0E] bg-[#FCF200]/25 ring-2 ring-[#FCF200]"
-                      : "border-black/15 bg-[#F7F7F9] hover:border-[#0A0A0E] hover:bg-white"
+                      ? "border-[#161513] bg-[#FCF200]/20"
+                      : "border-black/[0.1] bg-[#F7F5F0] hover:border-black/[0.24] hover:bg-white"
                   )}
                 >
-                  <strong className="block font-display text-sm font-bold text-[#0A0A0E]">
+                  <strong className="block font-sans text-sm font-medium text-[#161513]">
                     {opt.value}
                   </strong>
-                  <span className="mt-0.5 block text-xs text-[#43434D]">{opt.desc}</span>
+                  <span className="mt-0.5 block text-xs text-[#55514B]">{opt.desc}</span>
                 </button>
               );
             })}
@@ -378,7 +378,7 @@ export function AuthorProfileForm({
 
         {/* Ruta preferida */}
         <div className="sm:col-span-2">
-          <span className="mb-2 block text-xs font-bold text-[#0A0A0E]">
+          <span className="mb-2 block text-xs font-medium text-[#161513]">
             2. ¿Cómo te imaginas publicando? *
           </span>
           <div className="flex flex-wrap gap-2">
@@ -391,10 +391,10 @@ export function AuthorProfileForm({
                   aria-pressed={active}
                   onClick={() => setRoutePreference(opt)}
                   className={cn(
-                    "rounded-full border px-4 py-2 text-xs font-bold transition-colors",
+                    "h-9 rounded-lg border px-4 text-xs font-medium transition-colors duration-150",
                     active
-                      ? "border-[#0A0A0E] bg-[#0A0A0E] text-[#FCF200]"
-                      : "border-black/15 bg-[#F7F7F9] text-[#0A0A0E] hover:border-[#0A0A0E] hover:bg-white"
+                      ? "border-[#161513] bg-[#161513] text-[#FCF200]"
+                      : "border-black/[0.1] bg-[#F7F5F0] text-[#161513] hover:border-black/[0.24] hover:bg-white"
                   )}
                 >
                   {opt}
@@ -406,7 +406,7 @@ export function AuthorProfileForm({
 
         {/* Objetivo principal */}
         <div className="sm:col-span-2">
-          <span className="mb-2 block text-xs font-bold text-[#0A0A0E]">
+          <span className="mb-2 block text-xs font-medium text-[#161513]">
             3. ¿Qué objetivo quieres impulsar con tu libro? *
           </span>
           <div className="flex flex-wrap gap-2">
@@ -419,10 +419,10 @@ export function AuthorProfileForm({
                   aria-pressed={active}
                   onClick={() => setGoal(opt)}
                   className={cn(
-                    "rounded-full border px-4 py-2 text-xs font-bold transition-colors",
+                    "h-9 rounded-lg border px-4 text-xs font-medium transition-colors duration-150",
                     active
-                      ? "border-[#0A0A0E] bg-[#FCF200] text-[#0A0A0E]"
-                      : "border-black/15 bg-[#F7F7F9] text-[#0A0A0E] hover:border-[#0A0A0E] hover:bg-white"
+                      ? "border-[#161513] bg-[#FCF200] text-[#0C0B0A]"
+                      : "border-black/[0.1] bg-[#F7F5F0] text-[#161513] hover:border-black/[0.24] hover:bg-white"
                   )}
                 >
                   {opt}
@@ -434,40 +434,40 @@ export function AuthorProfileForm({
 
         {/* Tema / Idea */}
         <div className="sm:col-span-2">
-          <label htmlFor="ap-idea" className="mb-1.5 block text-xs font-bold text-[#0A0A0E]">
+          <label htmlFor="ap-idea" className="mb-1.5 block text-xs font-medium text-[#161513]">
             ¿Qué tema, metodología o historia quieres escribir? *
           </label>
           <textarea
             id="ap-idea"
             rows={3}
             required
-            placeholder="Cuéntanos en pocas líneas la idea central de tu libro y a qué lector quieres llegar..."
+            placeholder="Cuéntanos en pocas líneas la idea central de tu libro y a qué lector quieres llegar"
             value={bookIdea}
             onChange={(e) => setBookIdea(e.target.value)}
-            className="w-full rounded-xl border border-black/15 bg-[#F7F7F9] px-3.5 py-2.5 text-sm text-[#0A0A0E] placeholder:text-[#6C6C78] transition-colors focus:border-[#0A0A0E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FCF200]/60"
+            className="w-full rounded-lg border border-black/[0.12] bg-[#F7F5F0] px-3.5 py-2.5 text-sm text-[#161513] placeholder:text-[#736E66] transition-colors duration-150 focus:border-[#161513] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label className="flex cursor-pointer items-start gap-2.5 text-xs text-[#43434D]">
+          <label className="flex cursor-pointer items-start gap-2.5 text-xs text-[#55514B]">
             <input
               type="checkbox"
               checked={privacy}
               onChange={(e) => setPrivacy(e.target.checked)}
               required
-              className="mt-0.5 h-4 w-4 accent-[#0A0A0E]"
+              className="mt-0.5 h-4 w-4 accent-[#161513]"
             />
             <span>
               Acepto los{" "}
-              <Link to="/terminos" className="font-semibold text-[#0A0A0E] underline">
+              <Link to="/terminos" className="font-medium text-[#161513] underline">
                 Términos y Condiciones
               </Link>
               , la{" "}
-              <Link to="/reembolsos" className="font-semibold text-[#0A0A0E] underline">
+              <Link to="/reembolsos" className="font-medium text-[#161513] underline">
                 Política de Reembolso
               </Link>{" "}
               y la{" "}
-              <Link to="/privacidad" className="font-semibold text-[#0A0A0E] underline">
+              <Link to="/privacidad" className="font-medium text-[#161513] underline">
                 Política de Privacidad
               </Link>{" "}
               de Mentes Maestras Editorial.
@@ -480,14 +480,14 @@ export function AuthorProfileForm({
         <p
           role="status"
           aria-live="polite"
-          className="mt-4 rounded-xl border border-[#0A0A0E] bg-[#FCF200]/25 px-3.5 py-2.5 text-xs font-bold text-[#0A0A0E]"
+          className="mt-4 rounded-lg border border-[#DC2626]/30 bg-[#DC2626]/5 px-3.5 py-2.5 text-xs font-medium text-[#DC2626]"
         >
           {error}
         </p>
       )}
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-5">
-        <span className="text-xs text-[#6C6C78]">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.08] pt-5">
+        <span className="text-xs text-[#736E66]">
           Al enviar generamos tu ficha de autor para WhatsApp o correo.
         </span>
         <MagneticButton type="submit" variant="gold">

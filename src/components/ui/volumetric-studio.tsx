@@ -231,10 +231,10 @@ function Room({
           >
             {/* Dispersión atmosférica externa */}
             <div
-              className="absolute inset-x-0 top-0 h-full blur-2xl"
+              className="absolute inset-x-0 top-0 h-full opacity-80"
               style={{
                 clipPath: "polygon(44% 0%, 56% 0%, 96% 100%, 4% 100%)",
-                background: `linear-gradient(to bottom, rgba(${lightColor},0.22) 0%, rgba(${lightColor},0.09) 44%, rgba(${lightColor},0.03) 76%, transparent 100%)`,
+                background: `linear-gradient(to bottom, rgba(${lightColor},0.18) 0%, rgba(${lightColor},0.07) 44%, rgba(${lightColor},0.02) 76%, transparent 100%)`,
               }}
             />
             {/* Núcleo cónico central del reflector */}
@@ -309,7 +309,7 @@ function Room({
                 style={{ background: "radial-gradient(ellipse at center, #222, #000)" }}
               >
                 <div
-                  className="h-[10px] w-[34px] rounded-[50%] transition-all duration-700"
+                  className="h-[10px] w-[34px] rounded-[50%] transition-[background-color,box-shadow] duration-700"
                   style={{
                     background: lightsOn ? "#ffffff" : "#111",
                     boxShadow: lightsOn
@@ -410,9 +410,6 @@ export interface VolumetricStudioProps {
   className?: string;
   children?: React.ReactNode;
   lightColor?: string;
-  characterPose?: string;
-  characterTheme?: string;
-  characterTip?: string;
 }
 
 export function VolumetricStudio({
@@ -420,9 +417,6 @@ export function VolumetricStudio({
   className,
   children,
   lightColor = "245,247,252",
-  characterPose = "writing",
-  characterTheme = "dark",
-  characterTip = "Escribiendo...",
 }: VolumetricStudioProps) {
   const prefersReduced = useReducedMotion();
   const [lightsOn, setLightsOn] = useState(true);
@@ -482,11 +476,8 @@ export function VolumetricStudio({
   return (
     <section
       id={id}
-      data-character-pose={characterPose}
-      data-character-theme={characterTheme}
-      data-character-tip={characterTip}
       className={cn(
-        "relative w-full overflow-hidden bg-black font-sans text-white",
+        "relative w-full overflow-hidden bg-[#0C0B0A] font-sans text-[#F3F1EC]",
         className,
       )}
     >
@@ -508,10 +499,10 @@ export function VolumetricStudio({
         }}
         aria-pressed={lightsOn}
         aria-label={lightsOn ? "Apagar luces del estudio" : "Encender luces del estudio"}
-        className="pointer-events-auto absolute bottom-5 right-5 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/70 px-3 py-1.5 font-mono text-[11px] font-semibold text-white/75 backdrop-blur-md transition-colors hover:border-[#FCF200]/55 hover:text-white"
+        className="pointer-events-auto absolute bottom-5 right-5 z-20 inline-flex items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#0C0B0A]/80 px-3 py-1.5 font-mono text-xs text-[#ABA69D] backdrop-blur-md transition-colors duration-150 hover:border-white/[0.28] hover:text-[#F3F1EC]"
       >
         <Sun
-          className={cn("h-3.5 w-3.5", lightsOn ? "text-[#FCF200]" : "text-white/40")}
+          className={cn("h-3.5 w-3.5 stroke-[1.5]", lightsOn ? "text-[#FCF200]" : "text-white/40")}
           aria-hidden="true"
         />
         <span>{lightsOn ? "Luces ON" : "Luces OFF"}</span>

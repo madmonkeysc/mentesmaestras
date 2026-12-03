@@ -48,23 +48,20 @@ export function BrandImpactBento() {
   return (
     <section
       id="marca-personal"
-      data-character-pose="magnifying"
-      data-character-theme="light"
-      data-character-tip="Buscando..."
-      className="bg-white py-20 text-[#0A0A0E] sm:py-24"
+      className="bg-white py-20 text-[#161513] sm:py-24"
     >
       <div className="container mx-auto max-w-[1200px] px-5">
         <ScrollReveal>
           <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <span className="mb-2 inline-flex items-center gap-2 font-condensed text-xs font-semibold uppercase tracking-[0.2em] text-[#0A0A0E]">
-                <span className="h-px w-6 bg-[#0A0A0E]" aria-hidden="true" />
+              <span className="mb-2 inline-flex items-center gap-2.5 font-mono text-xs font-medium text-[#736E66]">
+                <span className="h-px w-5 bg-[#161513]/25" aria-hidden="true" />
                 Por qué publicar con estrategia
               </span>
-              <h2 className="font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-extrabold leading-tight">
-                Un libro es el activo que separa a un profesional del ruido digital.
+              <h2 className="font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-medium leading-[1.08]">
+                Un libro es el activo que separa a un profesional del ruido digital
               </h2>
-              <p className="mt-2.5 text-sm text-[#43434D] sm:text-base">
+              <p className="mt-3 text-sm text-[#55514B] sm:text-base">
                 Deja atrás las publicaciones efímeras y convierte tu trayectoria en una obra
                 citable frente a clientes, medios y escenarios.
               </p>
@@ -95,14 +92,13 @@ export function BrandImpactBento() {
           ))}
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-6 border-t border-black/10 pt-8 sm:grid-cols-4">
+        <div className="mt-14 grid grid-cols-2 gap-6 border-t border-black/[0.08] pt-8 sm:grid-cols-4">
           {STATS.map((st) => (
-            <div key={st.label} className="flex flex-col">
-              <div className="font-display text-3xl font-extrabold tracking-tight text-[#0A0A0E] sm:text-4xl">
+            <div key={st.label} className="flex flex-col border-l border-black/[0.08] pl-4">
+              <div className="font-mono text-3xl font-medium tabular-nums tracking-[-0.02em] text-[#161513] sm:text-4xl">
                 <AnimatedCounter value={st.value} suffix={st.suffix} />
               </div>
-              <span className="mt-1.5 inline-flex items-center gap-2 text-xs font-medium text-[#43434D] sm:text-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FCF200]" aria-hidden="true" />
+              <span className="mt-1.5 text-xs text-[#55514B] sm:text-sm">
                 {st.label}
               </span>
             </div>

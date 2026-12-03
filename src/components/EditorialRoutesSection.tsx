@@ -52,14 +52,14 @@ const COMPARE_COLUMNS: CompareRouteColumn[] = [
     ctaLabel: "Conocer el Sello Editorial →",
     ctaTo: "/sello-editorial",
     ctaClass:
-      "rounded-full bg-[#0A0A0E] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-neutral-800",
+      "inline-flex h-11 items-center rounded-lg bg-[#161513] px-5 text-sm font-medium text-[#FAF8F4] transition-colors duration-150 hover:bg-[#2A2824]",
     secondaryLabel: "Evaluar mi proyecto",
     secondaryTo: "/diagnostico?preset=borrador",
   },
   {
     id: "coautoria",
     heading: "Elige Coautoría si...",
-    surfaceClass: "bg-[#F7F7F9]",
+    surfaceClass: "bg-[#F7F5F0]",
     groups: [
       {
         heading: "Debut ágil e inversión compartida",
@@ -81,14 +81,14 @@ const COMPARE_COLUMNS: CompareRouteColumn[] = [
         heading: "Respaldo comprobado en Amazon",
         items: [
           "Casos reales publicados como Renuncia, Somos Recursos Humanos",
-          "Comunidad de coautores con presencia en México, América y España",
+          "Comunidad de coautores con presencia en México, Colombia y Argentina",
         ],
       },
     ],
     ctaLabel: "Explorar las 7 colecciones →",
     ctaTo: "/se-autor",
     ctaClass:
-      "rounded-full bg-[#FCF200] px-6 py-3 text-sm font-bold text-[#070709] shadow-sm transition-colors hover:bg-[#FFF85C]",
+      "inline-flex h-11 items-center rounded-lg bg-[#FCF200] px-5 text-sm font-medium text-[#0C0B0A] transition-colors duration-150 hover:bg-[#EAE000]",
     secondaryLabel: "Ver 100 Mujeres",
     secondaryTo: "/100-mujeres",
   },
@@ -100,53 +100,49 @@ export function EditorialRoutesSection() {
   return (
     <section
       id="caminos"
-      data-character-pose="writing"
-      data-character-theme="light"
-      data-character-tip="Escribiendo..."
-      className="border-b border-black/10 bg-white py-20 text-[#0A0A0E] sm:py-24"
+      className="border-b border-black/[0.08] bg-white py-20 text-[#161513] sm:py-24"
     >
       <div className="container mx-auto max-w-[1120px] px-5">
         <div className="mb-10 text-center">
-          <p className="font-condensed text-xs font-semibold uppercase tracking-[0.22em] text-[#0A0A0E]">
+          <p className="font-mono text-xs font-medium text-[#736E66]">
             Dos caminos de publicación · Compara tu ruta editorial
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-[1120px] grid-cols-1 md:grid-cols-2">
+        <div className="mx-auto grid max-w-[1120px] grid-cols-1 overflow-hidden rounded-2xl border border-black/[0.08] md:grid-cols-2">
           {COMPARE_COLUMNS.map((col, colIdx) => (
             <motion.div
               key={col.id}
-              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{
-                duration: prefersReduced ? 0 : 0.5,
-                delay: prefersReduced ? 0 : colIdx * 0.08,
+                duration: prefersReduced ? 0 : 0.4,
+                delay: prefersReduced ? 0 : colIdx * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`flex flex-col justify-between px-6 py-10 sm:px-10 md:px-14 md:py-14 ${col.surfaceClass}`}
+              className={`flex flex-col justify-between px-6 py-10 sm:px-10 md:px-12 md:py-12 ${col.surfaceClass}`}
             >
               <div>
-                <h2 className="mb-12 text-center font-display text-3xl font-medium tracking-[-0.04em] text-[#0A0A0E] sm:text-4xl lg:text-[2.55rem]">
+                <h2 className="mb-10 text-center font-display text-3xl font-medium tracking-[-0.025em] text-[#161513] sm:text-4xl">
                   {col.heading}
                 </h2>
 
-                <div className="space-y-9">
+                <div className="space-y-8">
                   {col.groups.map((group) => (
                     <div key={group.heading}>
-                      <h3 className="mb-4 text-[15px] font-semibold tracking-[-0.01em] text-[#0A0A0E]">
+                      <h3 className="mb-3 font-sans text-[15px] font-medium text-[#161513]">
                         {group.heading}
                       </h3>
-                      <ul className="space-y-3.5">
+                      <ul className="space-y-3">
                         {group.items.map((item) => (
                           <li key={item} className="flex items-start gap-3">
-                            <span
-                              className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#0A0A0E] text-white"
+                            <Check
+                              className="mt-1 size-4 shrink-0 text-[#55514B]"
+                              strokeWidth={1.5}
                               aria-hidden="true"
-                            >
-                              <Check className="size-3" strokeWidth={2.75} />
-                            </span>
-                            <span className="text-[15px] leading-relaxed text-neutral-700">{item}</span>
+                            />
+                            <span className="text-[15px] leading-relaxed text-[#55514B]">{item}</span>
                           </li>
                         ))}
                       </ul>
@@ -155,13 +151,13 @@ export function EditorialRoutesSection() {
                 </div>
               </div>
 
-              <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-black/[0.07] pt-6">
+              <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-black/[0.08] pt-6">
                 <Link to={col.ctaTo} className={col.ctaClass}>
                   {col.ctaLabel}
                 </Link>
                 <Link
                   to={col.secondaryTo}
-                  className="text-sm font-medium text-neutral-600 underline-offset-4 transition-colors hover:text-[#0A0A0E] hover:underline"
+                  className="text-sm font-medium text-[#55514B] underline-offset-4 transition-colors duration-150 hover:text-[#161513] hover:underline"
                 >
                   {col.secondaryLabel}
                 </Link>

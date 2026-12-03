@@ -6,15 +6,12 @@ export function AuthorTestimonialsGlobe() {
   return (
     <section
       id="testimonios-autores"
-      data-character-pose="singing"
-      data-character-theme="light"
-      data-character-tip="Leyendo..."
-      className="border-b border-black/10 bg-white py-12 text-[#0A0A0E] sm:py-16"
+      className="border-b border-black/[0.08] bg-white py-12 text-[#161513] sm:py-16"
     >
       <TestimonialGlobe
         items={GLOBE_TESTIMONIALS}
         eyebrow="Voces del sello · Presencia internacional"
-        heading="Autores y coautores publicados en México, Colombia y Argentina."
+        heading="Autores y coautores publicados en México, Colombia y Argentina"
         caption="Gira el globo o selecciona cualquier pin para leer la experiencia de nuestra comunidad real en 3 países de Latinoamérica."
         autoRotate
         autoplay

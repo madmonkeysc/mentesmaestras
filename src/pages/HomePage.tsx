@@ -51,10 +51,7 @@ export function HomePage() {
       {/* AUTORES PUBLICADOS EN GAFETES + DECK DE OBRAS INSIGNIA */}
       <section
         id="caso-renuncia"
-        data-character-pose="reading"
-        data-character-theme="dark"
-        data-character-tip="Leyendo..."
-        className="border-b border-white/10 bg-[#070709] py-20 text-white"
+        className="border-b border-white/[0.08] bg-[#0C0B0A] py-20 text-[#F3F1EC]"
       >
         <div className="mx-auto max-w-[1440px] px-2 sm:px-5">
           <CoauthorGallery
@@ -81,21 +78,18 @@ export function HomePage() {
       {/* MUESTRA CURADA DEL CATÁLOGO (3 TÍTULOS DISTINTOS) */}
       <section
         id="catalogo-muestra"
-        data-character-pose="reading"
-        data-character-theme="light"
-        data-character-tip="Leyendo..."
-        className="bg-white py-20 text-[#0A0A0E]"
+        className="bg-white py-20 text-[#161513]"
       >
         <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <span className="mb-2 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0E]">
-                  <span className="h-px w-6 bg-[#0A0A0E]" aria-hidden="true" />
+                <span className="mb-2 inline-flex items-center gap-2.5 font-mono text-xs font-medium text-[#736E66]">
+                  <span className="h-px w-5 bg-[#161513]/25" aria-hidden="true" />
                   Obras y próximos lanzamientos del sello
                 </span>
-                <h2 className="font-display text-[clamp(1.85rem,3.4vw,2.7rem)] font-extrabold">
-                  3 títulos para explorar más allá de los destacados.
+                <h2 className="font-display text-[clamp(1.85rem,3.4vw,2.7rem)] font-medium">
+                  3 títulos para explorar más allá de los destacados
                 </h2>
               </div>
               <MagneticButton to="/catalogo" variant="outline" size="sm">
@@ -115,24 +109,21 @@ export function HomePage() {
       {/* CENTRO DE CONVERSIÓN UNIFICADO: DIAGNÓSTICO 60S + PERFILAMIENTO DIRECTO */}
       <section
         id="diagnostico"
-        data-character-pose={hubTab === "diagnostico" ? "magnifying" : "writing"}
-        data-character-theme="light"
-        data-character-tip={hubTab === "diagnostico" ? "Buscando..." : "Escribiendo..."}
-        className="border-t border-black/10 bg-[#F7F7F9] py-20 text-[#0A0A0E] sm:py-24"
+        className="border-t border-black/[0.08] bg-[#F7F5F0] py-20 text-[#161513] sm:py-24"
       >
         <span id="postulacion-editorial" className="scroll-mt-24" />
         <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
             <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div className="max-w-2xl">
-                <span className="mb-2 inline-flex items-center gap-2 font-condensed text-xs font-semibold uppercase tracking-[0.2em] text-[#0A0A0E]">
-                  <span className="h-px w-6 bg-[#0A0A0E]" aria-hidden="true" />
+                <span className="mb-2 inline-flex items-center gap-2.5 font-mono text-xs font-medium text-[#736E66]">
+                  <span className="h-px w-5 bg-[#161513]/25" aria-hidden="true" />
                   Siguiente paso para tu libro
                 </span>
-                <h2 className="font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-extrabold leading-tight">
-                  Traza tu ruta editorial o cuéntanos tu proyecto hoy.
+                <h2 className="font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-medium leading-[1.08]">
+                  Traza tu ruta editorial o cuéntanos tu proyecto hoy
                 </h2>
-                <p className="mt-2.5 text-sm text-[#43434D] sm:text-base">
+                <p className="mt-2.5 text-sm text-[#55514B] sm:text-base">
                   Elige el cuestionario guiado de 60 segundos para descubrir qué modalidad te
                   conviene, o pasa directo al perfilamiento si ya sabes qué quieres escribir.
                 </p>
@@ -142,7 +133,7 @@ export function HomePage() {
                 <div
                   role="tablist"
                   aria-label="Modalidad de inicio editorial"
-                  className="inline-flex rounded-full border border-black/10 bg-white p-1 shadow-sm"
+                  className="inline-flex rounded-xl border border-black/[0.08] bg-white p-1"
                 >
                   <button
                     type="button"
@@ -150,10 +141,10 @@ export function HomePage() {
                     aria-selected={hubTab === "diagnostico"}
                     onClick={() => setHubTab("diagnostico")}
                     className={cn(
-                      "rounded-full px-4 py-2 text-xs font-bold transition-colors",
+                      "rounded-lg px-4 py-2 text-xs font-medium transition-colors duration-150",
                       hubTab === "diagnostico"
-                        ? "bg-[#0A0A0E] text-[#FCF200]"
-                        : "text-[#43434D] hover:text-[#0A0A0E]",
+                        ? "bg-[#161513] text-[#FCF200]"
+                        : "text-[#55514B] hover:text-[#161513]",
                     )}
                   >
                     Diagnóstico rápido (60s)
@@ -164,10 +155,10 @@ export function HomePage() {
                     aria-selected={hubTab === "perfilamiento"}
                     onClick={() => setHubTab("perfilamiento")}
                     className={cn(
-                      "rounded-full px-4 py-2 text-xs font-bold transition-colors",
+                      "rounded-lg px-4 py-2 text-xs font-medium transition-colors duration-150",
                       hubTab === "perfilamiento"
-                        ? "bg-[#0A0A0E] text-[#FCF200]"
-                        : "text-[#43434D] hover:text-[#0A0A0E]",
+                        ? "bg-[#161513] text-[#FCF200]"
+                        : "text-[#55514B] hover:text-[#161513]",
                     )}
                   >
                     Perfilamiento directo
@@ -184,26 +175,26 @@ export function HomePage() {
           {hubTab === "diagnostico" ? (
             <div className="grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr]">
               <ScrollReveal>
-                <div className="rounded-3xl border border-white/10 bg-[#070709] p-7 text-white shadow-xl sm:p-8">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#171615] p-7 text-[#F3F1EC] sm:p-8">
                   <div className="mb-4 flex items-center justify-between gap-3">
-                    <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#FCF200]">
+                    <span className="font-mono text-xs text-[#FCF200]">
                       Cuestionario · 60 segundos
                     </span>
                     <img
                       src="/assets/img/sello-mm.png"
                       alt="Sello oficial de Mentes Maestras Editorial"
-                      className="h-11 w-11 object-contain"
+                      className="h-10 w-10 object-contain"
                     />
                   </div>
-                  <h3 className="font-display text-2xl font-extrabold text-white sm:text-3xl">
-                    Descubre si te conviene <span className="serif-gold">libro individual</span> o{" "}
-                    <span className="serif-gold">coautoría</span>.
+                  <h3 className="font-display text-2xl font-medium text-[#F3F1EC] sm:text-3xl">
+                    Descubre si te conviene <span className="text-[#FCF200]">libro individual</span> o{" "}
+                    <span className="text-[#FCF200]">coautoría</span>
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/75">
+                  <p className="mt-3 text-sm leading-relaxed text-[#ABA69D]">
                     Responde 4 preguntas rápidas y obtén tu ruta sugerida lista para comentar con el
                     equipo por WhatsApp, sin repetir datos.
                   </p>
-                  <ul className="mt-5 space-y-2.5 text-xs text-white/75 sm:text-sm">
+                  <ul className="mt-5 space-y-2.5 text-xs text-[#ABA69D] sm:text-sm">
                     <li>• Si diseñaste tu portada arriba en el Estudio 3D, tu idea se guarda aquí</li>
                     <li>• Recomendación directa de colección y ficha técnica PDF</li>
                     <li>• ¿Prefieres detallar tu idea directamente? Cambia a la pestaña «Perfilamiento directo»</li>
@@ -224,21 +215,18 @@ export function HomePage() {
       {/* GUÍAS DE MARCA PERSONAL PREVIEW */}
       <section
         id="guias-preview"
-        data-character-pose="reading"
-        data-character-theme="light"
-        data-character-tip="Leyendo..."
-        className="border-t border-black/10 bg-white py-20 text-[#0A0A0E]"
+        className="border-t border-black/[0.08] bg-white py-20 text-[#161513]"
       >
         <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <span className="mb-2 inline-flex items-center gap-2 font-condensed text-xs font-semibold uppercase tracking-[0.2em] text-[#0A0A0E]">
-                  <span className="h-px w-6 bg-[#0A0A0E]" aria-hidden="true" />
+                <span className="mb-2 inline-flex items-center gap-2.5 font-mono text-xs font-medium text-[#736E66]">
+                  <span className="h-px w-5 bg-[#161513]/25" aria-hidden="true" />
                   Revista y Guías Editoriales
                 </span>
-                <h2 className="font-display text-[clamp(1.85rem,3.4vw,2.7rem)] font-extrabold">
-                  Lee antes de escribir tu primera página.
+                <h2 className="font-display text-[clamp(1.85rem,3.4vw,2.7rem)] font-medium">
+                  Lee antes de escribir tu primera página
                 </h2>
               </div>
               <MagneticButton to="/guias" variant="outline" size="sm">
@@ -272,31 +260,24 @@ export function HomePage() {
       {/* PREGUNTAS FRECUENTES PARA USUARIOS, SEO Y GEO */}
       <FaqSection id="preguntas-frecuentes" />
 
-      {/* CIERRE LUXURY CTA */}
+      {/* CIERRE EDITORIAL CTA */}
       <section
-        data-character-pose="jumping"
-        data-character-theme="dark"
-        data-character-tip="¡Brincando!"
-        className="editorial-grain relative overflow-hidden bg-[#070709] py-20 text-white"
+        className="border-t border-white/[0.08] bg-[#0C0B0A] py-20 text-[#F3F1EC]"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(252,242,0,0.16),transparent_70%)] blur-3xl"
-        />
-        <div className="container relative z-10 mx-auto max-w-3xl px-5 text-center">
+        <div className="container mx-auto max-w-3xl px-5 text-center">
           <ScrollReveal>
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#FCF200]">
+            <span className="font-mono text-xs text-[#ABA69D]">
               Siguiente paso editorial
             </span>
-            <h2 className="mt-3 font-display text-[clamp(2rem,4.2vw,3.3rem)] font-extrabold leading-tight">
-              Convierte tu historia en un <span className="serif-gold">legado publicado</span>.
+            <h2 className="mt-3 font-display text-[clamp(2rem,4.2vw,3.3rem)] font-medium leading-[1.06]">
+              Convierte tu historia en un <span className="text-[#FCF200]">legado publicado</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base text-white/75">
+            <p className="mx-auto mt-4 max-w-xl text-base text-[#ABA69D]">
               Agenda tu valoración editorial sin compromiso o inicia ahora mismo el diagnóstico para
               trazar la ruta exacta de tu libro.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3.5">
-              <MagneticButton to="/diagnostico" variant="sheen" size="lg">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <MagneticButton to="/diagnostico" variant="gold" size="lg">
                 Hacer Diagnóstico de Autor →
               </MagneticButton>
               <MagneticButton to="/contacto" variant="dark-outline" size="lg">

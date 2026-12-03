@@ -105,7 +105,7 @@ export function FeaturedBooksDeck({ onSelectBook }: FeaturedBooksDeckProps) {
   return (
     <PhotoDeck
       photos={deckBooks}
-      heading="Obras insignia del sello · Haz scroll para recorrerlos"
+      heading="Obras insignia del sello · Desplaza para recorrer"
       theme="dark"
       aspect="book"
       scrollDriven

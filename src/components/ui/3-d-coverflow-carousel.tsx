@@ -1,23 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-
-const ChevronLeftIcon = () => (
-  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-  </svg>
-);
-
-const ChevronRightIcon = () => (
-  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-  </svg>
-);
-
-const ArrowRightIcon = () => (
-  <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-  </svg>
-);
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 export interface CarouselItem {
   id?: string;
@@ -54,7 +37,7 @@ export interface CoverFlowCarouselProps {
 const DEFAULT_BOOK_ITEMS: CarouselItem[] = [
   {
     id: "100-mujeres-cambiando-el-mundo",
-    tag: "PRÓXIMO LANZAMIENTO",
+    tag: "Próximo lanzamiento",
     priceLabel: "Próximo lanzamiento",
     author: "100 Coautoras · Mentes Maestras",
     titleLine1: "100 Mujeres Cambiando el Mundo",
@@ -66,7 +49,7 @@ const DEFAULT_BOOK_ITEMS: CarouselItem[] = [
   },
   {
     id: "fracasa",
-    tag: "DESTACADO",
+    tag: "Destacado",
     priceLabel: "$407 MXN",
     author: "10 Coautores · Mentes Maestras",
     titleLine1: "¡Fracasa!",
@@ -78,7 +61,7 @@ const DEFAULT_BOOK_ITEMS: CarouselItem[] = [
   },
   {
     id: "renuncia",
-    tag: "AMAZON",
+    tag: "Amazon",
     priceLabel: "$297 MXN",
     author: "10 Coautores · Mentes Maestras",
     titleLine1: "Renuncia",
@@ -90,7 +73,7 @@ const DEFAULT_BOOK_ITEMS: CarouselItem[] = [
   },
   {
     id: "el-ultimo-fracaso",
-    tag: "OBRA DESTACADA",
+    tag: "Obra destacada",
     priceLabel: "Consultar edición",
     author: "Humberto Carosilva",
     titleLine1: "El Último Fracaso",
@@ -278,14 +261,14 @@ export function CoverFlowCarousel({
         <div className="mb-4 flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="h-px w-9 bg-gradient-to-r from-transparent to-[#FCF200]"
+            className="h-px w-8 bg-[#FCF200]/60"
           />
-          <h3 className="m-0 font-mono text-[0.72rem] font-bold uppercase tracking-[0.26em] text-[#FCF200]">
+          <h3 className="m-0 font-mono text-xs font-medium text-[#FCF200]">
             {sectionLabel}
           </h3>
           <span
             aria-hidden="true"
-            className="h-px w-9 bg-gradient-to-l from-transparent to-[#FCF200]"
+            className="h-px w-8 bg-[#FCF200]/60"
           />
         </div>
       )}
@@ -357,10 +340,10 @@ export function CoverFlowCarousel({
                 position: "absolute",
                 borderRadius: "16px",
                 overflow: "hidden",
-                backgroundColor: "#111116",
+                backgroundColor: "#171615",
                 border: isCenter
-                  ? "1px solid rgba(252, 242, 0, 0.55)"
-                  : "1px solid rgba(255, 255, 255, 0.16)",
+                  ? "1px solid rgba(252, 242, 0, 0.45)"
+                  : "1px solid rgba(243, 241, 236, 0.12)",
                 transform,
                 opacity,
                 zIndex,
@@ -368,8 +351,8 @@ export function CoverFlowCarousel({
                 transformOrigin: "center center",
                 transition: transitionStyle,
                 boxShadow: isCenter
-                  ? "0 28px 65px rgba(0,0,0,0.92), 0 0 42px rgba(252,242,0,0.24)"
-                  : "0 15px 35px rgba(0,0,0,0.55)",
+                  ? "0 24px 56px rgba(0,0,0,0.75)"
+                  : "0 12px 28px rgba(0,0,0,0.45)",
                 cursor: "pointer",
               }}
             >
@@ -385,7 +368,7 @@ export function CoverFlowCarousel({
                 className="absolute inset-x-0 bottom-0 z-20 flex flex-col justify-end px-5 pb-5 pt-24 text-left"
                 style={{
                   background:
-                    "linear-gradient(to top, rgba(7,7,9,0.98) 0%, rgba(7,7,9,0.88) 44%, rgba(7,7,9,0.42) 76%, transparent 100%)",
+                    "linear-gradient(to top, rgba(12,11,10,0.98) 0%, rgba(12,11,10,0.88) 44%, rgba(12,11,10,0.4) 76%, transparent 100%)",
                   opacity: isCenter ? 1 : 0,
                   transform: isCenter ? "translateY(0)" : "translateY(14px)",
                   pointerEvents: isCenter ? "auto" : "none",
@@ -394,12 +377,12 @@ export function CoverFlowCarousel({
                     : "opacity 420ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
               >
-                <p className="m-0 font-display text-[1.42rem] font-semibold leading-[1.08] tracking-[-0.01em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] sm:text-[1.65rem]">
+                <p className="m-0 font-display text-[1.42rem] font-medium leading-[1.08] tracking-[-0.015em] text-[#F3F1EC] sm:text-[1.65rem]">
                   {item.titleLine1}
                 </p>
 
                 {item.author && (
-                  <p className="mb-0 mt-1 font-sans text-[0.76rem] font-normal tracking-[0.04em] text-white/80">
+                  <p className="mb-0 mt-1 font-mono text-xs text-[#ABA69D]">
                     {item.author}
                     {item.isFree && (
                       <span className="ml-2 font-medium text-[#FCF200]">· Gratuito</span>
@@ -415,12 +398,12 @@ export function CoverFlowCarousel({
                       e.stopPropagation();
                       onCtaClick?.(item);
                     }}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#FCF200] px-4 py-2 font-sans text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-[#070709] shadow-[0_8px_22px_rgba(252,242,0,0.26)] transition-all duration-200 hover:scale-[1.04] hover:bg-[#FFF85C]"
+                    className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#FCF200] px-3.5 text-xs font-medium text-[#0C0B0A] transition-colors duration-150 hover:bg-[#EAE000]"
                   >
                     <span>
                       {item.ctaText || (item.isFree ? "Lo quiero gratis" : "Quiero este libro")}
                     </span>
-                    <ArrowRightIcon />
+                    <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -432,18 +415,18 @@ export function CoverFlowCarousel({
           type="button"
           onClick={() => stepBy(-1, true)}
           aria-label="Libro anterior"
-          className="absolute left-1 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#070709]/75 text-white shadow-xl backdrop-blur-md transition-colors hover:border-[#FCF200] hover:text-[#FCF200] sm:left-4 sm:h-11 sm:w-11"
+          className="absolute left-1 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg border border-white/[0.14] bg-[#141311]/90 text-[#F3F1EC] transition-colors duration-150 hover:border-white/[0.3] hover:text-[#FCF200] sm:left-4 sm:h-11 sm:w-11"
         >
-          <ChevronLeftIcon />
+          <ChevronLeft className="h-5 w-5 stroke-[1.5]" aria-hidden="true" />
         </button>
 
         <button
           type="button"
           onClick={() => stepBy(1, true)}
           aria-label="Siguiente libro"
-          className="absolute right-1 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#070709]/75 text-white shadow-xl backdrop-blur-md transition-colors hover:border-[#FCF200] hover:text-[#FCF200] sm:right-4 sm:h-11 sm:w-11"
+          className="absolute right-1 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg border border-white/[0.14] bg-[#141311]/90 text-[#F3F1EC] transition-colors duration-150 hover:border-white/[0.3] hover:text-[#FCF200] sm:right-4 sm:h-11 sm:w-11"
         >
-          <ChevronRightIcon />
+          <ChevronRight className="h-5 w-5 stroke-[1.5]" aria-hidden="true" />
         </button>
       </div>
 
@@ -458,14 +441,15 @@ export function CoverFlowCarousel({
               onClick={() => selectIndex(idx, true)}
               aria-label={`Ir al libro ${idx + 1}: ${item.titleLine1}`}
               style={{
-                height: "8px",
-                width: active ? "28px" : "8px",
-                borderRadius: "9999px",
-                backgroundColor: active ? "#FCF200" : "rgba(255,255,255,0.28)",
+                height: "6px",
+                width: active ? "24px" : "6px",
+                borderRadius: "4px",
+                backgroundColor: active ? "#FCF200" : "rgba(243,241,236,0.28)",
                 border: "none",
                 cursor: "pointer",
-                boxShadow: active ? "0 0 12px rgba(252,242,0,0.72)" : "none",
-                transition: prefersReduced ? "none" : "all 280ms ease",
+                transition: prefersReduced
+                  ? "none"
+                  : "width 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease",
               }}
             />
           );
@@ -477,19 +461,7 @@ export function CoverFlowCarousel({
   );
 
   if (embedded) {
-    return (
-      <div className={`relative w-full ${className}`}>
-        <div className="pointer-events-none absolute -inset-x-6 -inset-y-4 overflow-hidden opacity-45 blur-3xl">
-          <img
-            src={activeItem.img}
-            alt=""
-            aria-hidden="true"
-            className="h-full w-full object-cover transition-opacity duration-700"
-          />
-        </div>
-        {stageMarkup}
-      </div>
-    );
+    return <div className={`relative w-full ${className}`}>{stageMarkup}</div>;
   }
 
   return (
@@ -497,7 +469,7 @@ export function CoverFlowCarousel({
       id={id}
       ref={rootRef}
       {...sectionProps}
-      className={`editorial-grain relative flex min-h-[calc(100vh-68px)] w-full items-center justify-center overflow-hidden bg-[#070709] py-8 text-white sm:py-10 ${className}`}
+      className={`relative flex min-h-[calc(100vh-64px)] w-full items-center justify-center overflow-hidden bg-[#0C0B0A] py-8 text-[#F3F1EC] sm:py-10 ${className}`}
     >
       {/* Full-bleed Ambient Cover Backdrop */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -505,21 +477,21 @@ export function CoverFlowCarousel({
           src={activeItem.img}
           alt=""
           aria-hidden="true"
-          className="h-full w-full scale-110 object-cover transition-opacity duration-1000"
-          style={{ filter: "brightness(0.24) blur(32px)" }}
+          className="h-full w-full scale-110 object-cover transition-opacity duration-700"
+          style={{ filter: "brightness(0.2) blur(32px)" }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at center, rgba(7,7,9,0.34) 0%, rgba(7,7,9,0.95) 100%)",
+              "radial-gradient(circle at center, rgba(12,11,10,0.42) 0%, rgba(12,11,10,0.96) 100%)",
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, #070709 0%, rgba(7,7,9,0.72) 10%, transparent 24%)",
+              "linear-gradient(to bottom, #0C0B0A 0%, rgba(12,11,10,0.75) 10%, transparent 24%)",
           }}
         />
       </div>

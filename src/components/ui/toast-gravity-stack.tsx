@@ -59,8 +59,8 @@ const TONE_STYLES: Record<GravityTone, { border: string; iconColor: string; Icon
     Icon: Mic,
   },
   obsidian: {
-    border: "border-l-[#0A0A0E]",
-    iconColor: "text-[#0A0A0E]",
+    border: "border-l-[#161513]",
+    iconColor: "text-[#161513]",
     Icon: BookOpen,
   },
   amber: {
@@ -69,8 +69,8 @@ const TONE_STYLES: Record<GravityTone, { border: string; iconColor: string; Icon
     Icon: AlertTriangle,
   },
   crimson: {
-    border: "border-l-[#0A0A0E]",
-    iconColor: "text-[#0A0A0E]",
+    border: "border-l-[#161513]",
+    iconColor: "text-[#161513]",
     Icon: XCircle,
   },
 };
@@ -327,7 +327,7 @@ export function ToastGravityStack({
     <div
       ref={trayRef}
       className={cn(
-        "relative h-[320px] w-full overflow-hidden rounded-2xl border-[1.5px] border-[#0A0A0E]/85 bg-white select-none transition-all duration-300 hover:border-[#0A0A0E] hover:shadow-[0_0_20px_rgba(252,242,0,0.28)] sm:h-[340px]",
+        "relative h-[320px] w-full overflow-hidden rounded-2xl border border-black/[0.14] bg-white select-none transition-colors duration-150 hover:border-black/[0.24] sm:h-[340px]",
         className,
       )}
     >
@@ -337,14 +337,14 @@ export function ToastGravityStack({
         className="pointer-events-none absolute inset-0 opacity-[0.45]"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 1px 1px, rgba(10,10,14,0.08) 1px, transparent 0)",
+            "radial-gradient(circle at 1px 1px, rgba(22,21,19,0.08) 1px, transparent 0)",
           backgroundSize: "18px 18px",
         }}
       />
 
       {items.length === 0 ? (
         <div className="relative z-10 flex h-full items-center justify-center px-6 text-center">
-          <p className="font-mono text-xs uppercase tracking-wider text-neutral-400">{emptyLabel}</p>
+          <p className="font-mono text-xs text-[#736E66]">{emptyLabel}</p>
         </div>
       ) : (
         items.map((item, idx) => {
@@ -414,16 +414,16 @@ export function ToastGravityStack({
                 b.dragDx = 0;
               }}
               className={cn(
-                "absolute flex items-center gap-3 rounded-xl border border-black/10 border-l-[4px] bg-white px-3.5 py-2.5 shadow-[0_8px_22px_rgba(7,7,9,0.08)] touch-pan-y cursor-grab active:cursor-grabbing will-change-transform",
+                "absolute flex items-center gap-3 rounded-xl border border-black/[0.08] border-l-[4px] bg-white px-3.5 py-2.5 shadow-[0_8px_22px_rgba(12,11,10,0.08)] touch-pan-y cursor-grab active:cursor-grabbing will-change-transform",
                 style.border,
               )}
             >
-              <IconComponent className={cn("size-[18px] shrink-0", style.iconColor)} aria-hidden="true" />
+              <IconComponent className={cn("size-[18px] shrink-0", style.iconColor)} strokeWidth={1.5} aria-hidden="true" />
               <div className="min-w-0 flex-1">
-                <p className="truncate font-display text-[13.5px] font-semibold leading-tight text-[#0A0A0E]">
+                <p className="truncate font-sans text-sm font-medium leading-tight text-[#161513]">
                   {item.title}
                 </p>
-                <p className="mt-0.5 truncate font-mono text-[11px] leading-tight text-neutral-500">
+                <p className="mt-0.5 truncate font-mono text-xs leading-tight text-[#736E66]">
                   {item.subtitle}
                 </p>
               </div>
@@ -436,9 +436,9 @@ export function ToastGravityStack({
                     onDismiss(item.id);
                   }}
                   aria-label={`Descartar ${item.title}`}
-                  className="grid size-6 shrink-0 place-items-center rounded-md text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-[#0A0A0E]"
+                  className="grid size-6 shrink-0 place-items-center rounded-md text-[#9C968D] transition-colors hover:bg-[#F7F5F0] hover:text-[#161513]"
                 >
-                  <X className="size-3.5" />
+                  <X className="size-3.5" strokeWidth={1.5} />
                 </button>
               )}
             </div>

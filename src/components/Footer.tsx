@@ -5,12 +5,7 @@ import { PushpinTearFooter } from "@/components/ui/pushpin-tear-footer";
 
 export function Footer() {
   return (
-    <div
-      data-character-pose="jumping"
-      data-character-theme="dark"
-      data-character-tip="¡Brincando!"
-      className="w-full border-t border-white/10 bg-[#070709]"
-    >
+    <div className="w-full border-t border-white/[0.08] bg-[#0C0B0A]">
       <PushpinTearFooter
         brand={
           <img
@@ -28,11 +23,11 @@ export function Footer() {
             className="h-[1.85em] w-auto object-contain"
           />
         }
-        sheet="#070709"
-        pinColor="#23232C"
-        sheetInk="#ffffff"
-        paper="#ffffff"
-        paperInk="#070709"
+        sheet="#0C0B0A"
+        pinColor="#262421"
+        sheetInk="#F3F1EC"
+        paper="#F7F5F0"
+        paperInk="#161513"
         liveDotColor="#FCF200"
         seed={23}
         height="clamp(660px, 88svh, 860px)"
@@ -64,7 +59,7 @@ export function Footer() {
               { label: "Sello Editorial", href: "/sello-editorial" },
               { label: "Coautorías", href: "/se-autor" },
             ],
-            cta: { label: "catálogo.", href: "/catalogo" },
+            cta: { label: "catálogo", href: "/catalogo" },
           },
           {
             title: "autores",
@@ -73,7 +68,7 @@ export function Footer() {
               { label: "Guías Editoriales", href: "/guias" },
               { label: "Contacto", href: "/contacto" },
             ],
-            cta: { label: "hablemos.", href: MM_DATA.contact.social.whatsapp },
+            cta: { label: "hablemos", href: MM_DATA.contact.social.whatsapp },
           },
         ]}
         chat={{
@@ -99,7 +94,7 @@ export function Footer() {
         }}
       />
 
-      <div className="border-t border-white/15 bg-[#070709] py-5 pb-16 text-xs text-white/85 sm:pb-6 sm:text-sm">
+      <div className="border-t border-white/[0.08] bg-[#0C0B0A] py-5 pb-16 text-xs text-[#ABA69D] sm:pb-6 sm:text-sm">
         <div className="container mx-auto flex max-w-[1200px] flex-col items-center justify-center gap-3 px-5 text-center">
           <span>
             © {MM_DATA.brand.year} {MM_DATA.brand.name} · Operado por{" "}
@@ -108,19 +103,19 @@ export function Footer() {
           <nav className="flex flex-wrap items-center justify-center gap-5" aria-label="Enlaces legales">
             <Link
               to="/terminos"
-              className="font-semibold text-white underline decoration-white/35 underline-offset-4 transition-colors hover:text-[#FCF200] hover:decoration-[#FCF200]"
+              className="font-medium text-[#F3F1EC] underline decoration-white/30 underline-offset-4 transition-colors duration-150 hover:text-[#FCF200] hover:decoration-[#FCF200]"
             >
               Términos y Condiciones
             </Link>
             <Link
               to="/reembolsos"
-              className="font-semibold text-white underline decoration-white/35 underline-offset-4 transition-colors hover:text-[#FCF200] hover:decoration-[#FCF200]"
+              className="font-medium text-[#F3F1EC] underline decoration-white/30 underline-offset-4 transition-colors duration-150 hover:text-[#FCF200] hover:decoration-[#FCF200]"
             >
               Política de Reembolso
             </Link>
             <Link
               to="/privacidad"
-              className="font-semibold text-white underline decoration-white/35 underline-offset-4 transition-colors hover:text-[#FCF200] hover:decoration-[#FCF200]"
+              className="font-medium text-[#F3F1EC] underline decoration-white/30 underline-offset-4 transition-colors duration-150 hover:text-[#FCF200] hover:decoration-[#FCF200]"
             >
               Política de Privacidad
             </Link>

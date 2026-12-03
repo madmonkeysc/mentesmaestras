@@ -98,14 +98,6 @@ const RING = {
   5: "ring-chart-5",
 } as const;
 
-const PING = {
-  1: "border-chart-1",
-  2: "border-chart-2",
-  3: "border-chart-3",
-  4: "border-chart-4",
-  5: "border-chart-5",
-} as const;
-
 const TONE_HSL: Record<Tone, string> = {
   1: "hsl(var(--chart-1))",
   2: "hsl(var(--chart-2))",
@@ -347,7 +339,7 @@ function Portrait({
       return (
         <span
           className={cx(
-            "grid place-items-center bg-[#0E0E13] text-[#FCF200] font-semibold text-[11px] tracking-[0.06em] select-none",
+            "grid place-items-center bg-[#171615] text-[#FCF200] font-semibold text-xs tracking-[0.04em] select-none",
             className,
           )}
         >
@@ -465,7 +457,7 @@ const QuoteCard = React.memo(
           <span className="shrink-0 text-right text-xs leading-tight text-muted-foreground">
             <span className="block">{item.city}</span>
             {item.country && (
-              <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-wider">{item.country}</span>
+              <span className="mt-0.5 block font-mono text-xs">{item.country}</span>
             )}
           </span>
         </figcaption>
@@ -530,19 +522,6 @@ const Pin = React.memo(function Pin({
       onKeyDown={(event) => onKey(index, event)}
       onFocus={(event) => onFocusPin(index, event.currentTarget)}
     >
-      <span
-        aria-hidden="true"
-        data-ping
-        className={cx(
-          "pointer-events-none absolute inset-0 rounded-full border-2 animate-ping [animation-duration:3s] motion-reduce:hidden",
-          PING[tone],
-          featured || approaching ? "opacity-80" : "opacity-25",
-        )}
-        style={{
-          animationDelay: `${(index % 5) * 0.6}s`,
-          borderColor: TONE_HSL[tone],
-        }}
-      />
       <span
         data-pin-face
         className={cx(
@@ -1326,14 +1305,14 @@ export const TestimonialGlobe = React.forwardRef<HTMLElement, TestimonialGlobePr
           )}
         >
           {eyebrow && (
-            <p className="m-0 font-condensed text-xs font-semibold uppercase tracking-[0.2em] text-[#0A0A0E]">
+            <p className="m-0 font-mono text-xs text-[#736E66]">
               {eyebrow}
             </p>
           )}
           {heading && (
             <h2
               id={headingId}
-              className={cx("m-0 mt-2 text-balance font-display font-semibold tracking-tight text-foreground", headingSize)}
+              className={cx("m-0 mt-2 text-balance font-display font-medium tracking-[-0.025em] text-foreground", headingSize)}
             >
               {heading}
             </h2>
@@ -1434,14 +1413,12 @@ export const TestimonialGlobe = React.forwardRef<HTMLElement, TestimonialGlobePr
             {STARS.map((star) => (
               <span
                 key={star.id}
-                className="absolute rounded-full bg-foreground/50 animate-pulse motion-reduce:animate-none"
+                className="absolute rounded-full bg-foreground/40"
                 style={{
                   left: `${star.left}%`,
                   top: `${star.top}%`,
                   width: star.size,
                   height: star.size,
-                  animationDelay: `${star.delay}s`,
-                  animationDuration: `${star.duration}s`,
                 }}
               />
             ))}
@@ -1511,10 +1488,6 @@ export const TestimonialGlobe = React.forwardRef<HTMLElement, TestimonialGlobePr
             if (event.pointerType !== "touch") setCardHover(false);
           }}
         >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-8 -bottom-4 -z-10 h-10 rounded-[100%] bg-black opacity-[0.12] blur-2xl dark:opacity-70"
-          />
           <div
             ref={regionRef}
             data-quote-region

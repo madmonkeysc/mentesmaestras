@@ -91,46 +91,44 @@ export function CodigoCienLeadMagnet() {
   return (
     <section
       id="codigo-cien"
-      data-character-pose="reading"
-      data-character-theme="dark"
-      data-character-tip="Leyendo..."
-      className="editorial-grain border-b border-white/10 bg-[#070709] py-24 text-white sm:py-28"
+      className="border-b border-white/[0.08] bg-[#0C0B0A] py-20 text-[#F3F1EC] sm:py-24"
     >
       <div className="container mx-auto max-w-[1200px] px-5">
         <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
           {/* Izquierda: Presentación editorial de lujo + 4 claves reales del PDF */}
           <ScrollReveal>
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-white/5 px-3.5 py-1 font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#E5C45E]">
-                Lead Magnet Gratuito · Guía digital de 18 páginas
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[#E5C45E]">
+                <span className="h-px w-5 bg-[#D4AF37]" aria-hidden="true" />
+                Recurso gratuito · Guía digital de 18 páginas
               </span>
 
-              <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
+              <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.025em] text-[#F3F1EC]">
                 Código Cien:{" "}
-                <span className="bg-gradient-to-r from-[#C6972C] via-[#F2D98D] to-[#C6972C] bg-clip-text font-light italic text-transparent">
-                  Un Vendedor 24/7.
+                <span className="text-[#E5C45E]">
+                  Un vendedor 24/7
                 </span>
               </h2>
 
-              <p className="mt-3.5 max-w-xl text-base leading-relaxed text-white/75">
+              <p className="mt-3.5 max-w-xl text-base leading-relaxed text-[#ABA69D]">
                 Antes de postularte, descarga gratis el sistema estratégico para atraer clientes de
                 alto ticket con un libro colaborativo que trabaja por ti todo el año.
               </p>
 
               {/* Portada real + cita literal de la página 3 */}
-              <div className="mt-7 flex flex-col gap-5 rounded-3xl border border-[#D4AF37]/30 bg-[#0E0E13] p-5 sm:flex-row sm:items-center sm:p-6">
+              <div className="mt-7 flex flex-col gap-5 rounded-2xl border border-[#D4AF37]/30 bg-[#171615] p-5 sm:flex-row sm:items-center sm:p-6">
                 <img
                   src="/assets/img/covers/codigo-cien.webp"
                   alt="Portada de Código Cien: Un vendedor 24/7 por Mentes Maestras Editorial"
                   loading="lazy"
-                  className="mx-auto w-32 shrink-0 rounded-2xl border border-white/15 object-cover shadow-[0_24px_50px_rgba(0,0,0,0.65)] sm:mx-0 sm:w-36"
+                  className="mx-auto w-32 shrink-0 rounded-xl border border-white/[0.12] object-cover shadow-[0_16px_36px_rgba(0,0,0,0.5)] sm:mx-0 sm:w-36"
                 />
                 <blockquote className="text-left">
-                  <p className="font-editorial text-lg italic leading-relaxed text-white/92 sm:text-xl">
+                  <p className="font-editorial text-lg leading-relaxed text-[#F3F1EC] sm:text-xl">
                     “Un libro no es solo tinta sobre papel; es el eco de tu voz trabajando por ti en
                     habitaciones a las que aún no has entrado.”
                   </p>
-                  <footer className="mt-2.5 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-[#E5C45E]/80">
+                  <footer className="mt-2.5 font-mono text-xs text-[#E5C45E]">
                     Extracto oficial · Código Cien ({MM_DATA.brand.name})
                   </footer>
                 </blockquote>
@@ -141,36 +139,36 @@ export function CodigoCienLeadMagnet() {
                 {CODIGO_KEYS.map((item) => (
                   <div
                     key={item.num}
-                    className="rounded-2xl border border-white/10 bg-[#0E0E13]/85 p-4 transition-colors hover:border-[#D4AF37]/40"
+                    className="rounded-2xl border border-white/[0.08] bg-[#171615] p-4 transition-colors duration-150 hover:border-[#D4AF37]/40"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-[#E5C45E]">{item.num}</span>
-                      <span className="h-px flex-1 bg-white/10" aria-hidden="true" />
+                      <span className="font-mono text-xs font-medium tabular-nums text-[#E5C45E]">{item.num}</span>
+                      <span className="h-px flex-1 bg-white/[0.08]" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-2 font-display text-sm font-bold leading-snug text-white">
+                    <h3 className="mt-2 font-sans text-sm font-medium leading-snug text-[#F3F1EC]">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-white/68">{item.desc}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#ABA69D]">{item.desc}</p>
                   </div>
                 ))}
               </div>
             </div>
           </ScrollReveal>
 
-          {/* Derecha: Puerta de captura premium en blanco puro */}
+          {/* Derecha: Puerta de captura en papel blanco puro */}
           <ScrollReveal delay={0.08}>
-            <div className="overflow-hidden rounded-3xl border border-[#D4AF37]/45 bg-white p-7 text-[#0A0A0E] shadow-[0_32px_90px_rgba(0,0,0,0.45)] sm:p-9">
+            <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/45 bg-white p-7 text-[#161513] sm:p-9">
               {unlocked ? (
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/50 bg-[#F3F3F5] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#9E7316]">
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[#D4AF37]/40 bg-[#F7F5F0] px-2.5 py-1 font-mono text-xs font-medium text-[#8A6212]">
+                    <Check className="h-3.5 w-3.5 stroke-[1.5]" aria-hidden="true" />
                     Descarga liberada
                   </span>
 
-                  <h3 className="mt-4 font-display text-2xl font-extrabold text-[#0A0A0E]">
-                    ¡Lista, {fullName.trim()}! Tu guía «Código Cien» ya está desbloqueada.
+                  <h3 className="mt-4 font-display text-2xl font-medium text-[#161513]">
+                    Lista, {fullName.trim()}: tu guía «Código Cien» ya está desbloqueada
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#43434D]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#55514B]">
                     Tu descarga comenzó automáticamente. Si deseas abrir el archivo de nuevo o
                     guardarlo en otro dispositivo, usa el botón directo abajo.
                   </p>
@@ -184,7 +182,7 @@ export function CodigoCienLeadMagnet() {
                       size="lg"
                       className="w-full"
                     >
-                      <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
+                      <ArrowDownToLine className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
                       Descargar «Código Cien» PDF ahora ↗
                     </MagneticButton>
 
@@ -205,7 +203,7 @@ export function CodigoCienLeadMagnet() {
                       size="md"
                       className="w-full"
                     >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <MessageCircle className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
                       Enviar mis datos por WhatsApp ↗
                     </MagneticButton>
                   </div>
@@ -213,35 +211,35 @@ export function CodigoCienLeadMagnet() {
                   <button
                     type="button"
                     onClick={() => setUnlocked(false)}
-                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#6C6C78] transition-colors hover:text-[#0A0A0E]"
+                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#736E66] transition-colors duration-150 hover:text-[#161513]"
                   >
-                    <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                    <RotateCcw className="h-3.5 w-3.5 stroke-[1.5]" aria-hidden="true" />
                     Corregir correo o datos de registro
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleUnlock} noValidate>
-                  <div className="flex items-center justify-between gap-2 border-b border-black/10 pb-4">
-                    <span className="inline-flex items-center gap-2 font-mono text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#43434D]">
-                      <BookOpenCheck className="h-4 w-4 text-[#0A0A0E]" aria-hidden="true" />
+                  <div className="flex items-center justify-between gap-2 border-b border-black/[0.08] pb-4">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs text-[#55514B]">
+                      <BookOpenCheck className="h-4 w-4 stroke-[1.5] text-[#161513]" aria-hidden="true" />
                       Acceso inmediato · 0 MXN
                     </span>
-                    <span className="rounded-full bg-[#F3F3F5] px-2.5 py-0.5 font-mono text-[0.65rem] font-bold text-[#0A0A0E]">
+                    <span className="rounded-md bg-[#F7F5F0] px-2.5 py-0.5 font-mono text-xs font-medium text-[#161513]">
                       18 págs · PDF
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-display text-2xl font-extrabold leading-tight text-[#0A0A0E]">
-                    Descarga gratis «Código Cien» y domina el método antes de postularte.
+                  <h3 className="mt-5 font-display text-2xl font-medium leading-tight text-[#161513]">
+                    Descarga gratis «Código Cien» y domina el método antes de postularte
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#43434D]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#55514B]">
                     Ingresa tus datos para desbloquear el libro digital completo con la fórmula de
                     LinkedIn, prompts de IA y estructura de embudo QR.
                   </p>
 
                   <div className="mt-6 space-y-4">
                     <div>
-                      <label htmlFor="cc-name" className="mb-1.5 block text-xs font-bold text-[#0A0A0E]">
+                      <label htmlFor="cc-name" className="mb-1.5 block text-xs font-medium text-[#161513]">
                         Nombre completo *
                       </label>
                       <input
@@ -251,12 +249,12 @@ export function CodigoCienLeadMagnet() {
                         placeholder="Ej. Ana Sofía Morales"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        className="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm text-[#0A0A0E] placeholder:text-[#6C6C78] focus:border-[#0A0A0E] focus:outline-none focus:ring-2 focus:ring-[#0A0A0E]/15"
+                        className="h-11 w-full rounded-lg border border-black/[0.12] bg-[#F7F5F0] px-3.5 text-sm text-[#161513] placeholder:text-[#736E66] transition-colors duration-150 focus:border-[#161513] focus:bg-white focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="cc-email" className="mb-1.5 block text-xs font-bold text-[#0A0A0E]">
+                      <label htmlFor="cc-email" className="mb-1.5 block text-xs font-medium text-[#161513]">
                         Correo electrónico *
                       </label>
                       <input
@@ -266,12 +264,12 @@ export function CodigoCienLeadMagnet() {
                         placeholder="tu@correo.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm text-[#0A0A0E] placeholder:text-[#6C6C78] focus:border-[#0A0A0E] focus:outline-none focus:ring-2 focus:ring-[#0A0A0E]/15"
+                        className="h-11 w-full rounded-lg border border-black/[0.12] bg-[#F7F5F0] px-3.5 text-sm text-[#161513] placeholder:text-[#736E66] transition-colors duration-150 focus:border-[#161513] focus:bg-white focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="cc-wa" className="mb-1.5 block text-xs font-bold text-[#0A0A0E]">
+                      <label htmlFor="cc-wa" className="mb-1.5 block text-xs font-medium text-[#161513]">
                         WhatsApp *
                       </label>
                       <input
@@ -281,25 +279,25 @@ export function CodigoCienLeadMagnet() {
                         placeholder="+52 55 0000 0000"
                         value={whatsapp}
                         onChange={(e) => setWhatsapp(e.target.value)}
-                        className="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm text-[#0A0A0E] placeholder:text-[#6C6C78] focus:border-[#0A0A0E] focus:outline-none focus:ring-2 focus:ring-[#0A0A0E]/15"
+                        className="h-11 w-full rounded-lg border border-black/[0.12] bg-[#F7F5F0] px-3.5 text-sm text-[#161513] placeholder:text-[#736E66] transition-colors duration-150 focus:border-[#161513] focus:bg-white focus:outline-none"
                       />
                     </div>
 
-                    <label className="flex cursor-pointer items-start gap-2.5 pt-1 text-xs text-[#43434D]">
+                    <label className="flex cursor-pointer items-start gap-2.5 pt-1 text-xs text-[#55514B]">
                       <input
                         type="checkbox"
                         checked={accepted}
                         onChange={(e) => setAccepted(e.target.checked)}
                         required
-                        className="mt-0.5 h-4 w-4 accent-[#0A0A0E]"
+                        className="mt-0.5 h-4 w-4 accent-[#161513]"
                       />
                       <span>
                         Acepto la{" "}
-                        <Link to="/privacidad" className="font-semibold text-[#0A0A0E] underline">
+                        <Link to="/privacidad" className="font-medium text-[#161513] underline">
                           Política de Privacidad
                         </Link>{" "}
                         y los{" "}
-                        <Link to="/terminos" className="font-semibold text-[#0A0A0E] underline">
+                        <Link to="/terminos" className="font-medium text-[#161513] underline">
                           Términos y Condiciones
                         </Link>{" "}
                         para recibir «Código Cien».
@@ -311,7 +309,7 @@ export function CodigoCienLeadMagnet() {
                     <p
                       role="status"
                       aria-live="polite"
-                      className="mt-4 rounded-xl border border-[#0A0A0E]/20 bg-[#F3F3F5] px-3.5 py-2.5 text-xs font-bold text-[#0A0A0E]"
+                      className="mt-4 rounded-lg border border-[#DC2626]/30 bg-[#DC2626]/5 px-3.5 py-2.5 text-xs font-medium text-[#DC2626]"
                     >
                       {error}
                     </p>

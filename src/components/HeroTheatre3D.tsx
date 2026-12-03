@@ -11,13 +11,13 @@ interface HeroTheatre3DProps {
   onSelectBook?: (book: CatalogBook) => void;
 }
 
-const MARQUEE_ITEMS = [
-  "Posicionamiento de Marca Personal",
+const EDITORIAL_PILLARS = [
+  "Posicionamiento de marca personal",
   "Sello Editorial Integral",
-  "7 Colecciones Colaborativas",
-  "Informe de Lectura y Corrección",
-  "Diseño de Portada y Maquetación",
-  "Presencia Global en Amazon",
+  "7 colecciones colaborativas",
+  "Informe de lectura y corrección",
+  "Diseño de portada y maquetación",
+  "Distribución global en Amazon",
 ];
 
 export function HeroTheatre3D({ onSelectBook }: HeroTheatre3DProps) {
@@ -47,43 +47,34 @@ export function HeroTheatre3D({ onSelectBook }: HeroTheatre3DProps) {
 
   const headerHook = (
     <motion.div
-      initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+      initial={prefersReduced ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       className="mx-auto max-w-3xl text-center"
     >
-      <div className="mb-2 flex items-center justify-center gap-2.5">
-        <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#FCF200]" aria-hidden="true" />
-        <span className="font-condensed text-[0.76rem] font-medium uppercase tracking-[0.24em] text-[#FCF200]">
-          Mentes Maestras Editorial
-        </span>
-        <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#FCF200]" aria-hidden="true" />
-      </div>
+      <p className="mb-3 font-mono text-xs text-[#ABA69D]">
+        Mentes Maestras Editorial · México y Latinoamérica
+      </p>
 
-      <h1 className="font-display text-[clamp(2.2rem,4.5vw,3.65rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-white">
+      <h1 className="font-display text-[clamp(2.4rem,4.8vw,4rem)] font-medium leading-[1.05] tracking-[-0.025em] text-[#F3F1EC]">
         No escribas solo un libro. Construye tu{" "}
-        <em className="serif-gold">autoridad</em>.
+        <span className="text-[#FCF200]">autoridad</span>
       </h1>
     </motion.div>
   );
 
   const libraryCta = (
     <motion.div
-      initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+      initial={prefersReduced ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-      className="mx-auto flex max-w-3xl flex-col items-center justify-center gap-3 rounded-2xl border border-white/15 bg-black/60 px-6 py-4 text-center backdrop-blur-md sm:flex-row sm:justify-between sm:text-left"
+      transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+      className="mx-auto flex max-w-3xl flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-5 text-center sm:flex-row sm:text-left"
     >
-      <div>
-        <p className="m-0 font-display text-base font-bold text-white sm:text-lg">
-          ¿Listo para posicionar tu marca con un libro?
-        </p>
-        <p className="mt-0.5 text-xs text-white/75">
-          Descubre tu ruta editorial en 60 segundos o explora nuestras {MM_DATA.catalog.length} obras.
-        </p>
-      </div>
-      <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
-        <MagneticButton to="/diagnostico" variant="sheen" size="md">
+      <p className="text-sm text-[#ABA69D]">
+        Descubre tu ruta editorial en 60 segundos o explora nuestras {MM_DATA.catalog.length} obras
+      </p>
+      <div className="flex shrink-0 flex-wrap items-center justify-center gap-3">
+        <MagneticButton to="/diagnostico" variant="gold" size="md">
           Diseñar mi ruta en 60s →
         </MagneticButton>
         <MagneticButton to="/catalogo" variant="dark-outline" size="md">
@@ -104,27 +95,22 @@ export function HeroTheatre3D({ onSelectBook }: HeroTheatre3DProps) {
         headerContent={headerHook}
         footerContent={libraryCta}
         onCtaClick={handleBookCta}
-        sectionProps={{
-          "data-character-pose": "sitting",
-          "data-character-theme": "dark",
-          "data-character-tip": "Esperando...",
-        }}
       />
 
-      {/* Marquee editorial */}
+      {/* Colofón estático de pilares editoriales */}
       <div
-        className="editorial-marquee border-y border-white/10 bg-[#070709] py-3"
+        className="border-y border-white/[0.08] bg-[#0C0B0A] px-5 py-4"
         aria-label="Pilares editoriales de Mentes Maestras"
       >
-        <div className="marquee-track">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-            <span
-              key={`${item}-${idx}`}
-              aria-hidden={idx >= MARQUEE_ITEMS.length}
-              className="mx-6 inline-flex items-center gap-2.5 font-condensed text-[0.8rem] font-normal uppercase tracking-[0.16em] text-white/75"
-            >
-              <span className="text-[#FCF200]">✦</span>
-              {item}
+        <div className="container mx-auto flex max-w-[1200px] flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center font-mono text-xs text-[#ABA69D]">
+          {EDITORIAL_PILLARS.map((item, idx) => (
+            <span key={item} className="inline-flex items-center gap-6">
+              {idx > 0 && (
+                <span className="hidden text-white/25 sm:inline" aria-hidden="true">
+                  /
+                </span>
+              )}
+              <span>{item}</span>
             </span>
           ))}
         </div>

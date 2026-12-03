@@ -488,7 +488,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
           {item.role}
         </span>
         {item.team && (
-          <span className="mt-[0.5em] block w-full truncate text-center text-[0.6em] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+          <span className="mt-[0.5em] block w-full truncate text-center text-[0.65em] font-medium text-muted-foreground">
             {item.team}
           </span>
         )}
@@ -553,7 +553,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
         )}
         <span
           aria-hidden="true"
-          className="absolute bottom-[0.72em] right-[0.72em] block size-[4.25em] rounded-[0.26em] bg-white p-[0.22em] text-[#070709] shadow-sm"
+          className="absolute bottom-[0.72em] right-[0.72em] block size-[4.25em] rounded-[0.26em] bg-white p-[0.22em] text-[#0C0B0A] shadow-sm"
         >
           <svg
             aria-hidden="true"
@@ -1424,12 +1424,12 @@ export function TeamLanyardRail({
       {(eyebrow || heading) && (
         <header className="relative z-10 flex flex-col items-center gap-2 px-6 pt-7 text-center">
           {eyebrow && (
-            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-muted-foreground">
+            <p className="font-mono text-xs text-muted-foreground">
               {eyebrow}
             </p>
           )}
           {heading && (
-            <h2 className="font-display text-balance text-3xl font-semibold tracking-tight md:text-4xl">
+            <h2 className="font-display text-balance text-3xl font-medium tracking-[-0.02em] md:text-4xl">
               {heading}
             </h2>
           )}

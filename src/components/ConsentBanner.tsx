@@ -40,24 +40,24 @@ export function ConsentBanner() {
     <aside
       role="region"
       aria-label="Aviso de privacidad y almacenamiento local"
-      className="fixed bottom-4 left-4 right-24 z-30 max-w-sm rounded-2xl border border-white/15 bg-[#0A0A0E]/95 p-4 text-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.75)] backdrop-blur-md sm:right-auto"
+      className="fixed bottom-4 left-4 right-24 z-30 max-w-sm rounded-2xl border border-white/[0.1] bg-[#141311]/95 p-4 text-[#F3F1EC] shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md sm:right-auto"
     >
-      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#FCF200]">
-        Privacidad &amp; Transparencia
+      <p className="font-mono text-xs text-[#FCF200]">
+        Privacidad y transparencia
       </p>
-      <p className="mt-1.5 text-xs leading-relaxed text-white/80">
+      <p className="mt-1.5 text-xs leading-relaxed text-[#ABA69D]">
         Usamos almacenamiento local para guardar tu diagnóstico, tu pedido y mejorar tu experiencia
         bajo nuestro{" "}
         <Link
           to="/privacidad"
-          className="font-semibold text-white underline decoration-white/40 underline-offset-2 hover:text-[#FCF200]"
+          className="font-medium text-[#F3F1EC] underline decoration-white/30 underline-offset-2 hover:text-[#FCF200]"
         >
           Aviso de Privacidad
         </Link>{" "}
         y{" "}
         <Link
           to="/terminos"
-          className="font-semibold text-white underline decoration-white/40 underline-offset-2 hover:text-[#FCF200]"
+          className="font-medium text-[#F3F1EC] underline decoration-white/30 underline-offset-2 hover:text-[#FCF200]"
         >
           Términos
         </Link>
@@ -67,14 +67,14 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={() => persistChoice("accepted")}
-          className="rounded-lg bg-[#FCF200] px-3 py-1.5 font-display text-xs font-bold text-[#0A0A0E] transition-transform hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF200]"
+          className="h-8 rounded-lg bg-[#FCF200] px-3 font-sans text-xs font-medium text-[#0C0B0A] transition-colors duration-150 hover:bg-[#EAE000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF200]"
         >
           Aceptar
         </button>
         <button
           type="button"
           onClick={() => persistChoice("essential")}
-          className="rounded-lg border border-white/20 px-3 py-1.5 font-display text-xs font-semibold text-white/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+          className="h-8 rounded-lg border border-white/[0.14] px-3 font-sans text-xs font-medium text-[#ABA69D] transition-colors duration-150 hover:bg-white/[0.06] hover:text-[#F3F1EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
         >
           Solo esenciales
         </button>

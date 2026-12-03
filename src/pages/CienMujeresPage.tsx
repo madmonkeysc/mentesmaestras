@@ -205,25 +205,20 @@ export function CienMujeresPage() {
       {/* 2. LEAD MAGNET REAL: CÓDIGO CIEN (PDF DESCARGABLE) */}
       <CodigoCienLeadMagnet />
 
-      {/* 3. SISTEMA DE AUTORIDAD (MISMO ESTILO MINIMALISTA NOTCHED CON ACENTO DORADO) */}
-      <section
-        data-character-pose="magnifying"
-        data-character-theme="light"
-        data-character-tip="Buscando..."
-        className="bg-white py-24 text-[#0A0A0E] sm:py-28"
-      >
+      {/* 3. SISTEMA DE AUTORIDAD (MINIMALISMO NOTCHED CON ACENTO DORADO) */}
+      <section className="bg-white py-24 text-[#161513] sm:py-28">
         <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
             <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div className="max-w-2xl">
-                <span className="mb-2 inline-flex items-center gap-2 font-condensed text-xs font-semibold uppercase tracking-[0.2em] text-[#9E7316]">
+                <span className="mb-2 inline-flex items-center gap-2 font-mono text-xs font-medium text-[#8C6514]">
                   <span className="h-px w-6 bg-[#D4AF37]" aria-hidden="true" />
                   Por qué publicar en 100 Mujeres
                 </span>
-                <h2 className="font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-extrabold leading-tight">
-                  El sistema que convierte tu historia en autoridad permanente.
+                <h2 className="font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-medium leading-[1.08] tracking-[-0.02em]">
+                  El sistema que convierte tu historia en autoridad permanente
                 </h2>
-                <p className="mt-2.5 text-sm text-[#43434D] sm:text-base">
+                <p className="mt-2.5 text-sm text-[#55514B] sm:text-base">
                   Olvídate del «Lobo Solitario» o de competir por likes efímeros: súmate a una
                   edición colectiva curada con embudo impreso y lanzamiento coordinado.
                 </p>
@@ -233,7 +228,7 @@ export function CienMujeresPage() {
                 onClick={openModal}
                 variant="outline"
                 size="sm"
-                className="border-[#D4AF37]/70 text-[#0A0A0E] hover:bg-[#D4AF37]/10"
+                className="border-[#D4AF37]/70 text-[#161513] hover:bg-[#D4AF37]/10"
               >
                 Apartar mi capítulo →
               </MagneticButton>
@@ -287,14 +282,13 @@ export function CienMujeresPage() {
             </ScrollReveal>
           </div>
 
-          <div className="mt-14 grid grid-cols-2 gap-6 border-t border-black/10 pt-8 sm:grid-cols-4">
+          <div className="mt-14 grid grid-cols-2 gap-6 border-t border-black/[0.08] pt-8 sm:grid-cols-4">
             {SYSTEM_METRICS.map((st) => (
-              <div key={st.label} className="flex flex-col">
-                <div className="font-display text-3xl font-extrabold tracking-tight text-[#0A0A0E] sm:text-4xl">
+              <div key={st.label} className="flex flex-col border-l border-[#D4AF37]/45 pl-4">
+                <div className="font-display text-3xl font-medium tabular-nums tracking-tight text-[#161513] sm:text-4xl">
                   <AnimatedCounter value={st.value} suffix={st.suffix} />
                 </div>
-                <span className="mt-1.5 inline-flex items-center gap-2 text-xs font-medium text-[#43434D] sm:text-sm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" aria-hidden="true" />
+                <span className="mt-1.5 text-xs font-medium text-[#55514B] sm:text-sm">
                   {st.label}
                 </span>
               </div>
@@ -303,23 +297,18 @@ export function CienMujeresPage() {
         </div>
       </section>
 
-      {/* 4. LOS 6 BENEFICIOS ESTRATÉGICOS (MINIMALISMO OBSIDIANA + DORADO) */}
-      <section
-        data-character-pose="writing"
-        data-character-theme="dark"
-        data-character-tip="Escribiendo..."
-        className="border-t border-white/10 bg-[#070709] py-24 text-white sm:py-28"
-      >
+      {/* 4. LOS 6 BENEFICIOS ESTRATÉGICOS (OBSIDIANA + DORADO) */}
+      <section className="border-t border-white/[0.08] bg-[#0C0B0A] py-24 text-white sm:py-28">
         <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
             <div className="mb-14 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#E5C45E]">
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[#E5C45E]">
                   <span className="h-px w-6 bg-[#D4AF37]" aria-hidden="true" />
                   Arquitectura de valor editorial
                 </span>
-                <h2 className="mt-3 font-display text-[clamp(1.9rem,3.6vw,2.85rem)] font-extrabold leading-tight">
-                  6 razones estratégicas para ocupar un capítulo en esta edición.
+                <h2 className="mt-3 font-display text-[clamp(1.9rem,3.6vw,2.85rem)] font-medium leading-[1.08] tracking-[-0.02em]">
+                  6 razones estratégicas para ocupar un capítulo en esta edición
                 </h2>
               </div>
               <MagneticButton onClick={openModal} variant="dark-outline" size="sm">
@@ -331,15 +320,15 @@ export function CienMujeresPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {BENEFITS.map((item, idx) => (
               <ScrollReveal key={item.num} delay={idx * 0.04}>
-                <div className="flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-[#0E0E13] p-7 transition-colors duration-300 hover:border-[#D4AF37]/45">
+                <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#171615] p-7 transition-colors duration-200 hover:border-[#D4AF37]/45">
                   <div>
-                    <span className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#E5C45E]">
+                    <span className="font-mono text-xs font-medium tabular-nums text-[#E5C45E]">
                       {item.num}
                     </span>
-                    <h3 className="mt-3 font-display text-xl font-bold leading-snug text-white">
+                    <h3 className="mt-3 font-sans text-xl font-medium leading-snug text-white">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-white/70">{item.text}</p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#C8C3B9]">{item.text}</p>
                   </div>
                 </div>
               </ScrollReveal>
@@ -348,39 +337,34 @@ export function CienMujeresPage() {
         </div>
       </section>
 
-      {/* 5. CURADURÍA DE COAUTORAS: PERFILES + FILTRO SÍ / NO (GRIS ARQUITECTÓNICO) */}
-      <section
-        data-character-pose="magnifying"
-        data-character-theme="light"
-        data-character-tip="Buscando..."
-        className="border-t border-black/10 bg-[#F7F7F9] py-24 text-[#0A0A0E] sm:py-28"
-      >
+      {/* 5. CURADURÍA DE COAUTORAS: PERFILES + FILTRO SÍ / NO */}
+      <section className="border-t border-black/[0.08] bg-[#F7F5F0] py-24 text-[#161513] sm:py-28">
         <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
             <div className="mb-12 max-w-2xl">
-              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#9E7316]">
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[#8C6514]">
                 <span className="h-px w-6 bg-[#D4AF37]" aria-hidden="true" />
                 Curaduría de élite
               </span>
-              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-extrabold">
+              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium leading-[1.08] tracking-[-0.02em]">
                 ¿Eres una de las 100 Mujeres?
               </h2>
-              <p className="mt-3 text-base text-[#43434D]">{collectionData.audience}</p>
+              <p className="mt-3 text-base text-[#55514B]">{collectionData.audience}</p>
             </div>
           </ScrollReveal>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PROFILES.map((p, idx) => (
               <ScrollReveal key={p.code} delay={idx * 0.04}>
-                <div className="flex h-full flex-col justify-between rounded-3xl border border-black/10 bg-white p-7 shadow-sm transition-shadow hover:shadow-md">
+                <div className="flex h-full flex-col justify-between rounded-2xl border border-black/[0.08] bg-white p-7 transition-colors hover:border-black/20">
                   <div>
-                    <span className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#9E7316]">
+                    <span className="font-mono text-xs font-medium tabular-nums text-[#8C6514]">
                       {p.code}
                     </span>
-                    <h3 className="mt-2.5 font-display text-lg font-bold text-[#0A0A0E]">
+                    <h3 className="mt-2.5 font-sans text-lg font-medium text-[#161513]">
                       {p.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#43434D]">{p.desc}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#55514B]">{p.desc}</p>
                   </div>
                 </div>
               </ScrollReveal>
@@ -388,28 +372,28 @@ export function CienMujeresPage() {
           </div>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <div className="rounded-3xl border border-[#D4AF37]/45 bg-[#070709] p-7 text-white shadow-lg sm:p-8">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/45 bg-white/5 px-3.5 py-1 font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[#E5C45E]">
-                Esta convocatoria SÍ es para ti si…
+            <div className="rounded-2xl border border-[#D4AF37]/45 bg-[#0C0B0A] p-7 text-white sm:p-8">
+              <span className="inline-flex items-center rounded-md border border-[#D4AF37]/45 bg-[#171615] px-2.5 py-0.5 font-mono text-xs font-medium text-[#E5C45E]">
+                Esta convocatoria sí es para ti si…
               </span>
-              <ul className="mt-5 space-y-3 text-sm text-white/85">
+              <ul className="mt-5 space-y-3 text-sm text-[#EDEAE2]">
                 {FIT_YES.map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#E5C45E]" aria-hidden="true" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#E5C45E]" strokeWidth={1.5} aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-3xl border border-black/10 bg-white p-7 text-[#0A0A0E] shadow-sm sm:p-8">
-              <span className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-[#F7F7F9] px-3.5 py-1 font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[#43434D]">
-                NO es para ti si…
+            <div className="rounded-2xl border border-black/[0.08] bg-white p-7 text-[#161513] sm:p-8">
+              <span className="inline-flex items-center rounded-md border border-black/[0.12] bg-[#F7F5F0] px-2.5 py-0.5 font-mono text-xs font-medium text-[#55514B]">
+                No es para ti si…
               </span>
-              <ul className="mt-5 space-y-3 text-sm text-[#43434D]">
+              <ul className="mt-5 space-y-3 text-sm text-[#55514B]">
                 {FIT_NO.map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
-                    <X className="mt-0.5 h-4 w-4 shrink-0 text-[#0A0A0E]" aria-hidden="true" />
+                    <X className="mt-0.5 h-4 w-4 shrink-0 text-[#161513]" strokeWidth={1.5} aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -420,27 +404,18 @@ export function CienMujeresPage() {
       </section>
 
       {/* 6. LA OFERTA IRRESISTIBLE + 3 BONOS + SELLO DE CERTEZA */}
-      <section
-        id="oferta-irresistible"
-        data-character-pose="idea"
-        data-character-theme="dark"
-        data-character-tip="El paquete completo para publicar tu capítulo."
-        className="editorial-grain bg-[#070709] py-24 text-white sm:py-28"
-      >
+      <section id="oferta-irresistible" className="bg-[#0C0B0A] py-24 text-white sm:py-28">
         <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
             <div className="mx-auto mb-14 max-w-3xl text-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/45 bg-white/5 px-3.5 py-1 font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[#E5C45E]">
+              <span className="inline-flex items-center gap-2 rounded-md border border-[#D4AF37]/45 bg-[#171615] px-2.5 py-1 font-mono text-xs font-medium text-[#E5C45E]">
                 Edición integral · Llave en mano
               </span>
-              <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3.1rem)] font-extrabold leading-tight">
+              <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.08] tracking-[-0.02em]">
                 Todo lo que integra tu lugar dentro de{" "}
-                <span className="bg-gradient-to-r from-[#C6972C] via-[#F2D98D] to-[#C6972C] bg-clip-text font-light italic text-transparent">
-                  100 Mujeres Cambiando el Mundo
-                </span>
-                .
+                <span className="text-[#E5C45E]">100 Mujeres Cambiando el Mundo</span>
               </h2>
-              <p className="mt-3.5 text-sm text-white/75 sm:text-base">
+              <p className="mt-3.5 text-sm text-[#C8C3B9] sm:text-base">
                 Producción editorial de principio a fin, embudo QR integrado y tres bonos exclusivos
                 de esta edición.
               </p>
@@ -449,18 +424,18 @@ export function CienMujeresPage() {
 
           <div className="grid items-start gap-8 lg:grid-cols-[1.08fr_0.92fr]">
             {/* Stack Principal */}
-            <div className="rounded-3xl border border-white/12 bg-[#0E0E13] p-7 sm:p-9">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#171615] p-7 sm:p-9">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-5">
                 <div>
-                  <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#E5C45E]">
-                    Stack Editorial Principal
+                  <span className="font-mono text-xs font-medium text-[#E5C45E]">
+                    Stack editorial principal
                   </span>
-                  <h3 className="mt-1 font-display text-2xl font-bold text-white">
+                  <h3 className="mt-1 font-sans text-2xl font-medium text-white">
                     6 entregables incluidos en tu coautoría
                   </h3>
                 </div>
-                <span className="rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/15 px-3.5 py-1 font-mono text-xs font-bold text-[#E5C45E]">
-                  100 Cupos
+                <span className="rounded-md border border-[#D4AF37]/45 bg-[#D4AF37]/15 px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[#E5C45E]">
+                  100 cupos
                 </span>
               </div>
 
@@ -468,46 +443,52 @@ export function CienMujeresPage() {
                 {STACK_DELIVERABLES.map((item, idx) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3.5 rounded-2xl border border-white/8 bg-[#070709]/65 p-4"
+                    className="flex items-start gap-3.5 rounded-xl border border-white/[0.08] bg-[#0C0B0A] p-4"
                   >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#E5C45E] to-[#B8891E] font-mono text-xs font-extrabold text-[#070709]">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#D4AF37] font-mono text-xs font-medium tabular-nums text-[#0C0B0A]">
                       0{idx + 1}
                     </span>
-                    <span className="text-sm leading-relaxed text-white/88 sm:text-base">{item}</span>
+                    <span className="text-sm leading-relaxed text-[#EDEAE2] sm:text-base">
+                      {item}
+                    </span>
                   </li>
                 ))}
               </ul>
             </div>
 
             {/* 3 Bonos + Garantía de Certeza + CTAs */}
-            <div className="rounded-3xl border border-[#D4AF37]/60 bg-[#0E0E13] p-7 shadow-[0_28px_80px_rgba(0,0,0,0.5)] sm:p-9">
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#E5C45E]">
+            <div className="rounded-2xl border border-[#D4AF37]/45 bg-[#171615] p-7 sm:p-9">
+              <span className="font-mono text-xs font-medium text-[#E5C45E]">
                 Bonos exclusivos de convocatoria
               </span>
               <div className="mt-5 space-y-4">
                 {BONUSES.map((bonus) => (
                   <div
                     key={bonus.badge}
-                    className="rounded-2xl border border-white/10 bg-[#070709]/80 p-4"
+                    className="rounded-xl border border-white/[0.08] bg-[#0C0B0A] p-4"
                   >
-                    <span className="inline-block rounded bg-gradient-to-r from-[#C6972C] to-[#E5C45E] px-2 py-0.5 font-mono text-[0.65rem] font-bold uppercase tracking-wider text-[#070709]">
+                    <span className="inline-block rounded-md bg-[#D4AF37] px-2 py-0.5 font-mono text-xs font-medium text-[#0C0B0A]">
                       {bonus.badge}
                     </span>
-                    <h4 className="mt-2 font-display text-base font-bold text-white">
+                    <h4 className="mt-2 font-sans text-base font-medium text-white">
                       {bonus.title}
                     </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-white/70 sm:text-sm">
+                    <p className="mt-1 text-xs leading-relaxed text-[#C8C3B9] sm:text-sm">
                       {bonus.desc}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-6 rounded-2xl border border-[#D4AF37]/30 bg-[#070709] p-4">
+              <div className="mt-6 rounded-xl border border-[#D4AF37]/30 bg-[#0C0B0A] p-4">
                 <div className="flex items-start gap-3">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#E5C45E]" aria-hidden="true" />
-                  <div className="text-xs leading-relaxed text-white/78">
-                    <strong className="block text-white">
+                  <ShieldCheck
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#E5C45E]"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                  <div className="text-xs leading-relaxed text-[#C8C3B9]">
+                    <strong className="block font-medium text-white">
                       Certeza de publicación y transparencia editorial
                     </strong>
                     Los libros contratados se producen y publican hasta concretar la obra. Consulta
@@ -540,13 +521,13 @@ export function CienMujeresPage() {
                 </MagneticButton>
               </div>
 
-              <p className="mt-4 text-center text-xs text-white/65">
+              <p className="mt-4 text-center text-xs text-[#9C968D]">
                 ¿Prefieres resolver dudas antes?{" "}
                 <a
                   href={waLink(waMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#E5C45E] underline underline-offset-4"
+                  className="font-medium text-[#E5C45E] underline underline-offset-4"
                 >
                   Escríbenos por WhatsApp ↗
                 </a>
@@ -556,22 +537,17 @@ export function CienMujeresPage() {
         </div>
       </section>
 
-      {/* 7. TU RUTA COMO COAUTORA EN 4 PASOS (LÍNEA EDITORIAL DORADA LIMPIA) */}
-      <section
-        data-character-pose="writing"
-        data-character-theme="light"
-        data-character-tip="Escribiendo..."
-        className="bg-white py-24 text-[#0A0A0E] sm:py-28"
-      >
+      {/* 7. TU RUTA COMO COAUTORA EN 4 PASOS (LÍNEA EDITORIAL DORADA) */}
+      <section className="bg-white py-24 text-[#161513] sm:py-28">
         <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
             <div className="mb-12 max-w-2xl">
-              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#9E7316]">
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[#8C6514]">
                 <span className="h-px w-6 bg-[#D4AF37]" aria-hidden="true" />
                 Proceso guiado de principio a fin
               </span>
-              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-extrabold">
-                De tu postulación al lanzamiento en 4 etapas claras.
+              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-medium leading-[1.08] tracking-[-0.02em]">
+                De tu postulación al lanzamiento en 4 etapas claras
               </h2>
             </div>
           </ScrollReveal>
@@ -580,13 +556,13 @@ export function CienMujeresPage() {
             {JOURNEY_STEPS.map((st, idx) => (
               <ScrollReveal key={st.step} delay={idx * 0.04}>
                 <div className="flex h-full flex-col border-t-2 border-[#D4AF37] pt-5">
-                  <span className="font-mono text-xs font-bold tracking-[0.16em] text-[#9E7316]">
-                    ETAPA {st.step}
+                  <span className="font-mono text-xs font-medium tabular-nums text-[#8C6514]">
+                    Etapa {st.step}
                   </span>
-                  <h3 className="mt-2 font-display text-lg font-bold text-[#0A0A0E]">
+                  <h3 className="mt-2 font-sans text-lg font-medium text-[#161513]">
                     {st.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#43434D]">{st.desc}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#55514B]">{st.desc}</p>
                 </div>
               </ScrollReveal>
             ))}
@@ -594,23 +570,18 @@ export function CienMujeresPage() {
         </div>
       </section>
 
-      {/* 8. PRUEBA SOCIAL REAL: 7 COAUTORAS PUBLICADAS + OBRAS HERMANAS */}
-      <section
-        data-character-pose="reading"
-        data-character-theme="dark"
-        data-character-tip="Leyendo..."
-        className="border-t border-white/10 bg-[#070709] py-24 text-white sm:py-28"
-      >
+      {/* 8. PRUEBA SOCIAL REAL: 13 COAUTORAS PUBLICADAS + OBRAS HERMANAS */}
+      <section className="border-t border-white/[0.08] bg-[#0C0B0A] py-24 text-white sm:py-28">
         <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
             <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#E5C45E]">
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[#E5C45E]">
                   <span className="h-px w-6 bg-[#D4AF37]" aria-hidden="true" />
                   13 autoras reales publicadas en Renuncia y ¡Fracasa!
                 </span>
-                <h2 className="mt-3 font-display text-[clamp(1.85rem,3.4vw,2.65rem)] font-extrabold">
-                  Mujeres líderes que ya confiaron en Mentes Maestras Editorial.
+                <h2 className="mt-3 font-display text-[clamp(1.85rem,3.4vw,2.65rem)] font-medium leading-[1.08] tracking-[-0.02em]">
+                  Mujeres líderes que ya confiaron en Mentes Maestras Editorial
                 </h2>
               </div>
               <div className="flex flex-wrap gap-2.5">
@@ -628,7 +599,7 @@ export function CienMujeresPage() {
             {publishedWomen.map((woman) => (
               <div
                 key={woman.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0E0E13] transition-colors hover:border-[#D4AF37]/45"
+                className="flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#171615] transition-colors hover:border-[#D4AF37]/45"
               >
                 <div className="aspect-square overflow-hidden bg-white">
                   <img
@@ -640,14 +611,14 @@ export function CienMujeresPage() {
                         ? { transform: AUTHOR_BADGE_META[woman.id].imageTransform }
                         : undefined
                     }
-                    className="h-full w-full object-cover object-top grayscale transition-transform duration-300"
+                    className="h-full w-full object-cover object-top grayscale"
                   />
                 </div>
                 <div className="p-3.5">
-                  <h3 className="font-display text-sm font-bold leading-snug text-white">
+                  <h3 className="font-sans text-sm font-medium leading-snug text-white">
                     {woman.name}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-white/65">
+                  <p className="mt-1 line-clamp-2 text-xs leading-snug text-[#C8C3B9]">
                     {woman.role.replace(/^Coautora · /, "")}
                   </p>
                 </div>
@@ -655,18 +626,18 @@ export function CienMujeresPage() {
             ))}
           </div>
 
-          <div className="grid items-center gap-10 rounded-3xl border border-white/10 bg-[#0E0E13] p-7 sm:p-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="grid items-center gap-10 rounded-2xl border border-white/[0.08] bg-[#171615] p-7 sm:p-10 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#E5C45E]">
+              <span className="font-mono text-xs font-medium text-[#E5C45E]">
                 Respaldo real del sello
               </span>
-              <h3 className="mt-2.5 font-display text-[clamp(1.7rem,3vw,2.35rem)] font-extrabold">
-                Obras colaborativas publicadas que avalan nuestro método.
+              <h3 className="mt-2.5 font-sans text-[clamp(1.5rem,2.6vw,2rem)] font-medium leading-snug text-white">
+                Obras colaborativas publicadas que avalan nuestro método
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
-                Libros como <strong className="text-white">Renuncia, Somos Recursos Humanos</strong>{" "}
+              <p className="mt-3 text-sm leading-relaxed text-[#C8C3B9] sm:text-base">
+                Libros como <strong className="font-medium text-white">Renuncia, Somos Recursos Humanos</strong>{" "}
                 (escrito por 10 especialistas y disponible en Amazon) y{" "}
-                <strong className="text-white">¡Fracasa!</strong> demuestran la solidez editorial y
+                <strong className="font-medium text-white">¡Fracasa!</strong> demuestran la solidez editorial y
                 comercial detrás de cada colección colaborativa de Mentes Maestras.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
@@ -684,13 +655,13 @@ export function CienMujeresPage() {
                 src="/assets/img/covers/renuncia.webp"
                 alt="Portada de Renuncia, Somos Recursos Humanos"
                 loading="lazy"
-                className="w-full rounded-2xl border border-white/15 object-cover shadow-2xl"
+                className="w-full rounded-xl border border-white/[0.1] object-cover"
               />
               <img
                 src="/assets/img/covers/fracasa.webp"
                 alt="Portada de ¡Fracasa! Porque el éxito comienza con un tropiezo"
                 loading="lazy"
-                className="w-full rounded-2xl border border-white/15 object-cover shadow-2xl"
+                className="w-full rounded-xl border border-white/[0.1] object-cover"
               />
             </div>
           </div>
@@ -702,34 +673,25 @@ export function CienMujeresPage() {
         id="preguntas-100-mujeres"
         accent="gold"
         eyebrow="Resuelve tus dudas"
-        heading="Preguntas frecuentes de futuras coautoras."
+        heading="Preguntas frecuentes de futuras coautoras"
         subtitle="Claridad total sobre tiempos, escritura acompañada, código QR en tu capítulo, comercialización exclusiva e inversión."
         items={CIEN_MUJERES_FAQS}
       />
 
       {/* 10. CIERRE FINAL DE ÉLITE */}
-      <section
-        data-character-pose="jumping"
-        data-character-theme="dark"
-        data-character-tip="¡Brincando!"
-        className="editorial-grain relative overflow-hidden border-t border-white/10 bg-[#070709] py-24 text-white sm:py-28"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.16),transparent_68%)] blur-3xl"
-        />
-        <div className="container relative z-10 mx-auto max-w-3xl px-5 text-center">
+      <section className="border-t border-white/[0.08] bg-[#0C0B0A] py-24 text-white sm:py-28">
+        <div className="container mx-auto max-w-3xl px-5 text-center">
           <ScrollReveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/45 bg-white/5 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#E5C45E]">
+            <span className="inline-flex items-center rounded-md border border-[#D4AF37]/45 bg-[#171615] px-2.5 py-1 font-mono text-xs font-medium text-[#E5C45E]">
               ¿Eres una de las 100?
             </span>
-            <h2 className="mt-4 font-display text-[clamp(2rem,4.2vw,3.3rem)] font-extrabold leading-tight">
+            <h2 className="mt-4 font-display text-[clamp(2rem,4.2vw,3.3rem)] font-medium leading-[1.08] tracking-[-0.02em]">
               Deja de perseguir al algoritmo.{" "}
-              <span className="bg-gradient-to-r from-[#C6972C] via-[#F2D98D] to-[#C6972C] bg-clip-text font-light italic text-transparent">
-                Deja que tu legado trabaje por ti 24/7.
+              <span className="text-[#E5C45E]">
+                Deja que tu legado trabaje por ti 24/7
               </span>
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base text-white/75">
+            <p className="mx-auto mt-4 max-w-xl text-base text-[#C8C3B9]">
               Postúlate hoy para formar parte de esta edición junto a Fundación Chingonas y
               Poderosas, o descarga primero la guía gratuita «Código Cien».
             </p>

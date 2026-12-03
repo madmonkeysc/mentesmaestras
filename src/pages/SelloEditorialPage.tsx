@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Check, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Check, ShieldCheck, X } from "lucide-react";
 import { MM_DATA, type FaqItem } from "@/data/editorialData";
 import { waLink } from "@/lib/utils";
 import { AuthorProfileForm } from "@/components/AuthorProfileForm";
@@ -110,40 +110,37 @@ export function SelloEditorialPage() {
     <>
       {/* 1. HERO ESTUDIO VOLUMÉTRICO ADAPTADO A MENTES MAESTRAS */}
       <VolumetricStudio
-        characterPose="writing"
-        characterTheme="dark"
-        characterTip="Escribiendo..."
-        className="flex min-h-[680px] items-center border-b border-white/10 py-24 sm:min-h-[780px] sm:py-28"
+        className="flex min-h-[680px] items-center border-b border-white/[0.08] py-24 sm:min-h-[760px] sm:py-28"
       >
         <div className="container mx-auto flex max-w-4xl flex-col items-center px-5 pt-10 text-center sm:pt-14">
           <nav
-            className="pointer-events-auto mb-5 flex items-center justify-center gap-2 font-mono text-xs text-white/60"
+            className="pointer-events-auto mb-5 flex items-center justify-center gap-2 font-mono text-xs text-[#ABA69D]"
             aria-label="Ruta de navegación"
           >
             <Link to="/" className="hover:text-[#FCF200]">
               Inicio
             </Link>
             <span>/</span>
-            <span className="text-white">Sello Editorial</span>
+            <span className="text-[#F3F1EC]">Sello Editorial</span>
           </nav>
 
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[#FCF200] backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-[#FCF200]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[#FCF200]">
+            <span className="h-px w-5 bg-[#FCF200]" aria-hidden="true" />
             Sello Editorial Integral · Publica tu libro propio
           </span>
 
-          <h1 className="mt-6 max-w-3xl bg-gradient-to-b from-white via-white to-white/55 bg-clip-text font-display text-[clamp(2.35rem,5.2vw,4.15rem)] font-extrabold leading-[1.03] tracking-[-0.035em] text-transparent">
-            Tu libro propio, con rigor de sello editorial.
+          <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.35rem,5.2vw,4.15rem)] font-medium leading-[1.04] tracking-[-0.025em] text-[#F3F1EC]">
+            Tu libro propio, con rigor de sello editorial
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/72 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#ABA69D] sm:text-lg">
             Trabajamos de forma integral desde el primer boceto e índice hasta la corrección,
             diseño, distribución en Amazon y lanzamiento estratégico para posicionar tu marca
             personal.
           </p>
 
-          <div className="pointer-events-auto mt-9 flex flex-wrap items-center justify-center gap-3.5">
-            <MagneticButton href="#perfil-autor-sello" variant="sheen" size="lg">
+          <div className="pointer-events-auto mt-8 flex flex-wrap items-center justify-center gap-3">
+            <MagneticButton href="#perfil-autor-sello" variant="gold" size="lg">
               Evaluar mi proyecto editorial →
             </MagneticButton>
             <MagneticButton href="#metodo-fases" variant="dark-outline" size="lg">
@@ -151,7 +148,7 @@ export function SelloEditorialPage() {
             </MagneticButton>
           </div>
 
-          <div className="pointer-events-auto mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-xs text-white/60">
+          <div className="pointer-events-auto mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-xs text-[#ABA69D]">
             <span>5 fases acompañadas</span>
             <span>·</span>
             <span>Corrección y diseño profesional</span>
@@ -160,7 +157,7 @@ export function SelloEditorialPage() {
             <span>·</span>
             <Link
               to="/diagnostico?preset=borrador"
-              className="font-semibold text-[#FCF200] underline underline-offset-4 hover:text-white"
+              className="font-medium text-[#FCF200] underline underline-offset-4 hover:text-[#F3F1EC]"
             >
               Diagnóstico en 60 s ↗
             </Link>
@@ -168,27 +165,22 @@ export function SelloEditorialPage() {
         </div>
       </VolumetricStudio>
 
-      {/* 2. SECCIÓN MINIMALISTA CON TARJETAS CÓNCAVAS (MISMA LÍNEA QUE POR QUÉ PUBLICAR CON ESTRATEGIA) */}
-      <section
-        data-character-pose="magnifying"
-        data-character-theme="light"
-        data-character-tip="Buscando..."
-        className="bg-white py-24 text-[#0A0A0E] sm:py-28"
-      >
+      {/* 2. SECCIÓN MINIMALISTA CON TARJETAS CÓNCAVAS */}
+      <section className="bg-white py-20 text-[#161513] sm:py-24">
         <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
             <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div className="max-w-2xl">
-                <span className="mb-2 inline-flex items-center gap-2 font-condensed text-xs font-semibold uppercase tracking-[0.2em] text-[#0A0A0E]">
-                  <span className="h-px w-6 bg-[#0A0A0E]" aria-hidden="true" />
+                <span className="mb-2 inline-flex items-center gap-2.5 font-mono text-xs font-medium text-[#736E66]">
+                  <span className="h-px w-5 bg-[#161513]/25" aria-hidden="true" />
                   Estándar del Sello Editorial
                 </span>
-                <h2 className="font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-extrabold leading-tight">
-                  Criterios de excelencia desde el manuscrito hasta el escenario.
+                <h2 className="font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-medium leading-[1.08]">
+                  Criterios de excelencia desde el manuscrito hasta el escenario
                 </h2>
-                <p className="mt-2.5 text-sm text-[#43434D] sm:text-base">
+                <p className="mt-2.5 text-sm text-[#55514B] sm:text-base">
                   Cada volumen publicado bajo Mentes Maestras Editorial integra oficio literario,
-                  acabado de lujo y estrategia comercial.
+                  acabado cuidado y estrategia comercial.
                 </p>
               </div>
 
@@ -216,14 +208,13 @@ export function SelloEditorialPage() {
             ))}
           </div>
 
-          <div className="mt-14 grid grid-cols-2 gap-6 border-t border-black/10 pt-8 sm:grid-cols-4">
+          <div className="mt-14 grid grid-cols-2 gap-6 border-t border-black/[0.08] pt-8 sm:grid-cols-4">
             {SELLO_METRICS.map((st) => (
-              <div key={st.label} className="flex flex-col">
-                <div className="font-display text-3xl font-extrabold tracking-tight text-[#0A0A0E] sm:text-4xl">
+              <div key={st.label} className="flex flex-col border-l border-black/[0.08] pl-4">
+                <div className="font-mono text-3xl font-medium tabular-nums tracking-[-0.02em] text-[#161513] sm:text-4xl">
                   <AnimatedCounter value={st.value} suffix={st.suffix} />
                 </div>
-                <span className="mt-1.5 inline-flex items-center gap-2 text-xs font-medium text-[#43434D] sm:text-sm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#FCF200]" aria-hidden="true" />
+                <span className="mt-1.5 text-xs text-[#55514B] sm:text-sm">
                   {st.label}
                 </span>
               </div>
@@ -232,26 +223,23 @@ export function SelloEditorialPage() {
         </div>
       </section>
 
-      {/* 3. EL MÉTODO INTEGRAL EN 5 FASES INTERACTIVO (OBSIDIANA DE LUJO) */}
+      {/* 3. EL MÉTODO INTEGRAL EN 5 FASES INTERACTIVO */}
       <section
         id="metodo-fases"
-        data-character-pose="writing"
-        data-character-theme="dark"
-        data-character-tip="Escribiendo..."
-        className="border-t border-white/10 bg-[#070709] py-24 text-white sm:py-28"
+        className="border-t border-white/[0.08] bg-[#0C0B0A] py-20 text-[#F3F1EC] sm:py-24"
       >
         <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
             <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#FCF200]">
-                  <span className="h-px w-6 bg-[#FCF200]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 font-mono text-xs text-[#FCF200]">
+                  <span className="h-px w-5 bg-[#FCF200]" aria-hidden="true" />
                   Proceso paso a paso
                 </span>
-                <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-extrabold">
+                <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium">
                   ¿Qué incluye publicar bajo el Sello Mentes Maestras?
                 </h2>
-                <p className="mt-2.5 text-sm text-white/75 sm:text-base">
+                <p className="mt-2.5 text-sm text-[#ABA69D] sm:text-base">
                   Selecciona cada fase para conocer la duración estimada y los entregables
                   concretos de nuestro equipo editorial.
                 </p>
@@ -259,7 +247,7 @@ export function SelloEditorialPage() {
               <img
                 src="/assets/img/sello-mm.png"
                 alt="Emblema oficial del Sello Mentes Maestras Editorial"
-                className="h-20 w-20 shrink-0 object-contain"
+                className="h-16 w-16 shrink-0 object-contain"
               />
             </div>
           </ScrollReveal>
@@ -275,20 +263,20 @@ export function SelloEditorialPage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActivePhaseId(phase.id)}
-                    className={`w-full rounded-2xl border p-5 text-left transition-all ${
+                    className={`w-full rounded-xl border p-5 text-left transition-colors duration-150 ${
                       active
-                        ? "border-[#FCF200]/70 bg-[#14141B] text-white shadow-[0_14px_34px_rgba(0,0,0,0.45)]"
-                        : "border-white/10 bg-[#0E0E13] text-white/80 hover:border-white/30"
+                        ? "border-[#FCF200]/65 bg-[#171615] text-[#F3F1EC]"
+                        : "border-white/[0.08] bg-[#141311] text-[#ABA69D] hover:border-white/[0.2]"
                     }`}
                   >
                     <span
-                      className={`font-mono text-xs font-bold uppercase ${
-                        active ? "text-[#FCF200]" : "text-white/50"
+                      className={`font-mono text-xs font-medium ${
+                        active ? "text-[#FCF200]" : "text-[#7D7870]"
                       }`}
                     >
                       Fase {phase.code} · {phase.duration}
                     </span>
-                    <strong className="mt-1 block font-display text-base font-bold text-white">
+                    <strong className="mt-1 block font-sans text-base font-medium text-[#F3F1EC]">
                       {phase.title}
                     </strong>
                   </button>
@@ -296,40 +284,40 @@ export function SelloEditorialPage() {
               })}
             </div>
 
-            <div className="rounded-3xl border border-white/12 bg-[#0E0E13] p-7 sm:p-10">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#171615] p-7 sm:p-10">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentPhase.id}
                   initial={prefersReduced ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <span className="inline-block rounded-full border border-[#FCF200]/45 bg-[#FCF200]/10 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#FCF200]">
+                  <span className="inline-block rounded-md border border-[#FCF200]/40 bg-[#FCF200]/10 px-2.5 py-0.5 font-mono text-xs font-medium text-[#FCF200]">
                     Fase {currentPhase.code} · {currentPhase.duration}
                   </span>
-                  <h3 className="mt-4 font-display text-2xl font-extrabold text-white">
+                  <h3 className="mt-4 font-display text-2xl font-medium text-[#F3F1EC]">
                     {currentPhase.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-[#ABA69D] sm:text-base">
                     {currentPhase.summary}
                   </p>
-                  <h4 className="mt-7 font-mono text-xs font-bold uppercase tracking-[0.14em] text-white/55">
+                  <h4 className="mt-7 font-mono text-xs text-[#7D7870]">
                     Entregables concretos
                   </h4>
-                  <ul className="mt-3.5 space-y-3 text-sm text-white/88">
+                  <ul className="mt-3 space-y-2.5 text-sm text-[#F3F1EC]">
                     {currentPhase.deliverables.map((d) => (
                       <li
                         key={d}
-                        className="flex items-start gap-3 rounded-2xl border border-white/10 bg-[#070709]/70 p-3.5"
+                        className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#0C0B0A] p-3.5"
                       >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FCF200]" aria-hidden="true" />
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#FCF200]" aria-hidden="true" />
                         <span>{d}</span>
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-7 border-t border-white/10 pt-5">
-                    <MagneticButton href="#perfil-autor-sello" variant="sheen" size="sm">
+                  <div className="mt-7 border-t border-white/[0.08] pt-5">
+                    <MagneticButton href="#perfil-autor-sello" variant="gold" size="sm">
                       Solicitar valoración de esta ruta →
                     </MagneticButton>
                   </div>
@@ -341,57 +329,51 @@ export function SelloEditorialPage() {
       </section>
 
       {/* 4. AUTOPUBLICACIÓN IMPROVISADA VS. SELLO EDITORIAL INTEGRAL */}
-      <section
-        data-character-pose="thinking"
-        data-character-theme="light"
-        data-character-tip="Pensando..."
-        className="bg-white py-24 text-[#0A0A0E] sm:py-28"
-      >
+      <section className="bg-white py-20 text-[#161513] sm:py-24">
         <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
             <div className="mb-12 max-w-2xl">
-              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#43434D]">
-                <span className="h-px w-6 bg-[#0A0A0E]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 font-mono text-xs text-[#736E66]">
+                <span className="h-px w-5 bg-[#161513]/25" aria-hidden="true" />
                 Comparativa de ejecución
               </span>
-              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-extrabold">
-                La diferencia entre subir un archivo y publicar una obra con respaldo.
+              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium">
+                La diferencia entre subir un archivo y publicar una obra con respaldo
               </h2>
             </div>
           </ScrollReveal>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-3xl border border-black/10 bg-[#F7F7F9] p-7 sm:p-9">
-              <span className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-3.5 py-1 font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[#43434D]">
+            <div className="rounded-2xl border border-black/[0.08] bg-[#F7F5F0] p-7 sm:p-9">
+              <span className="inline-flex items-center rounded-md border border-black/[0.1] bg-white px-2.5 py-0.5 font-mono text-xs text-[#55514B]">
                 Autopublicación improvisada
               </span>
-              <h3 className="mt-4 font-display text-xl font-bold text-[#0A0A0E]">
+              <h3 className="mt-4 font-sans text-xl font-medium text-[#161513]">
                 Sin dirección editorial ni posicionamiento
               </h3>
-              <ul className="mt-5 space-y-3.5 text-sm text-[#43434D]">
+              <ul className="mt-5 space-y-3 text-sm text-[#55514B]">
                 {DIY_FRICTION.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <X className="mt-0.5 h-4 w-4 shrink-0 text-[#0A0A0E]" aria-hidden="true" />
+                    <X className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#736E66]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="flex flex-col justify-between rounded-3xl border border-black/15 bg-[#070709] p-7 text-white shadow-[0_24px_60px_rgba(7,7,9,0.16)] sm:p-9">
+            <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0C0B0A] p-7 text-[#F3F1EC] sm:p-9">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[#FCF200]">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 rounded-md border border-white/[0.12] bg-white/[0.05] px-2.5 py-0.5 font-mono text-xs text-[#FCF200]">
                   Sello Editorial Integral
                 </span>
-                <h3 className="mt-4 font-display text-xl font-bold text-white">
+                <h3 className="mt-4 font-sans text-xl font-medium text-[#F3F1EC]">
                   Libro diseñado para impulsar tu autoridad y marca personal
                 </h3>
-                <ul className="mt-5 space-y-3.5 text-sm text-white/85">
+                <ul className="mt-5 space-y-3 text-sm text-[#ABA69D]">
                   {SELLO_ADVANTAGES.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#FCF200]"
+                        className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#FCF200]"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -399,13 +381,13 @@ export function SelloEditorialPage() {
                   ))}
                 </ul>
 
-                <div className="mt-6 rounded-2xl border border-white/12 bg-[#0E0E13] p-4">
+                <div className="mt-6 rounded-xl border border-white/[0.08] bg-[#171615] p-4">
                   <div className="flex items-start gap-3">
                     <ShieldCheck
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#FCF200]"
+                      className="mt-0.5 h-5 w-5 shrink-0 stroke-[1.5] text-[#FCF200]"
                       aria-hidden="true"
                     />
-                    <p className="text-xs leading-relaxed text-white/75">
+                    <p className="text-xs leading-relaxed text-[#ABA69D]">
                       Tu obra se edita y publica con total certeza operativa. Revisa los alcances
                       en{" "}
                       <Link to="/terminos" className="text-[#FCF200] underline underline-offset-2">
@@ -425,7 +407,7 @@ export function SelloEditorialPage() {
               </div>
 
               <div className="mt-7">
-                <MagneticButton href="#perfil-autor-sello" variant="sheen" size="md" className="w-full">
+                <MagneticButton href="#perfil-autor-sello" variant="gold" size="md" className="w-full">
                   Evaluar mi manuscrito o idea →
                 </MagneticButton>
               </div>
@@ -434,24 +416,19 @@ export function SelloEditorialPage() {
         </div>
       </section>
 
-      {/* 5. CURADURÍA DE AUTORES: 3 PUNTOS DE PARTIDA (GRIS ARQUITECTÓNICO) */}
-      <section
-        data-character-pose="magnifying"
-        data-character-theme="light"
-        data-character-tip="Buscando..."
-        className="border-t border-black/10 bg-[#F7F7F9] py-24 text-[#0A0A0E] sm:py-28"
-      >
+      {/* 5. CURADURÍA DE AUTORES: 3 PUNTOS DE PARTIDA */}
+      <section className="border-t border-black/[0.08] bg-[#F7F5F0] py-20 text-[#161513] sm:py-24">
         <div className="container mx-auto max-w-[1200px] px-5">
           <ScrollReveal>
             <div className="mb-12 max-w-2xl">
-              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#43434D]">
-                <span className="h-px w-6 bg-[#0A0A0E]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 font-mono text-xs text-[#736E66]">
+                <span className="h-px w-5 bg-[#161513]/25" aria-hidden="true" />
                 ¿A quién ayudamos?
               </span>
-              <h2 className="mt-3 font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-extrabold">
-                Tres puntos de partida, un acompañamiento a tu medida.
+              <h2 className="mt-3 font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-medium">
+                Tres puntos de partida, un acompañamiento a tu medida
               </h2>
-              <p className="mt-2.5 text-base text-[#43434D]">
+              <p className="mt-2.5 text-base text-[#55514B]">
                 No importa si estás frente a la hoja en blanco o si ya terminaste tu borrador;
                 ajustamos la ruta a tu momento real.
               </p>
@@ -460,15 +437,15 @@ export function SelloEditorialPage() {
 
           <div className="grid gap-6 md:grid-cols-3">
             <ScrollReveal>
-              <div className="flex h-full flex-col justify-between rounded-3xl border border-black/10 bg-white p-7 shadow-sm">
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-black/[0.08] bg-white p-7">
                 <div>
-                  <span className="font-mono text-xs font-bold uppercase text-[#6C6C78]">
-                    PERFIL 01
+                  <span className="font-mono text-xs text-[#736E66]">
+                    Perfil 01
                   </span>
-                  <h3 className="mt-2.5 font-display text-xl font-bold text-[#0A0A0E]">
+                  <h3 className="mt-2.5 font-sans text-xl font-medium text-[#161513]">
                     Nuevos Escritores y Expertos
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#43434D]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#55514B]">
                     Tienes años de experiencia práctica en tu industria, pero necesitas método para
                     ordenar capítulos y sostener el ritmo hasta el borrador final.
                   </p>
@@ -485,22 +462,22 @@ export function SelloEditorialPage() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.06}>
-              <div className="flex h-full flex-col justify-between rounded-3xl border border-black/15 bg-[#070709] p-7 text-white shadow-lg">
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0C0B0A] p-7 text-[#F3F1EC]">
                 <div>
-                  <span className="font-mono text-xs font-bold uppercase text-[#FCF200]">
-                    PERFIL 02
+                  <span className="font-mono text-xs text-[#FCF200]">
+                    Perfil 02
                   </span>
-                  <h3 className="mt-2.5 font-display text-xl font-bold text-white">
+                  <h3 className="mt-2.5 font-sans text-xl font-medium text-[#F3F1EC]">
                     Autores con Trayectoria
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-white/75">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#ABA69D]">
                     Ya cuentas con un manuscrito terminado o títulos anteriores y buscas informe de
                     lectura, corrección experta, mejor portada y estrategia comercial.
                   </p>
                 </div>
                 <MagneticButton
                   to="/diagnostico?preset=borrador"
-                  variant="sheen"
+                  variant="gold"
                   size="sm"
                   className="mt-7 w-full"
                 >
@@ -510,15 +487,15 @@ export function SelloEditorialPage() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.12}>
-              <div className="flex h-full flex-col justify-between rounded-3xl border border-black/10 bg-white p-7 shadow-sm">
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-black/[0.08] bg-white p-7">
                 <div>
-                  <span className="font-mono text-xs font-bold uppercase text-[#6C6C78]">
-                    PERFIL 03
+                  <span className="font-mono text-xs text-[#736E66]">
+                    Perfil 03
                   </span>
-                  <h3 className="mt-2.5 font-display text-xl font-bold text-[#0A0A0E]">
+                  <h3 className="mt-2.5 font-sans text-xl font-medium text-[#161513]">
                     Autores Independientes
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#43434D]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#55514B]">
                     Quieres mantener control de tu proyecto sin caer en errores técnicos de
                     autopublicación, apoyándote en un equipo editorial profesional.
                   </p>
@@ -540,22 +517,19 @@ export function SelloEditorialPage() {
       {/* 6. FORMULARIO PERFILAMIENTO AUTOR PROPIO */}
       <section
         id="perfil-autor-sello"
-        data-character-pose="writing"
-        data-character-theme="light"
-        data-character-tip="Escribiendo..."
-        className="border-t border-black/10 bg-white py-24 text-[#0A0A0E] sm:py-28"
+        className="border-t border-black/[0.08] bg-white py-20 text-[#161513] sm:py-24"
       >
         <div className="container mx-auto max-w-4xl px-5">
           <ScrollReveal>
             <div className="mb-8 max-w-2xl">
-              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#43434D]">
-                <span className="h-px w-6 bg-[#0A0A0E]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 font-mono text-xs text-[#736E66]">
+                <span className="h-px w-5 bg-[#161513]/25" aria-hidden="true" />
                 Evaluación sin compromiso
               </span>
-              <h2 className="mt-2.5 font-display text-[clamp(1.85rem,3.4vw,2.7rem)] font-extrabold">
-                Cuéntanos tu idea o etapa actual de manuscrito.
+              <h2 className="mt-2.5 font-display text-[clamp(1.85rem,3.4vw,2.7rem)] font-medium">
+                Cuéntanos tu idea o etapa actual de manuscrito
               </h2>
-              <p className="mt-2 text-sm text-[#43434D] sm:text-base">
+              <p className="mt-2 text-sm text-[#55514B] sm:text-base">
                 Perfilamos tu proyecto en segundos y te enviamos la orientación adecuada para
                 publicar tu libro individual.
               </p>
@@ -570,36 +544,27 @@ export function SelloEditorialPage() {
       <FaqSection
         id="preguntas-sello-editorial"
         eyebrow="Dudas sobre publicación individual"
-        heading="Preguntas frecuentes del Sello Editorial."
+        heading="Preguntas frecuentes del Sello Editorial"
         subtitle="Todo lo que necesitas saber sobre tiempos estimados, acompañamiento desde cero, derechos morales, comercialización y entregables."
         items={SELLO_FAQS}
       />
 
       {/* 8. CIERRE OSCURO UNIFICADO */}
-      <section
-        data-character-pose="jumping"
-        data-character-theme="dark"
-        data-character-tip="¡Brincando!"
-        className="editorial-grain relative overflow-hidden border-t border-white/10 bg-[#070709] py-24 text-white sm:py-28"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(252,242,0,0.14),transparent_68%)] blur-3xl"
-        />
-        <div className="container relative z-10 mx-auto max-w-3xl px-5 text-center">
+      <section className="border-t border-white/[0.08] bg-[#0C0B0A] py-20 text-[#F3F1EC] sm:py-24">
+        <div className="container mx-auto max-w-3xl px-5 text-center">
           <ScrollReveal>
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#FCF200]">
+            <span className="font-mono text-xs text-[#ABA69D]">
               Siguiente paso editorial
             </span>
-            <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-tight">
-              ¿Listo para dar respaldo editorial a <span className="serif-gold">tu obra</span>?
+            <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[1.06]">
+              ¿Listo para dar respaldo editorial a <span className="text-[#FCF200]">tu obra</span>?
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-base text-white/75">
+            <p className="mx-auto mt-3 max-w-xl text-base text-[#ABA69D]">
               Completa el diagnóstico de 60 segundos, agenda por WhatsApp para revisar tu manuscrito
               o explora nuestras colecciones colaborativas.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3.5">
-              <MagneticButton to="/diagnostico?preset=borrador" variant="sheen" size="lg">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <MagneticButton to="/diagnostico?preset=borrador" variant="gold" size="lg">
                 Hacer Diagnóstico de Autor →
               </MagneticButton>
               <MagneticButton to="/se-autor" variant="dark-outline" size="lg">

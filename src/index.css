@@ -30,23 +30,24 @@
     --color-card: hsl(var(--card));
     --color-muted-foreground: hsl(var(--muted-foreground));
 
-    --bg-dark: #070709;
-    --bg-dark-elevated: #111116;
+    --bg-dark: #0c0b0a;
+    --bg-dark-elevated: #171615;
     --surface: #ffffff;
-    --surface-cream: #ffffff;
+    --surface-paper: #f7f5f0;
+    --surface-cream: #f7f5f0;
     --surface-amber-tint: #ffffff;
     --gold: #fcf200;
     --gold-bright: #ffea75;
     --gold-deep: #d4af37;
     --amber: #ff8c00;
     --flame: #ff5a00;
-    --crimson: #0a0a0e;
-    --ink: #0a0a0e;
-    --ink-soft: #43434d;
-    --ink-muted: #6c6c78;
-    --line-light: rgba(10, 10, 14, 0.09);
-    --line-dark: rgba(255, 255, 255, 0.14);
-    --shadow-vol: 0 24px 60px rgba(7, 7, 9, 0.1);
+    --crimson: #161513;
+    --ink: #161513;
+    --ink-soft: #55514b;
+    --ink-muted: #736e66;
+    --line-light: rgba(22, 21, 19, 0.08);
+    --line-dark: rgba(243, 241, 236, 0.08);
+    --shadow-vol: 0 16px 40px rgba(0, 0, 0, 0.08);
   }
 
   .dark {
@@ -80,7 +81,7 @@
     font-family: "Inter", system-ui, -apple-system, sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     font-weight: 400;
-    letter-spacing: -0.011em;
+    letter-spacing: 0;
     color: var(--ink);
     background: #ffffff;
     line-height: 1.65;
@@ -88,13 +89,20 @@
   }
 
   h1,
-  h2,
+  h2 {
+    font-family: "Newsreader", Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+    font-synthesis-weight: none;
+  }
+
   h3,
   h4 {
     font-family: "Inter", system-ui, -apple-system, sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.032em;
-    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     font-synthesis-weight: none;
   }
@@ -109,12 +117,9 @@
   font-synthesis-weight: none;
 }
 
-.font-display.font-extrabold {
-  font-weight: 600;
-}
-
 .font-mono {
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .text-chart-1 { color: hsl(var(--chart-1)); }
@@ -134,53 +139,19 @@
 .border-chart-5 { border-color: hsl(var(--chart-5)); }
 
 .serif-gold {
-  font-family: "Inter", system-ui, sans-serif;
-  font-style: italic;
-  font-weight: 300;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: normal;
+  font-weight: 500;
   letter-spacing: -0.025em;
   color: #fcf200;
 }
 
 .serif-crimson {
-  font-family: "Inter", system-ui, sans-serif;
-  font-style: italic;
-  font-weight: 400;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: normal;
+  font-weight: 500;
   letter-spacing: -0.02em;
-  color: var(--crimson);
-}
-
-.editorial-grain {
-  position: relative;
-}
-
-.editorial-grain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Marquee */
-@keyframes mmMarquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  animation: mmMarquee 32s linear infinite;
-}
-
-.editorial-marquee:hover .marquee-track {
-  animation-play-state: paused;
+  color: var(--ink);
 }
 
 /* 3D Volumetric Hardcover Book */
@@ -235,11 +206,11 @@
 .book-3d-spine span {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-family: "Oswald", system-ui, sans-serif;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.62rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(243, 241, 236, 0.72);
   white-space: nowrap;
   max-height: 82%;
   overflow: hidden;
@@ -272,43 +243,47 @@
 }
 
 .sim-book.edition-obsidian .book-3d-front {
-  background: radial-gradient(circle at 80% 18%, #282834 0%, #09090c 70%);
-  color: #ffffff;
+  background: linear-gradient(155deg, #1a1917 0%, #0c0b0a 100%);
+  color: #f3f1ec;
 }
 .sim-book.edition-obsidian .sim-cover-title {
   color: #fcf200;
 }
 .sim-book.edition-obsidian .book-3d-spine {
-  background: #060608;
+  background: #0c0b0a;
 }
 
 .sim-book.edition-solar .book-3d-front {
-  background: linear-gradient(155deg, #fff85c 0%, #fcf200 58%, #d4af37 100%);
-  color: #09090b;
+  background: linear-gradient(160deg, #fcf200 0%, #e7dc00 100%);
+  color: #0c0b0a;
 }
 .sim-book.edition-solar .book-3d-spine {
-  background: #09090b;
+  background: #0c0b0a;
 }
 
 .sim-book.edition-ivory .book-3d-front {
-  background: linear-gradient(180deg, #ffffff 0%, #f4f5f7 100%);
-  color: #0a0a0e;
+  background: linear-gradient(180deg, #faf8f4 0%, #efebe2 100%);
+  color: #161513;
 }
 .sim-book.edition-ivory .sim-cover-title {
-  font-family: "Inter", system-ui, sans-serif;
-  font-style: italic;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: normal;
+  font-weight: 500;
   font-size: 1.72rem;
 }
 .sim-book.edition-ivory .book-3d-spine {
-  background: #0a0a0e;
+  background: #161513;
 }
 
 .sim-book.edition-flame .book-3d-front {
-  background: linear-gradient(145deg, #fcf200 0%, #ff8c00 62%, #0a0a0e 100%);
-  color: #09090b;
+  background: linear-gradient(160deg, #27231a 0%, #171510 100%);
+  color: #f3f1ec;
+}
+.sim-book.edition-flame .sim-cover-title {
+  color: #e5c45e;
 }
 .sim-book.edition-flame .book-3d-spine {
-  background: #141418;
+  background: #12110f;
 }
 
 @media (max-width: 640px) {
@@ -327,8 +302,5 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .marquee-track {
-    animation: none;
   }
 }

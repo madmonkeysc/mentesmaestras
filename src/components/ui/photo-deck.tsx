@@ -233,8 +233,8 @@ function ScrollPhotoDeck({
           className={cn(
             "grid w-full grid-cols-1 items-center gap-6 overflow-hidden outline-none md:grid-cols-[1fr_1fr] md:gap-10",
             dark
-              ? "rounded-3xl border border-white/10 bg-[#111116] p-5 text-white shadow-[0_24px_60px_rgba(7,7,9,0.32)] focus-visible:ring-2 focus-visible:ring-[#FCF200]/40 sm:p-8 md:px-12 md:py-10"
-              : "rounded-[12px] border border-black/[0.08] bg-[#f6f6f4] p-5 text-black focus-visible:ring-2 focus-visible:ring-black/15 sm:p-8 md:px-14 md:py-10",
+              ? "rounded-2xl border border-white/[0.08] bg-[#171615] p-5 text-[#F3F1EC] focus-visible:ring-2 focus-visible:ring-[#FCF200]/40 sm:p-8 md:px-12 md:py-10"
+              : "rounded-2xl border border-black/[0.08] bg-[#F7F5F0] p-5 text-[#161513] focus-visible:ring-2 focus-visible:ring-black/15 sm:p-8 md:px-14 md:py-10",
             className,
           )}
         >
@@ -244,7 +244,7 @@ function ScrollPhotoDeck({
               <p
                 className={cn(
                   dark
-                    ? "font-condensed text-xs font-semibold uppercase tracking-[0.2em] text-[#FCF200]"
+                    ? "font-mono text-xs text-[#ABA69D]"
                     : "text-[15px] text-black/55",
                 )}
               >
@@ -263,14 +263,14 @@ function ScrollPhotoDeck({
                       aria-label={`Ir al libro ${idx + 1}: ${item.title}`}
                       onClick={() => scrollToIndex(idx)}
                       className={cn(
-                        "h-1.5 rounded-full transition-all duration-300",
+                        "h-1.5 rounded-sm transition-[width,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
                         selected
                           ? dark
-                            ? "w-7 bg-[#FCF200]"
-                            : "w-7 bg-black"
+                            ? "w-6 bg-[#FCF200]"
+                            : "w-6 bg-[#161513]"
                           : dark
-                            ? "w-3 bg-white/20 hover:bg-white/40"
-                            : "w-3 bg-black/15 hover:bg-black/35",
+                            ? "w-2.5 bg-white/20 hover:bg-white/40"
+                            : "w-2.5 bg-black/15 hover:bg-black/35",
                       )}
                     />
                   );
@@ -291,13 +291,13 @@ function ScrollPhotoDeck({
                     <motion.h3
                       className={cn(
                         dark
-                          ? "font-display text-[clamp(24px,3vw,42px)] font-semibold leading-[1.06] tracking-[-0.03em] text-white"
-                          : "text-[clamp(26px,3.2vw,44px)] font-normal leading-[1.05] tracking-[-0.03em] text-black",
+                          ? "font-display text-[clamp(24px,3vw,40px)] font-medium leading-[1.06] tracking-[-0.025em] text-[#F3F1EC]"
+                          : "font-display text-[clamp(26px,3.2vw,42px)] font-medium leading-[1.06] tracking-[-0.025em] text-[#161513]",
                       )}
                       variants={{
                         hidden: { y: "100%" },
-                        show: { y: "0%", transition: { duration: 0.5, ease: [0.42, 0, 0, 1] } },
-                        exit: { y: "-100%", transition: { duration: 0.22, ease: [0.42, 0, 1, 1] } },
+                        show: { y: "0%", transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
+                        exit: { y: "-100%", transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] } },
                       }}
                     >
                       {current.title}
@@ -306,12 +306,12 @@ function ScrollPhotoDeck({
                   <motion.p
                     className={cn(
                       dark
-                        ? "mt-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FCF200]/90"
-                        : "mt-3 text-[16px] text-black/80",
+                        ? "mt-2.5 font-mono text-xs text-[#FCF200]"
+                        : "mt-3 text-[16px] text-[#55514B]",
                     )}
                     variants={{
                       hidden: { opacity: 0, y: 10 },
-                      show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.42, 0, 0, 1] } },
+                      show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } },
                       exit: { opacity: 0, transition: { duration: 0.16 } },
                     }}
                   >
@@ -321,8 +321,8 @@ function ScrollPhotoDeck({
                     <motion.p
                       className={cn(
                         dark
-                          ? "mt-3 max-w-[44ch] text-sm leading-relaxed text-white/75 sm:text-[15px]"
-                          : "mt-2.5 max-w-[38ch] text-[15px] leading-relaxed text-black/55",
+                          ? "mt-3 max-w-[44ch] text-sm leading-relaxed text-[#ABA69D] sm:text-[15px]"
+                          : "mt-2.5 max-w-[38ch] text-[15px] leading-relaxed text-[#55514B]",
                       )}
                       variants={{
                         hidden: { opacity: 0, y: 10 },
@@ -372,13 +372,13 @@ function ScrollPhotoDeck({
                   disabled={activeIndex === 0}
                   aria-label="Libro anterior"
                   className={cn(
-                    "grid size-10 place-items-center rounded-[10px] transition-all sm:size-11 disabled:pointer-events-none disabled:opacity-30",
+                    "grid size-10 place-items-center rounded-lg transition-colors duration-150 sm:size-11 disabled:pointer-events-none disabled:opacity-30",
                     dark
-                      ? "border border-white/15 bg-white/5 text-white hover:bg-white/10"
-                      : "border border-black/10 bg-white text-black hover:bg-black/5",
+                      ? "border border-white/[0.12] bg-white/[0.04] text-[#F3F1EC] hover:bg-white/[0.09]"
+                      : "border border-black/[0.1] bg-white text-[#161513] hover:bg-black/[0.04]",
                   )}
                 >
-                  <ArrowLeft className="size-[18px]" strokeWidth={1.6} />
+                  <ArrowLeft className="size-[18px]" strokeWidth={1.5} />
                 </button>
                 <button
                   type="button"
@@ -386,13 +386,13 @@ function ScrollPhotoDeck({
                   disabled={activeIndex === photos.length - 1}
                   aria-label="Siguiente libro"
                   className={cn(
-                    "grid size-10 place-items-center rounded-[10px] transition-all sm:size-11 disabled:pointer-events-none disabled:opacity-35",
+                    "grid size-10 place-items-center rounded-lg transition-colors duration-150 sm:size-11 disabled:pointer-events-none disabled:opacity-35",
                     dark
-                      ? "bg-[#FCF200] text-[#070709] hover:bg-[#ffea75]"
-                      : "bg-black text-white hover:bg-black/85",
+                      ? "bg-[#FCF200] text-[#0C0B0A] hover:bg-[#EAE000]"
+                      : "bg-[#161513] text-[#FAF8F4] hover:bg-[#2A2824]",
                   )}
                 >
-                  <ArrowRight className="size-[18px]" strokeWidth={1.6} />
+                  <ArrowRight className="size-[18px]" strokeWidth={1.5} />
                 </button>
               </div>
             </div>
@@ -515,8 +515,8 @@ function InteractivePhotoDeck({
       className={cn(
         "grid w-full grid-cols-1 items-center gap-10 overflow-hidden outline-none md:grid-cols-[1fr_1fr]",
         dark
-          ? "rounded-3xl border border-white/10 bg-[#111116] p-6 text-white shadow-[0_24px_60px_rgba(7,7,9,0.32)] focus-visible:ring-2 focus-visible:ring-[#FCF200]/40 md:px-12 md:py-10"
-          : "rounded-[12px] border border-black/[0.08] bg-[#f6f6f4] p-6 text-black focus-visible:ring-2 focus-visible:ring-black/15 md:px-14 md:py-10",
+          ? "rounded-2xl border border-white/[0.08] bg-[#171615] p-6 text-[#F3F1EC] focus-visible:ring-2 focus-visible:ring-[#FCF200]/40 md:px-12 md:py-10"
+          : "rounded-2xl border border-black/[0.08] bg-[#F7F5F0] p-6 text-[#161513] focus-visible:ring-2 focus-visible:ring-black/15 md:px-14 md:py-10",
         className,
       )}
     >
@@ -525,8 +525,8 @@ function InteractivePhotoDeck({
         <p
           className={cn(
             dark
-              ? "font-condensed text-xs font-semibold uppercase tracking-[0.2em] text-[#FCF200]"
-              : "text-[15px] text-black/55",
+              ? "font-mono text-xs text-[#ABA69D]"
+              : "text-[15px] text-[#736E66]",
           )}
         >
           {heading}
@@ -545,13 +545,13 @@ function InteractivePhotoDeck({
                 <motion.h3
                   className={cn(
                     dark
-                      ? "font-display text-[clamp(26px,3.1vw,42px)] font-semibold leading-[1.06] tracking-[-0.03em] text-white"
-                      : "text-[clamp(32px,3.4vw,48px)] font-normal leading-[1.05] tracking-[-0.03em] text-black",
+                      ? "font-display text-[clamp(26px,3.1vw,40px)] font-medium leading-[1.06] tracking-[-0.025em] text-[#F3F1EC]"
+                      : "font-display text-[clamp(30px,3.3vw,44px)] font-medium leading-[1.06] tracking-[-0.025em] text-[#161513]",
                   )}
                   variants={{
                     hidden: { y: "100%" },
-                    show: { y: "0%", transition: { duration: 0.7, ease: [0.42, 0, 0, 1] } },
-                    exit: { y: "-100%", transition: { duration: 0.3, ease: [0.42, 0, 1, 1] } },
+                    show: { y: "0%", transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+                    exit: { y: "-100%", transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] } },
                   }}
                 >
                   {current.title}
@@ -560,13 +560,13 @@ function InteractivePhotoDeck({
               <motion.p
                 className={cn(
                   dark
-                    ? "mt-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FCF200]/90"
-                    : "mt-4 text-[17px] text-black/80",
+                    ? "mt-3 font-mono text-xs text-[#FCF200]"
+                    : "mt-4 text-[17px] text-[#55514B]",
                 )}
                 variants={{
                   hidden: { opacity: 0, y: 12 },
-                  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.42, 0, 0, 1] } },
-                  exit: { opacity: 0, transition: { duration: 0.2 } },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
+                  exit: { opacity: 0, transition: { duration: 0.18 } },
                 }}
               >
                 {current.place}
@@ -575,8 +575,8 @@ function InteractivePhotoDeck({
                 <motion.p
                   className={cn(
                     dark
-                      ? "mt-3.5 max-w-[44ch] text-sm leading-relaxed text-white/75 sm:text-[15px]"
-                      : "mt-3 max-w-[38ch] text-[15px] leading-relaxed text-black/55",
+                      ? "mt-3.5 max-w-[44ch] text-sm leading-relaxed text-[#ABA69D] sm:text-[15px]"
+                      : "mt-3 max-w-[38ch] text-[15px] leading-relaxed text-[#55514B]",
                   )}
                   variants={{
                     hidden: { opacity: 0, y: 12 },
@@ -624,26 +624,26 @@ function InteractivePhotoDeck({
               onClick={prev}
               aria-label="Libro anterior"
               className={cn(
-                "grid size-11 place-items-center rounded-[10px] transition-colors",
+                "grid size-11 place-items-center rounded-lg transition-colors duration-150",
                 dark
-                  ? "border border-white/15 bg-white/5 text-white hover:bg-white/10"
-                  : "border border-black/10 bg-white text-black hover:bg-black/5",
+                  ? "border border-white/[0.12] bg-white/[0.04] text-[#F3F1EC] hover:bg-white/[0.09]"
+                  : "border border-black/[0.1] bg-white text-[#161513] hover:bg-black/[0.04]",
               )}
             >
-              <ArrowLeft className="size-[18px]" strokeWidth={1.6} />
+              <ArrowLeft className="size-[18px]" strokeWidth={1.5} />
             </button>
             <button
               type="button"
               onClick={() => next(1)}
               aria-label="Siguiente libro"
               className={cn(
-                "grid size-11 place-items-center rounded-[10px] transition-colors",
+                "grid size-11 place-items-center rounded-lg transition-colors duration-150",
                 dark
-                  ? "bg-[#FCF200] text-[#070709] hover:bg-[#ffea75]"
-                  : "bg-black text-white hover:bg-black/85",
+                  ? "bg-[#FCF200] text-[#0C0B0A] hover:bg-[#EAE000]"
+                  : "bg-[#161513] text-[#FAF8F4] hover:bg-[#2A2824]",
               )}
             >
-              <ArrowRight className="size-[18px]" strokeWidth={1.6} />
+              <ArrowRight className="size-[18px]" strokeWidth={1.5} />
             </button>
           </div>
         </div>
@@ -681,8 +681,8 @@ function InteractivePhotoDeck({
                   className={cn(
                     "h-full w-full overflow-hidden",
                     dark
-                      ? "rounded-[14px] border-[4px] border-white/15 bg-[#09090D] shadow-[0_24px_54px_rgba(0,0,0,0.65)]"
-                      : "rounded-[12px] border-[6px] border-white bg-white",
+                      ? "rounded-2xl border border-white/[0.12] bg-[#0C0B0A] shadow-[0_18px_42px_rgba(0,0,0,0.55)]"
+                      : "rounded-xl border border-black/[0.08] bg-white",
                     isTop && "cursor-grab touch-pan-y active:cursor-grabbing",
                   )}
                   style={isTop ? { x, rotate } : undefined}

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { MM_DATA } from "@/data/editorialData";
 import { useCienMujeresModal } from "@/context/CienMujeresModalContext";
 import { cn, waLink } from "@/lib/utils";
@@ -225,10 +225,10 @@ export function CienMujeresChessHero() {
             key={cellKey}
             aria-hidden="true"
             className={cn(
-              "border transition-all ease-out",
+              "border transition-[background-color,border-color] ease-out",
               isLit
-                ? "border-[#0A0A0E]/16 bg-[#EFEFF2]/90 duration-150"
-                : "border-black/[0.11] bg-white duration-1000",
+                ? "border-[#161513]/15 bg-[#EFEFF2]/90 duration-150"
+                : "border-black/[0.08] bg-white duration-1000",
             )}
           />
         );
@@ -243,10 +243,10 @@ export function CienMujeresChessHero() {
           key={cellKey}
           aria-hidden="true"
           className={cn(
-            "relative overflow-hidden border bg-[#F2F2F4] transition-all ease-out",
+            "relative overflow-hidden border bg-[#F2F2F4] transition-[border-color] ease-out",
             isLit
-              ? "border-[#0A0A0E]/20 ring-1 ring-inset ring-[#D4D4DA] duration-150"
-              : "border-black/[0.12] duration-1000",
+              ? "border-[#161513]/20 ring-1 ring-inset ring-[#D4D4DA] duration-150"
+              : "border-black/[0.1] duration-1000",
           )}
         >
           <img
@@ -254,7 +254,7 @@ export function CienMujeresChessHero() {
             alt=""
             style={PORTRAIT_MASK_STYLE}
             className={cn(
-              "h-full w-full object-cover object-top mix-blend-multiply grayscale brightness-[1.08] contrast-[0.94] transition-all ease-out",
+              "h-full w-full object-cover object-top mix-blend-multiply grayscale brightness-[1.08] contrast-[0.94] transition-[transform,opacity] ease-out",
               isLit ? "duration-150" : "duration-700",
               showSubtlePortrait
                 ? isLit
@@ -273,10 +273,7 @@ export function CienMujeresChessHero() {
       ref={heroRef}
       onPointerMove={handleHeroPointerMove}
       onPointerLeave={handleHeroPointerLeave}
-      data-character-pose="idea"
-      data-character-theme="light"
-      data-character-tip="Escribiendo..."
-      className="relative overflow-hidden border-b border-black/10 bg-white py-16 text-[#0A0A0E] sm:py-20"
+      className="relative overflow-hidden border-b border-black/[0.08] bg-white py-16 text-[#161513] sm:py-20"
     >
       {/* Cuadrícula tipo ajedrez compacta e interactiva con retratos velados */}
       <div
@@ -319,64 +316,59 @@ export function CienMujeresChessHero() {
       <div className="container relative z-10 mx-auto flex max-w-4xl flex-col items-center px-5 text-center">
         {/* 1. ARRIBA: GANCHO */}
         <nav
-          className="mb-4 flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-[#43434D]"
+          className="mb-4 flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-[#55514B]"
           aria-label="Ruta de navegación"
         >
-          <Link to="/" className="hover:text-[#0A0A0E]">
+          <Link to="/" className="hover:text-[#161513]">
             Inicio
           </Link>
           <span>/</span>
-          <Link to="/se-autor" className="hover:text-[#0A0A0E]">
+          <Link to="/se-autor" className="hover:text-[#161513]">
             Libros Colaborativos
           </Link>
           <span>/</span>
-          <span className="font-semibold text-[#0A0A0E]">100 Mujeres Cambiando el Mundo</span>
+          <span className="font-medium text-[#161513]">100 Mujeres Cambiando el Mundo</span>
         </nav>
 
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/45 bg-white/95 px-4 py-1.5 font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[#0A0A0E] shadow-sm">
-          <span className="h-2 w-2 rounded-full bg-[#D4AF37]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[#8A6212]">
+          <span className="h-px w-5 bg-[#D4AF37]" aria-hidden="true" />
           100 Mujeres Cambiando el Mundo · Convocatoria de Élite
         </span>
 
-        <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.2rem,5vw,3.9rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-[#0A0A0E]">
+        <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.25rem,5vw,3.9rem)] font-medium leading-[1.05] tracking-[-0.025em] text-[#161513]">
           Tu voz trabajando por ti{" "}
-          <span className="bg-gradient-to-r from-[#8F6510] via-[#C6972C] to-[#8F6510] bg-clip-text font-normal italic text-transparent">
-            en habitaciones a las que aún no has entrado.
+          <span className="text-[#8A6212]">
+            en habitaciones a las que aún no has entrado
           </span>
         </h1>
 
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#43434D] sm:text-lg">
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#55514B] sm:text-lg">
           En un mundo saturado de contenido efímero, las verdaderas líderes no compiten por likes:
           construyen activos de autoridad. Integra tu capítulo junto a 99 mujeres extraordinarias con
-          el respaldo de <strong className="text-[#0A0A0E]">Mentes Maestras Editorial</strong> y{" "}
-          <strong className="text-[#0A0A0E]">Fundación Chingonas y Poderosas</strong>.
+          el respaldo de <strong className="font-medium text-[#161513]">Mentes Maestras Editorial</strong> y{" "}
+          <strong className="font-medium text-[#161513]">Fundación Chingonas y Poderosas</strong>.
         </p>
 
         {/* 2. EN MEDIO: MOCKUP 3D DE 100 MUJERES */}
-        <motion.div
-          className="relative my-6 flex items-center justify-center sm:my-8"
-          whileHover={prefersReduced ? undefined : { y: -6, scale: 1.02 }}
-          transition={{ type: "spring", stiffness: 260, damping: 22 }}
-        >
+        <div className="relative my-6 flex items-center justify-center sm:my-8">
           <img
             src="/assets/img/sello-mm.png"
             alt="Sello oficial de Mentes Maestras Editorial"
-            className="pointer-events-none absolute right-2 top-1 z-20 h-14 w-14 object-contain drop-shadow-[0_12px_22px_rgba(7,7,9,0.22)] sm:right-5 sm:top-2 sm:h-[72px] sm:w-[72px]"
+            className="pointer-events-none absolute right-2 top-1 z-20 h-14 w-14 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.18)] sm:right-5 sm:top-2 sm:h-[72px] sm:w-[72px]"
           />
           <img
             src="/assets/img/book-mockup-collab.webp"
             alt="Ejemplar 3D de 100 Mujeres Cambiando el Mundo: El método para vivir sin miedo"
-            className="h-auto w-[300px] select-none object-contain drop-shadow-[0_24px_34px_rgba(7,7,9,0.20)] sm:w-[370px] md:w-[420px]"
+            className="h-auto w-[300px] select-none object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.16)] sm:w-[370px] md:w-[420px]"
           />
-        </motion.div>
+        </div>
 
         {/* 3. ABAJO: CTA PRINCIPAL Y MICRO-GARANTÍAS */}
-        <div className="flex flex-wrap items-center justify-center gap-3.5">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           <MagneticButton
             onClick={openModal}
-            variant="primary"
+            variant="luxury-gold"
             size="lg"
-            className="border-[#D4AF37]/60 hover:border-[#D4AF37]"
           >
             Postularme como una de las 100 →
           </MagneticButton>
@@ -384,26 +376,22 @@ export function CienMujeresChessHero() {
             href="#codigo-cien"
             variant="outline"
             size="lg"
-            className="border-[#0A0A0E]/80 bg-white/90 text-[#0A0A0E] backdrop-blur-sm hover:bg-[#F3F3F5]"
+            className="bg-white/95"
           >
             Descargar guía gratis «Código Cien» ↓
           </MagneticButton>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-[#43434D]">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#0A0A0E]" aria-hidden="true" />
-            Edición y corrección profesional
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" aria-hidden="true" />
-            Embudo QR en tu capítulo
-          </span>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-[#55514B]">
+          <span>Edición y corrección profesional</span>
+          <span aria-hidden="true">·</span>
+          <span>Embudo QR en tu capítulo</span>
+          <span aria-hidden="true">·</span>
           <a
             href={collectionData.pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-bold text-[#0A0A0E] underline underline-offset-4 hover:text-[#43434D]"
+            className="font-medium text-[#161513] underline underline-offset-4 hover:text-[#55514B]"
           >
             Ficha técnica PDF ↗
           </a>
@@ -411,7 +399,7 @@ export function CienMujeresChessHero() {
             href={waLink(waMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-bold text-[#0A0A0E] underline underline-offset-4 hover:text-[#43434D]"
+            className="font-medium text-[#161513] underline underline-offset-4 hover:text-[#55514B]"
           >
             WhatsApp ↗
           </a>

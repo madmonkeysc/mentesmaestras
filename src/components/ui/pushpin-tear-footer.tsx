@@ -726,7 +726,7 @@ export function PushpinTearFooter({
   copyright = "© 2026 Mentes Maestras Editorial",
   credit = "Corregidora, Querétaro · México",
   handle = { label: "+52 56 4203 1241", href: "/contacto" },
-  sheet = "#070709",
+  sheet = "#0C0B0A",
   paper = "#ffffff",
   sheetInk = "#ffffff",
   paperInk,

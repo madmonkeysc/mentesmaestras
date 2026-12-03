@@ -144,15 +144,10 @@ const REEMBOLSOS_CLAUSES: LegalClause[] = [
 export function ReembolsosPage() {
   return (
     <>
-      <section
-        data-character-pose="reading"
-        data-character-theme="dark"
-        data-character-tip="Leyendo..."
-        className="editorial-grain bg-[#070709] py-16 text-white sm:py-20"
-      >
+      <section className="border-b border-white/[0.08] bg-[#0C0B0A] py-16 text-white sm:py-20">
         <div className="container mx-auto max-w-[1200px] px-5">
           <nav
-            className="mb-4 flex flex-wrap items-center gap-2 font-mono text-xs text-white/60"
+            className="mb-4 flex flex-wrap items-center gap-2 font-mono text-xs text-[#9C968D]"
             aria-label="Ruta de navegación"
           >
             <Link to="/" className="hover:text-[#FCF200]">
@@ -161,14 +156,14 @@ export function ReembolsosPage() {
             <span>/</span>
             <span className="text-white">Política de Reembolso</span>
           </nav>
-          <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#FCF200]">
+          <span className="font-mono text-xs text-[#FCF200]">
             Documento contractual vigente · Actualización: Noviembre 2026
           </span>
-          <h1 className="mt-3 max-w-3xl font-display text-[clamp(2rem,4.2vw,3.3rem)] font-extrabold leading-tight">
-            Política de <em className="serif-gold not-italic">No Reembolso</em>, Plazos y Condiciones
+          <h1 className="mt-3 max-w-3xl font-display text-[clamp(2rem,4.2vw,3.3rem)] font-medium leading-[1.08] tracking-[-0.02em]">
+            Política de <span className="text-[#FCF200]">No Reembolso</span>, Plazos y Condiciones
             Comerciales
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-white/78">
+          <p className="mt-4 max-w-2xl text-base text-[#C8C3B9]">
             Reglas transparentes expuestas desde la primera sesión y disponibles de forma permanente
             para proteger la continuidad de cada libro, la integridad de nuestros grupos
             colaborativos y los derechos editoriales.
@@ -176,27 +171,23 @@ export function ReembolsosPage() {
         </div>
       </section>
 
-      <section
-        data-character-pose="reading"
-        data-character-theme="light"
-        data-character-tip="Leyendo..."
-        className="bg-[#F7F7F9] py-16 text-[#0A0A0E] sm:py-20"
-      >
+      <section className="bg-[#F7F5F0] py-16 text-[#161513] sm:py-20">
         <div className="container mx-auto max-w-[1200px] px-5">
           {/* Resumen ejecutivo */}
-          <div className="mb-12 rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-8">
-            <span className="inline-block rounded-full bg-[#0A0A0E] px-3 py-1 font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[#FCF200]">
+          <div className="mb-12 rounded-2xl border border-black/[0.08] bg-white p-6 sm:p-8">
+            <span className="inline-block rounded-md bg-[#0C0B0A] px-2.5 py-1 font-mono text-xs font-medium text-[#FCF200]">
               Puntos esenciales antes de realizar cualquier pago
             </span>
-            <ul className="mt-4 grid gap-3 text-sm leading-relaxed text-[#43434D] md:grid-cols-2">
+            <ul className="mt-4 grid gap-3 text-sm leading-relaxed text-[#55514B] md:grid-cols-2">
               {REEMBOLSOS_SUMMARY.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 rounded-xl border border-black/10 bg-[#F7F7F9] p-3.5"
+                  className="flex items-start gap-2.5 rounded-xl border border-black/[0.08] bg-[#F7F5F0] p-3.5"
                 >
-                  <span className="font-mono font-bold text-[#0A0A0E]" aria-hidden="true">
-                    ✦
-                  </span>
+                  <span
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#161513]"
+                    aria-hidden="true"
+                  />
                   <span>{item}</span>
                 </li>
               ))}
@@ -205,8 +196,8 @@ export function ReembolsosPage() {
 
           <div className="grid items-start gap-10 lg:grid-cols-[290px_1fr]">
             {/* Índice fijo */}
-            <aside className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm lg:sticky lg:top-24">
-              <span className="font-condensed text-xs font-semibold uppercase tracking-[0.2em] text-[#0A0A0E]">
+            <aside className="rounded-2xl border border-black/[0.08] bg-white p-5 lg:sticky lg:top-24">
+              <span className="font-mono text-xs font-medium text-[#161513]">
                 Contenido de esta política
               </span>
               <ul className="mt-3 space-y-1.5 text-xs sm:text-sm">
@@ -214,9 +205,9 @@ export function ReembolsosPage() {
                   <li key={clause.id}>
                     <a
                       href={`#${clause.id}`}
-                      className="flex items-start gap-2 rounded-lg px-2 py-1.5 font-medium text-[#43434D] transition-colors hover:bg-[#FCF200]/25 hover:text-[#0A0A0E]"
+                      className="flex items-start gap-2 rounded-lg px-2 py-1.5 font-medium text-[#55514B] transition-colors hover:bg-[#FCF200]/20 hover:text-[#161513]"
                     >
-                      <span className="font-mono text-[11px] font-bold text-[#0A0A0E]">
+                      <span className="font-mono text-xs font-medium tabular-nums text-[#161513]">
                         {clause.num}
                       </span>
                       <span className="leading-snug">{clause.title}</span>
@@ -232,15 +223,15 @@ export function ReembolsosPage() {
                 <section
                   key={clause.id}
                   id={clause.id}
-                  className="scroll-mt-28 rounded-2xl border border-black/10 bg-white p-6 shadow-sm sm:p-7"
+                  className="scroll-mt-28 rounded-2xl border border-black/[0.08] bg-white p-6 sm:p-7"
                 >
-                  <span className="inline-block rounded-md bg-[#FCF200] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0A0A0E]">
+                  <span className="inline-block rounded-md bg-[#FCF200] px-2.5 py-0.5 font-mono text-xs font-medium tabular-nums text-[#0C0B0A]">
                     Cláusula {clause.num}
                   </span>
-                  <h2 className="mt-2.5 font-display text-xl font-extrabold text-[#0A0A0E] sm:text-2xl">
+                  <h2 className="mt-2.5 font-display text-xl font-medium text-[#161513] sm:text-2xl">
                     {clause.title}
                   </h2>
-                  <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#43434D] sm:text-base">
+                  <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#55514B] sm:text-base">
                     {clause.paragraphs.map((p) => (
                       <p key={p}>{p}</p>
                     ))}
@@ -255,12 +246,12 @@ export function ReembolsosPage() {
                 </section>
               ))}
 
-              <section className="rounded-2xl border border-[#0A0A0E] bg-[#070709] p-6 text-white sm:p-7">
-                <h2 className="font-display text-lg font-bold text-[#FCF200]">
+              <section className="rounded-2xl border border-white/[0.08] bg-[#0C0B0A] p-6 text-white sm:p-7">
+                <h2 className="font-sans text-lg font-medium text-[#FCF200]">
                   Datos de contacto administrativo y facturación
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-white/80">
-                  Operado por <strong className="text-white">{MM_DATA.brand.legalName}</strong> ·{" "}
+                <p className="mt-2 text-sm leading-relaxed text-[#C8C3B9]">
+                  Operado por <strong className="font-medium text-white">{MM_DATA.brand.legalName}</strong> ·{" "}
                   Domicilio: {MM_DATA.contact.address}. Correo principal:{" "}
                   <a href={`mailto:${MM_DATA.contact.email}`} className="text-[#FCF200] underline">
                     {MM_DATA.contact.email}

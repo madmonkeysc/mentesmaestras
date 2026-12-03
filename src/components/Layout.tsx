@@ -29,7 +29,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <a
         href="#contenido-principal"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-[#FCF200] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-[#0A0A0E] focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-lg focus:bg-[#FCF200] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#0C0B0A]"
       >
         Saltar al contenido principal
       </a>

@@ -307,14 +307,14 @@ export function CoauthorGallery({
                   aria-pressed={active}
                   onClick={() => handleBookTabChange(tab.id)}
                   className={cn(
-                    "rounded-full border px-4 py-1.5 font-mono text-[0.7rem] font-bold uppercase tracking-[0.1em] transition-colors",
+                    "h-9 rounded-lg border px-4 font-mono text-xs font-medium transition-colors duration-150",
                     theme === "dark"
                       ? active
-                        ? "border-[#FCF200] bg-[#FCF200] text-[#070709]"
-                        : "border-white/15 bg-white/[0.04] text-white/75 hover:border-white/35 hover:text-white"
+                        ? "border-[#FCF200] bg-[#FCF200] text-[#0C0B0A]"
+                        : "border-white/[0.12] bg-white/[0.04] text-[#ABA69D] hover:border-white/[0.24] hover:text-[#F3F1EC]"
                       : active
-                        ? "border-[#0A0A0E] bg-[#0A0A0E] text-[#FCF200]"
-                        : "border-black/15 bg-white text-[#43434D] hover:border-black/35 hover:text-[#0A0A0E]",
+                        ? "border-[#161513] bg-[#161513] text-[#FAF8F4]"
+                        : "border-black/[0.12] bg-white text-[#55514B] hover:border-black/[0.24] hover:text-[#161513]",
                   )}
                 >
                   {tab.label}
@@ -337,8 +337,8 @@ export function CoauthorGallery({
           onFlippedChange={setFlippedIdx}
           className={
             theme === "dark"
-              ? "rounded-3xl border border-white/10"
-              : "rounded-3xl border border-black/10"
+              ? "rounded-2xl border border-white/[0.08]"
+              : "rounded-2xl border border-black/[0.08]"
           }
           action={
             focusedAuthor ? (
@@ -388,16 +388,16 @@ export function CoauthorGallery({
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#0A0A0E]">
+                <span className="font-mono text-xs font-medium text-[#736E66]">
                   {selectedEditionLabel}
                 </span>
                 <h3
                   id="mm-modal-title"
-                  className="mt-0.5 font-display text-2xl font-extrabold text-[#0A0A0E]"
+                  className="mt-0.5 font-display text-2xl font-medium text-[#161513]"
                 >
                   {selected.name}
                 </h3>
-                <p className="text-sm text-[#6C6C78]">{selected.role}</p>
+                <p className="text-sm text-[#55514B]">{selected.role}</p>
               </div>
               {selectedQr && (
                 <a
@@ -406,12 +406,12 @@ export function CoauthorGallery({
                   rel="noopener noreferrer"
                   title={selectedQrUrl}
                   aria-label={`Abrir QR de ${selected.name}: ${selectedQrUrl}`}
-                  className="hidden rounded-xl border border-black/10 bg-white p-1.5 shadow-sm transition-transform hover:scale-105 sm:block"
+                  className="hidden rounded-xl border border-black/[0.08] bg-white p-1.5 transition-colors duration-150 hover:border-black/[0.2] sm:block"
                 >
                   <svg
                     viewBox={`0 0 ${selectedQr.size} ${selectedQr.size}`}
                     shapeRendering="crispEdges"
-                    className="h-14 w-14 text-[#070709]"
+                    className="h-14 w-14 text-[#161513]"
                   >
                     <path d={selectedQr.d} fill="currentColor" />
                   </svg>
@@ -420,15 +420,15 @@ export function CoauthorGallery({
             </div>
 
             {selected.chapterTitle && (
-              <div className="mt-5 rounded-2xl border border-black/10 bg-[#F7F7F9] px-4 py-3 text-xs text-[#0A0A0E] sm:text-sm">
-                <span className="font-mono text-[0.66rem] font-bold uppercase tracking-wider text-[#6C6C78]">
+              <div className="mt-5 rounded-xl border border-black/[0.08] bg-[#F7F5F0] px-4 py-3 text-xs text-[#161513] sm:text-sm">
+                <span className="font-mono text-xs font-medium text-[#736E66]">
                   Capítulo publicado · ¡Fracasa!
                 </span>
-                <p className="mt-0.5 font-semibold text-[#0A0A0E]">«{selected.chapterTitle}»</p>
+                <p className="mt-0.5 font-medium text-[#161513]">«{selected.chapterTitle}»</p>
               </div>
             )}
 
-            <div className="mt-5 space-y-3 text-base leading-relaxed text-[#43434D]">
+            <div className="mt-5 space-y-3 text-base leading-relaxed text-[#55514B]">
               {(selected.fullBio && selected.fullBio.length > 0
                 ? selected.fullBio
                 : [selected.bio]
