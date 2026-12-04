@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://mentesmaestraseditorial.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://mentesmaestraseditorial.com/assets/img/og/default.jpg</image:loc>
+      <image:title>Mentes Maestras Editorial — Posicionamiento de Marca Personal con Libros</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mentesmaestraseditorial.com/assets/img/hero-editorial.webp</image:loc>
+      <image:title>Sello Editorial Mentes Maestras</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mentesmaestraseditorial.com/100-mujeres</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://mentesmaestraseditorial.com/assets/img/og/100-mujeres.jpg</image:loc>
+      <image:title>100 Mujeres Cambiando el Mundo — Convocatoria Oficial para Coautoras</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mentesmaestraseditorial.com/assets/img/covers/100-mujeres.webp</image:loc>
+      <image:title>Portada 100 Mujeres Cambiando el Mundo</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mentesmaestraseditorial.com/renuncia</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://mentesmaestraseditorial.com/assets/img/og/renuncia.jpg</image:loc>
+      <image:title>Renuncia, Somos Recursos Humanos — Los 10 Autores</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mentesmaestraseditorial.com/assets/img/book-mockup-renuncia.webp</image:loc>
+      <image:title>Edición impresa Renuncia, Somos Recursos Humanos</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mentesmaestraseditorial.com/fracasa</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://mentesmaestraseditorial.com/assets/img/og/fracasa.jpg</image:loc>
+      <image:title>¡Fracasa! Porque el éxito comienza con un tropiezo — Los 10 Autores</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mentesmaestraseditorial.com/assets/img/covers/fracasa.webp</image:loc>
+      <image:title>Portada ¡Fracasa! Porque el éxito comienza con un tropiezo</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mentesmaestraseditorial.com/sello-editorial</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://mentesmaestraseditorial.com/assets/img/book-mockup-individual.webp</image:loc>
+      <image:title>Libro Individual bajo el Sello Mentes Maestras Editorial</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mentesmaestraseditorial.com/se-autor</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://mentesmaestraseditorial.com/assets/img/book-mockup-collab.webp</image:loc>
+      <image:title>Colecciones Colaborativas — Sé Coautor en Mentes Maestras Editorial</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mentesmaestraseditorial.com/catalogo</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://mentesmaestraseditorial.com/assets/img/covers/el-ultimo-fracaso.webp</image:loc>
+      <image:title>El Último Fracaso — Humberto Carosilva</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mentesmaestraseditorial.com/assets/img/covers/codigo-cien.webp</image:loc>
+      <image:title>Código Cien — Mentes Maestras Editorial</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mentesmaestraseditorial.com/guias</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://mentesmaestraseditorial.com/diagnostico</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://mentesmaestraseditorial.com/contacto</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mentesmaestraseditorial.com/privacidad</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://mentesmaestraseditorial.com/reembolsos</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://mentesmaestraseditorial.com/terminos</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+</urlset>

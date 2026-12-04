@@ -1,0 +1,26 @@
+{
+  "name": "Mentes Maestras Editorial",
+  "short_name": "Mentes Maestras",
+  "description": "Editorial independiente en México especializada en posicionamiento de marca personal con libros individuales y coautorías estratégicas.",
+  "lang": "es-MX",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A0908",
+  "theme_color": "#0A0908",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
+
