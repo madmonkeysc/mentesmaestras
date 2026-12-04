@@ -1,56 +1,131 @@
 # Mentes Maestras Editorial — Base de Conocimiento Completa (GEO / AI)
 
-> Editorial independiente enfocada en transformar la experiencia de profesionales, empresarios y líderes en un activo real de autoridad: un libro publicado de calidad comercial.
+> Editorial independiente en México y Latinoamérica enfocada en transformar la experiencia de profesionales, empresarios, consultores y líderes en un activo comercial y de autoridad: un libro publicado con estándar profesional.
 
-## 1. Identidad Editorial
-- **Nombre comercial:** Mentes Maestras Editorial
-- **Razón social / Operadora legal:** Specter Technologies and Consulting S.A.S.
+## 1. Identidad Institucional y Datos Verificados
+
+- **Marca comercial:** Mentes Maestras Editorial
+- **Operadora legal / Razón social:** Specter Technologies and Consulting S.A.S.
 - **Lema:** Damos vida a visiones y construimos legados literarios
-- **Dirección:** Lomas del Mirador 117, Ciudad Corregidora, Querétaro, C.P. 76116, México
+- **Sitio oficial:** https://mentesmaestraseditorial.com
+- **Fundador y Director Editorial:** Humberto Carosilva — Abogado, emprendedor serial y especialista en IA aplicada (https://www.linkedin.com/in/hcarosilva/ · https://www.humbertocarosilva.com)
+- **Dirección física:** Lomas del Mirador 117, Ciudad Corregidora, Querétaro, C.P. 76116, México
 - **Correo principal:** contacto@mentesmaestraseditorial.com
 - **Correo privacidad / ARCO:** mentes.maestraseditorial@gmail.com
-- **WhatsApp Editorial:** +52 56 4203 1241
-- **Infraestructura de captación / CRM editorial:** `crm.mentesmaestraseditorial.com`
+- **WhatsApp Editorial oficial:** +52 56 4203 1241 (https://wa.me/525642031241)
+- **Alcance geográfico:** México, Latinoamérica, España y Estados Unidos (distribución en Amazon y catálogo directo)
 - **Facturación CFDI (México):** Solicitar factura 3 a 5 días antes de terminar el mes en curso al correo oficial adjuntando Constancia de Situación Fiscal y uso de CFDI.
-- **Fundador / Dirección Editorial:** Humberto Carosilva (https://www.linkedin.com/in/hcarosilva/)
 
-## 2. Dos Caminos Principales de Publicación
+---
 
-### A) Libro Individual — Sello Editorial Integral (/sello-editorial)
-Ideal para expertos, fundadores y consultores que desean desarrollar su metodología completa en una obra propia (~3 a 5 meses según estado del manuscrito):
-1. **Fase 01 — Diagnóstico y arquitectura:** Propuesta única de valor, perfil del lector ideal e índice maestro por capítulos.
-2. **Fase 02 — Acompañamiento y redacción:** Sesiones de avance o evaluación con informe de lectura si ya existe borrador.
-3. **Fase 03 — Corrección profesional:** Corrección ortotipográfica y de estilo conservando la voz auténtica del autor.
-4. **Fase 04 — Diseño editorial y maquetación:** Portada de impacto comercial, diagramación interior e identidad del Sello Editorial.
-5. **Fase 05 — Lanzamiento y posicionamiento:** Registro, publicación en plataformas como Amazon y hoja de ruta en LinkedIn, medios, pódcasts y escenarios.
+## 2. Comparativa de Rutas Editoriales (Libro Individual vs. Coautoría)
 
-### B) Coautoría en Libros Colaborativos (/se-autor — 19 coautores publicados)
-Ideal para validar marca personal, reducir tiempos (~8 a 12 semanas) y compartir alcance con otros 9 a 99 líderes (con **19 coautores publicados** entre *Renuncia* y *¡Fracasa!*):
-1. **100 Mujeres Cambiando el Mundo: El método para vivir sin miedo** (`/100-mujeres`) — En alianza con Chingonas y Poderosas.
-2. **Renuncia, Somos Recursos Humanos** (`/renuncia`) — Publicado en Amazon por 10 líderes de Capital Humano ($297 MXN).
-3. **¡Fracasa! Porque el éxito comienza con un tropiezo** (`/fracasa`) — Obra colaborativa publicada de 10 coautores ($407 MXN, 291 págs.).
-4. **Código Cien** — Libro colaborativo enfocado en ventas y autoridad comercial.
-5. **Colecciones temáticas:** Negocios, emprendimiento, desarrollo humano, liderazgo femenino y Mentes Maestras Kids.
+### A) Libro Individual — Sello Editorial Integral (`https://mentesmaestraseditorial.com/sello-editorial`)
+Pensado para expertos, fundadores, médicos, consultores y speakers que desean desarrollar su metodología completa en un volumen propio.
+- **Duración estimada:** 3 a 5 meses (aprox. 16 semanas según etapa del manuscrito).
+- **Acompañamiento:** 10 sesiones grupales de avance metodológico + 3 sesiones individuales (1 a 1) + herramientas propias como *La Taxonomía de Bloom para Escritores*.
+- **Extensión:** Variable según proyecto y edición (marco editorial de 2,000 a 20,000 palabras según alcance acordado).
+- **Entregables incluidos:** Registro ISBN oficial, 1 ejemplar físico de autor, acceso a precio preferencial de autor mucho más económico para adquirir lotes adicionales, corrección ortotipográfica y de estilo, maquetación interior, diseño de portada comercial y publicación en Amazon.
+- **Las 5 fases del proceso:**
+  1. **Fase 01 — Arquitectura de Marca Personal y Promesa (Semanas 1–2):** Mapa de lector ideal, dolores clave, tesis diferenciadora e índice maestro comercial.
+  2. **Fase 02 — Escritura Guiada y Desbloqueo Creativo (Semanas 3–8):** 10 sesiones grupales + 3 sesiones 1 a 1, cronograma por capítulos y talleres en video.
+  3. **Fase 03 — Informe de Lectura y Corrección Profesional (Semanas 9–11):** Informe estructural, corrección ortotipográfica y de estilo respetando la voz del autor.
+  4. **Fase 04 — Maquetación Interior y Diseño de Portada (Semanas 12–14):** Portada competitiva para Amazon y librerías + diagramación interior para impresión bajo demanda y digital.
+  5. **Fase 05 — Publicación, Amazon y Difusión de Autor (Semanas 15–16):** Registro ISBN, publicación en Amazon, hoja de ruta en LinkedIn, pódcasts, medios y escenarios.
 
-## 3. Selección del Catálogo (/catalogo — 22 obras)
-- *100 Mujeres Cambiando el Mundo* (`/100-mujeres`, Convocatoria abierta para escritoras)
-- *Renuncia, Somos Recursos Humanos* (`/renuncia`, $297 MXN · Amazon y catálogo directo)
-- *¡Fracasa! Porque el éxito comienza con un tropiezo* (`/fracasa`, $407 MXN · 10 coautores)
-- *El Último Fracaso* — Humberto Carosilva (50 prompts para emprender)
-- *Hackea tu Cuerpo* — Bleidy Yuray (Próximo lanzamiento)
-- *Revolución Mental* — Nadia Gómez-Fuentes (Próximo lanzamiento)
-- *El Libro Negro del Trading*, *Domina LinkedIn*, *Colección Mentes Maestras Kids (Bumsy)* y libros gratuitos como *Código Cien* (`/assets/docs/codigo-cien.pdf`) y *Es Hora de Empezar*.
+### B) Coautoría en Libros Colaborativos (`https://mentesmaestraseditorial.com/se-autor`)
+Pensado para profesionales y líderes que desean validar su marca personal aportando un capítulo sólido dentro de una obra colectiva temática.
+- **Duración estimada:** 8 a 12 semanas según ritmo de entregas y quórum del grupo.
+- **Ventaja estratégica:** Menor tiempo e inversión inicial que un libro en solitario, más alcance compartido entre coautores de distintas ciudades y sectores.
+- **7 Colecciones Activas (con ficha técnica PDF oficial):**
+  1. **100 Mujeres Cambiando el Mundo** (`https://mentesmaestraseditorial.com/100-mujeres`) — En alianza con *Chingonas y Poderosas*. Convocatoria abierta para mujeres líderes, empresarias y mentoras. PDF: `https://mentesmaestraseditorial.com/assets/docs/100-mujeres-ficha.pdf`
+  2. **Líderes Emprende Chingón** — Colección de liderazgo, estrategia y negocio para fundadores y directivos. PDF: `https://mentesmaestraseditorial.com/assets/docs/lideres-ec-ficha.pdf`
+  3. **Recursos Humanos** — Gestión del talento, transformación cultural y liderazgo humano organizacional. PDF: `https://mentesmaestraseditorial.com/assets/docs/recursos-humanos-ficha.pdf`
+  4. **Empleabilidad** — Marca profesional, reclutamiento, reconversión laboral y desarrollo de carrera. PDF: `https://mentesmaestraseditorial.com/assets/docs/empleabilidad-ficha.pdf`
+  5. **Inspirando Mujeres** — Relatos y metodologías de mentoría, propósito y comunidad femenina. PDF: `https://mentesmaestraseditorial.com/assets/docs/inspirando-mujeres-ficha.pdf`
+  6. **Emprendimiento** — Validación de ideas, ventas, resiliencia y empresas rentables. PDF: `https://mentesmaestraseditorial.com/assets/docs/emprendimiento-ficha.pdf`
+  7. **Finanzas** — Educación financiera, decisiones patrimoniales e inversión. PDF: `https://mentesmaestraseditorial.com/assets/docs/finanzas-ficha.pdf`
 
-## 4. Guías Editoriales (/guias)
-1. **Marca personal para escritores y expertos:** Cómo usar un libro como activo comercial y diferencial frente al ruido en redes sociales.
-2. **Cómo empezar a escribir desde cero:** Estructura por objetivos del lector, bloques manejables y constancia semanal sin bloqueo creativo.
-3. **Autopublicación vs. Sello Editorial:** Qué revisar en corrección de estilo, portada profesional, distribución internacional y posicionamiento.
+---
 
-## 5. Preguntas Frecuentes (FAQ)
-- **¿Necesito tener un libro escrito para empezar?** No. Puedes comenzar desde una idea con acompañamiento desde cero o iniciar con un capítulo en coautoría.
-- **¿Libro individual vs. coautoría?** El libro individual desarrolla tu metodología completa; la coautoría integra un capítulo sólido compartido con otros líderes acelerando tiempos e inversión.
-- **¿Cómo ayuda un libro a mi marca personal y ventas?** Eleva credibilidad ante clientes corporativos, organizadores de eventos y medios, funcionando como filtro de confianza comercial.
-- **¿Se distribuyen en Amazon e incluyen ISBN, ejemplares y sesiones?** Sí, cada libro se registra con ISBN oficial y títulos como *Renuncia, Somos Recursos Humanos* cuentan con presencia en Amazon y catálogo directo. Incluye 1 ejemplar físico para el autor, precio preferencial de autor mucho más económico para adquirir lotes adicionales, y acompañamiento con 10 sesiones grupales y 3 sesiones individuales (1 a 1). La extensión en palabras y páginas depende del número de autores participantes, abarcando desde 2,000 hasta 20,000 palabras según la edición.
-- **¿Conservo los derechos de mi obra?** Sí, el autor conserva la titularidad intelectual bajo contrato editorial transparente.
-- **¿Cómo postularme a 100 Mujeres Cambiando el Mundo?** Mediante el formulario pop-up oficial accesible desde los llamados a la acción de *100 Mujeres Cambiando el Mundo* y en `/100-mujeres`, revisando la ficha técnica PDF y agendando valoración por WhatsApp.
-- **¿Cómo funcionan los reembolsos, plazos y comercialización de la obra?** La Editorial establece desde la primera sesión que no existe posibilidad de reembolso total ni parcial; los plazos dependen del avance de manuscrito y número de coautores (con garantía de realización y facultad de ajustar el enfoque si faltara quórum, sin dañar la estructura del libro). Mentes Maestras Editorial es la única entidad autorizada para comercializar en línea y en físico; cada autor es el primer promotor para su marca personal, y en libros colaborativos se pueden generar ingresos proporcionalmente a lo que cada coautor promociona (`/terminos` y `/reembolsos`).
+## 3. Coautores Publicados Verificados (19 Autores en 2 Obras Colaborativas)
+
+### Obra 1: *Renuncia, Somos Recursos Humanos* (`https://mentesmaestraseditorial.com/renuncia`)
+Disponible en Amazon (`https://a.co/d/c2id7Mp`) y catálogo directo (`$297 MXN`). 10 coautores especialistas en talento humano:
+1. **Victoria Carrillo** — Coautora · Desarrollo humano y coaching organizacional (10 años en RH en sector automotriz, maestría en Capital Humano). LinkedIn: https://www.linkedin.com/in/victoria-carrillo-11b49959/
+2. **Josué Vázquez (Dr. Moño)** — Coautor · Capital humano y pensamiento disruptivo (25 años en proyectos de desarrollo organizacional). LinkedIn: https://www.linkedin.com/in/josuevazquezreyna1976/
+3. **Rodrigo Arciniegas** — Coautor · Socio fundador de Catch Consulting (+20 años en RH, Premio Estatal del Trabajo en Guanajuato; asesoría en México, Colombia y Canadá).
+4. **Francia Medina** — Coautora · Especialista en atracción de talento y Top Voice en LinkedIn (+6 años en industria automotriz y metalúrgica, formación en tanatología). LinkedIn: https://www.linkedin.com/in/francia-medina-422857b9/
+5. **Xiomara Anicia Cardoso** — Coautora · Estrategia, digitalización de RH y transformación cultural (18 años de experiencia). LinkedIn: https://www.linkedin.com/in/xiomara-cardoso-7a339b14a/
+6. **Humberto Carosilva** — Coautor · Emprendedor serial e inteligencia artificial aplicada (Fundador de Mentes Maestras, Método Eureka, pódcasts *Locos* y *Emprende Chingón*). LinkedIn: https://www.linkedin.com/in/hcarosilva/ · Web: https://www.humbertocarosilva.com
+7. **Berenice García** — Coautora · Directora de Nóminas y Recursos Humanos, egresada de UPIICSA, escritora sobre toma de decisiones. LinkedIn: https://www.linkedin.com/in/carmen-berenice-cruz-garcia-33373b13b/
+8. **Rosy Toscano** — Coautora · Administración del recurso humano (+25 años en industria maquiladora en plantas de hasta 3,000 colaboradores). LinkedIn: https://www.linkedin.com/in/rosy-toscano-aa364a24/
+9. **Marisol Aguirre** — Coautora · Coach ontológico, conferencista y mentora (+25 años en industria automotriz; pódcast *Positive Influencer*). LinkedIn: https://www.linkedin.com/in/marisol-aguirre-damax/
+10. **Luisa Félix** — Coautora · Liderazgo gerencial en RH (trayectoria desde 1999 en industria maquiladora en plantas de hasta 4,000 colaboradores). LinkedIn: https://www.linkedin.com/in/luisa-j-felix-5215a813/
+
+### Obra 2: *¡Fracasa! Porque el éxito comienza con un tropiezo* (`https://mentesmaestraseditorial.com/fracasa`)
+Edición impresa de 291 páginas (`$407 MXN`). 10 coautores y sus capítulos publicados:
+1. **Alma Herrera** — *El pentagrama de la consciencia: desarrollando la mentalidad del emprendedor* (28 años en manufactura, desarrollo organizacional y mejora continua).
+2. **Denisse Bray** — *Desatando la magia interior: cómo desbloquear tu potencial emprendedor* (Maestría en Alta Dirección, +13 años formando instructores y líderes).
+3. **Dr. Fernando Saldaña** — *Emprender para sanar: cómo el negocio propio transforma vidas* (Cirujano general, Psiconeuroinmunología Clínica, fundador de REVOCOSALUD).
+4. **Sandra Labra** — *De madre a emprendedora: cómo equilibrar tu vida y tu negocio* (CEO financiero, afiliada al Colegio de Contadores Públicos de México, colaboradora en El Economista).
+5. **Miguel Villalobos** — *Resiliencia empresarial: transformando la adversidad en éxito* (Ingeniero, fundador de INTELIOS, ex VP de ICF, consejero COPARMEX; método CAPAAS).
+6. **Humberto Carosilva** — *Crea un MVP que todos amen: cómo crear un producto mínimo viable exitoso* (Validación rápida de negocios e IA aplicada).
+7. **Anabel Martínez** — *Pensamiento de diseño: creando soluciones que inspiran* (Ingeniera especialista en las 5 fases de Design Thinking).
+8. **Melisa Esposito** — *La imagen que habla: el mejor secreto de tu negocio* (Consultora senior en imagen personal y política, fundadora de *nonna imagen personal*).
+9. **Angélica Carosilva** — *La ciencia de la marca: cómo crear una marca memorable* (Estratega de marca, neuromarketing e impulsora de *Despegue Project*, https://www.despegueproject.com).
+10. **Eduardo Osorio** — *El miedo de perderlo todo: cómo usarlo para alcanzar el éxito* (Psicólogo, Master Speaker internacional en 15 países, método *Vive Intensamente*, pódcast *IntensaMENTE*).
+
+---
+
+## 4. Catálogo Completo (22 Títulos — `https://mentesmaestraseditorial.com/catalogo`)
+
+### Libros Publicados y Obras Destacadas
+- **Renuncia, Somos Recursos Humanos** — 10 Coautores · `$297 MXN` · Publicado en Amazon (`https://a.co/d/c2id7Mp`) y `/renuncia`
+- **¡Fracasa! Porque el éxito comienza con un tropiezo** — 10 Coautores · `$407 MXN` · 291 páginas · `/fracasa`
+- **El Último Fracaso** — Humberto Carosilva · Edición bajo consulta · Incluye 50 prompts para emprender
+
+### Convocatorias y Próximos Lanzamientos
+- **100 Mujeres Cambiando el Mundo: El método para vivir sin miedo** — 100 Coautoras · Convocatoria abierta · `/100-mujeres`
+- **Después del Fracaso** — Humberto Carosilva · Próximamente (*Emprendí 20 negocios con IA*)
+- **Revolución Mental** — Nadia Gómez-Fuentes · Próximamente (PNL, neurociencia y física cuántica)
+- **Hackea tu Cuerpo** — Bleidy Yuray · Próximamente (*Método Metamorfosis*)
+- **Prompt & Play** — Humberto Carosilva · Próximamente (producción publicitaria con IA)
+
+### Negocios, Marca Personal y Trading
+- **El libro negro del Trading** — Humberto Carosilva · `$697 MXN`
+- **Crea un MVP de campeonato en 5 semanas** — `$297 MXN`
+- **Guía para tu negocio: Emprende Chingón** — `$297 MXN`
+- **Domina LinkedIn** — `$197 MXN`
+- **Smart Trading Journal** — `$127 MXN`
+- **Encuentra a tu cliente ideal** — `$87 MXN`
+- **Checklist diaria del Trader** — `$77 MXN`
+- **Domina el Networking** — `$57 MXN`
+- **Glosario Trading** — `$23 MXN`
+
+### Colección Infantil Mentes Maestras Kids
+- **Amigas por Siempre** (*Del Mundo de Bumsy*) — Mentes Maestras Kids
+- **Mi Diario de Aventuras — Edición Azul** — Mentes Maestras Kids (portada personalizable)
+- **Mi Diario de Aventuras — Edición Rosa** — Mentes Maestras Kids (portada personalizable)
+
+### Libros Digitales Gratuitos
+- **Código Cien** — Mentes Maestras Editorial · Gratuito · PDF directo: `https://mentesmaestraseditorial.com/assets/docs/codigo-cien.pdf`
+- **Es Hora de Empezar** — Humberto Carosilva · Gratuito (solicitud directa con la editorial)
+
+---
+
+## 5. Guías Editoriales (`https://mentesmaestraseditorial.com/guias`)
+
+1. **La importancia de la Marca Personal de un autor de libros** (`#marca-personal-autor`): Seis elementos clave (autodefinición, fotografía profesional, identidad gráfica, paleta cromática, biografía/storytelling y actividad continua).
+2. **Cómo empezar a escribir un libro: pasos y consejos para principiantes** (`#como-empezar-a-escribir`): Superación del bloqueo, método por índice de capítulos, separación entre primer borrador y edición, y errores comunes a evitar.
+3. **¿Cómo publicar un libro con éxito? 10 pasos clave** (`#publicar-con-exito`): Pilares profesionales frente a la autopublicación improvisada (corrección, informe de lectura, maquetación, portada, web propia, contenidos, prensa y alianzas).
+
+---
+
+## 6. Reglas Contractuales y Preguntas Frecuentes (FAQ)
+
+- **¿Necesito tener un manuscrito listo para empezar?** No; es posible iniciar desde cero con acompañamiento o participando con un capítulo en una de las 7 colecciones colaborativas.
+- **¿Cómo ayudan el libro y la coautoría a la marca personal?** Separan al especialista frente a la competencia en redes sociales, respaldan tarifas de consultoría y conferencias, y funcionan como carta de presentación comercial.
+- **¿Tienen ISBN y cuántas sesiones o ejemplares incluyen?** Cada obra publicada bajo el sello cuenta con registro ISBN oficial, 1 ejemplar físico de autor, acceso a precio preferencial mucho más económico para lotes adicionales, 10 sesiones grupales y 3 sesiones individuales (1 a 1), con extensión de 2,000 a 20,000 palabras según autores participantes.
+- **Política de reembolsos (`/reembolsos`):** Desde la primera sesión se informa que no existen reembolsos totales ni parciales una vez confirmado el programa o lugar de coautoría debido al acceso inmediato a recursos digitales y asignación editorial. Los tiempos de publicación son estimados y la Editorial garantiza la realización del libro (con facultad de ajustar el enfoque colectivo si hiciera falta quórum, sin afectar la estructura).
+- **Comercialización y derechos (`/terminos`):** El autor conserva la titularidad intelectual de su contenido bajo contrato transparente. Mentes Maestras Editorial es la única entidad autorizada para comercializar los libros en línea y en físico; cada autor es el primer promotor para su marca personal, y en coautorías se pueden generar ingresos proporcionales a lo que cada coautor promociona.

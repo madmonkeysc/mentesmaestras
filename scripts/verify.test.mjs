@@ -39,7 +39,12 @@ const {
   buildEditorialLeadRecord,
   LEGAL_CONSENT_VERSION,
 } = await import("../src/lib/leadCapture.ts");
-const { PRERENDER_ROUTES, SEO_ROUTES, normalizeSeoPath } = await import("../src/data/seoMetadata.ts");
+const {
+  PRERENDER_ROUTES,
+  SEO_ROUTES,
+  getJsonLdForPath,
+  normalizeSeoPath,
+} = await import("../src/data/seoMetadata.ts");
 const { waLink, validEmail, formatMXN } = await import("../src/lib/utils.ts");
 
 test("utils: validEmail, formatMXN y waLink sin + en query string", () => {
@@ -97,6 +102,41 @@ test("SEO y prerender: las 13 rutas coinciden en PRERENDER_ROUTES, SEO_ROUTES y 
   }
   assert.equal(normalizeSeoPath("/100-mujeres.html"), "/100-mujeres");
   assert.equal(normalizeSeoPath("/index.html"), "/");
+
+  const catGraph = getJsonLdForPath("/catalogo")["@graph"];
+  const catList = catGraph.find((n) => n["@type"] === "ItemList");
+  assert.equal(catList.itemListElement.length, 22);
+
+  const selloGraph = getJsonLdForPath("/sello-editorial")["@graph"];
+  assert.ok(selloGraph.some((n) => n["@type"] === "HowTo"));
+  assert.ok(selloGraph.some((n) => n["@type"] === "FAQPage"));
+
+  const guiasGraph = getJsonLdForPath("/guias")["@graph"];
+  const blogNode = guiasGraph.find((n) => n["@type"] === "Blog");
+  assert.equal(blogNode.blogPost.length, 3);
+});
+
+test("Favicons de sello de cera y archivos GEO existen en public/", () => {
+  for (const rel of [
+    "public/favicon.ico",
+    "public/favicon-16x16.png",
+    "public/favicon-32x32.png",
+    "public/favicon-48x48.png",
+    "public/favicon-96x96.png",
+    "public/favicon-192x192.png",
+    "public/favicon-512x512.png",
+    "public/apple-touch-icon.png",
+    "public/site.webmanifest",
+    "public/llms.txt",
+    "public/llms-full.txt",
+    "public/robots.txt",
+  ]) {
+    assert.ok(fs.existsSync(path.join(rootDir, rel)), `Falta ${rel}`);
+  }
+  const robots = fs.readFileSync(path.join(rootDir, "public/robots.txt"), "utf8");
+  for (const bot of ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) {
+    assert.ok(robots.includes(bot), `Falta crawler ${bot} en robots.txt`);
+  }
 });
 
 test("Seguridad y Hostinger: public/.htaccess existe con encabezados y reglas obligatorias", () => {
@@ -113,9 +153,19 @@ test("Seguridad y Hostinger: public/.htaccess existe con encabezados y reglas ob
   }
 });
 
-test("Dist prerenderizado: jerarquía H1/H2/H3 sin saltos, 0 enlaces zyrosite y 0 WhatsApp con +", () => {
+test("Dist prerenderizado: jerarquía H1/H2/H3, favicon, JSON-LD válido, 0 zyrosite y 0 WhatsApp +", () => {
   const distDir = path.join(rootDir, "dist");
   assert.ok(fs.existsSync(distDir), "Falta carpeta dist/");
+  for (const asset of [
+    "favicon.ico",
+    "favicon-48x48.png",
+    "apple-touch-icon.png",
+    "site.webmanifest",
+    "llms.txt",
+    "llms-full.txt",
+  ]) {
+    assert.ok(fs.existsSync(path.join(distDir, asset)), `Falta dist/${asset}`);
+  }
 
   for (const route of PRERENDER_ROUTES) {
     const filePath =
@@ -124,6 +174,14 @@ test("Dist prerenderizado: jerarquía H1/H2/H3 sin saltos, 0 enlaces zyrosite y 
         : path.join(distDir, route.slice(1), "index.html");
     assert.ok(fs.existsSync(filePath), `Falta HTML prerenderizado para ${route}`);
     const html = fs.readFileSync(filePath, "utf8");
+    assert.ok(html.includes('href="/favicon.ico"'), `Falta favicon.ico en ${route}`);
+    assert.ok(html.includes('href="/apple-touch-icon.png"'), `Falta apple-touch-icon en ${route}`);
+    assert.ok(html.includes("max-image-preview:large"), `Falta max-image-preview en ${route}`);
+    assert.ok(html.includes('property="og:image:width"'), `Falta og:image:width en ${route}`);
+    const ldMatch = html.match(/<script id="mm-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ldMatch, `Falta script JSON-LD en ${route}`);
+    const parsedLd = JSON.parse(ldMatch[1]);
+    assert.ok(Array.isArray(parsedLd["@graph"]) && parsedLd["@graph"].length >= 4, `JSON-LD incompleto en ${route}`);
     assert.ok(!/assets\.zyrosite\.com/i.test(html), `Queda referencia zyrosite en ${route}`);
     assert.ok(
       !/api\.whatsapp\.com\/send\?phone=\+/i.test(html),

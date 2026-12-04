@@ -2,6 +2,9 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import {
   DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_WIDTH,
+  DEFAULT_ROBOTS,
   SITE_NAME,
   SITE_URL,
   getJsonLdForPath,
@@ -35,7 +38,10 @@ export function SeoHead() {
     const seo = getSeoForPath(pathname);
     const canonical = `${SITE_URL}${seo.path === "/" ? "/" : seo.path}`;
     const ogImage = seo.ogImage ?? DEFAULT_OG_IMAGE;
-    const robots = seo.robots ?? "index, follow";
+    const ogWidth = String(seo.ogImageWidth ?? DEFAULT_OG_IMAGE_WIDTH);
+    const ogHeight = String(seo.ogImageHeight ?? DEFAULT_OG_IMAGE_HEIGHT);
+    const ogAlt = seo.ogImageAlt ?? seo.title;
+    const robots = seo.robots ?? DEFAULT_ROBOTS;
 
     document.title = seo.title;
     upsertMeta("name", "description", seo.description);
@@ -49,11 +55,15 @@ export function SeoHead() {
     upsertMeta("property", "og:title", seo.title);
     upsertMeta("property", "og:description", seo.description);
     upsertMeta("property", "og:image", ogImage);
+    upsertMeta("property", "og:image:width", ogWidth);
+    upsertMeta("property", "og:image:height", ogHeight);
+    upsertMeta("property", "og:image:alt", ogAlt);
 
     upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", seo.title);
     upsertMeta("name", "twitter:description", seo.description);
     upsertMeta("name", "twitter:image", ogImage);
+    upsertMeta("name", "twitter:image:alt", ogAlt);
 
     let script = document.getElementById("mm-jsonld") as HTMLScriptElement | null;
     if (!script) {

@@ -1,8 +1,12 @@
-import { MM_DATA } from "@/data/editorialData";
+import { MM_DATA, type CatalogBook, type Coauthor } from "@/data/editorialData";
 
 export const SITE_URL = "https://mentesmaestraseditorial.com";
 export const SITE_NAME = "Mentes Maestras Editorial";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/img/og/default.jpg`;
+export const DEFAULT_OG_IMAGE_WIDTH = 1200;
+export const DEFAULT_OG_IMAGE_HEIGHT = 896;
+export const DEFAULT_ROBOTS =
+  "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
 export interface RouteSeoMeta {
   path: string;
@@ -11,6 +15,9 @@ export interface RouteSeoMeta {
   ogType: "website" | "article";
   breadcrumbLabel: string;
   ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageAlt?: string;
   robots?: string;
 }
 
@@ -63,6 +70,9 @@ export const SEO_ROUTES: Record<string, RouteSeoMeta> = {
     ogType: "website",
     breadcrumbLabel: "100 Mujeres Cambiando el Mundo",
     ogImage: `${SITE_URL}/assets/img/og/100-mujeres.jpg`,
+    ogImageWidth: 1200,
+    ogImageHeight: 1800,
+    ogImageAlt: "Portada oficial 100 Mujeres Cambiando el Mundo — Mentes Maestras Editorial",
   },
   "/renuncia": {
     path: "/renuncia",
@@ -72,6 +82,9 @@ export const SEO_ROUTES: Record<string, RouteSeoMeta> = {
     ogType: "website",
     breadcrumbLabel: "Renuncia, Somos Recursos Humanos",
     ogImage: `${SITE_URL}/assets/img/og/renuncia.jpg`,
+    ogImageWidth: 1200,
+    ogImageHeight: 1800,
+    ogImageAlt: "Portada oficial Renuncia, Somos Recursos Humanos — 10 coautores",
   },
   "/fracasa": {
     path: "/fracasa",
@@ -81,6 +94,9 @@ export const SEO_ROUTES: Record<string, RouteSeoMeta> = {
     ogType: "website",
     breadcrumbLabel: "¡Fracasa!",
     ogImage: `${SITE_URL}/assets/img/og/fracasa.jpg`,
+    ogImageWidth: 1200,
+    ogImageHeight: 1800,
+    ogImageAlt: "Portada oficial ¡Fracasa! Porque el éxito comienza con un tropiezo",
   },
   "/catalogo": {
     path: "/catalogo",
@@ -161,29 +177,115 @@ export function getSeoForPath(pathname: string): RouteSeoMeta {
   );
 }
 
+function buildPersonNode(coauthor: Coauthor): Record<string, unknown> {
+  const sameAs = [coauthor.linkedin, coauthor.website].filter(Boolean);
+  return {
+    "@type": "Person",
+    name: coauthor.name,
+    jobTitle: coauthor.role,
+    description: coauthor.bio,
+    image: `${SITE_URL}${coauthor.photo}`,
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+}
+
+function resolveBookUrl(book: CatalogBook): string {
+  if (book.internalRoute) return `${SITE_URL}${book.internalRoute}`;
+  if (book.externalUrl) {
+    return book.externalUrl.startsWith("/") ? `${SITE_URL}${book.externalUrl}` : book.externalUrl;
+  }
+  return `${SITE_URL}/catalogo#${book.id}`;
+}
+
+function buildBookNode(book: CatalogBook): Record<string, unknown> {
+  const node: Record<string, unknown> = {
+    "@type": "Book",
+    name: book.title,
+    description: book.summary,
+    inLanguage: "es-MX",
+    image: `${SITE_URL}${book.cover}`,
+    url: resolveBookUrl(book),
+    genre: book.categoryLabel,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    author: {
+      "@type": "Person",
+      name: book.author ?? MM_DATA.brand.name,
+    },
+  };
+
+  if (book.price > 0) {
+    node.offers = {
+      "@type": "Offer",
+      price: book.price,
+      priceCurrency: "MXN",
+      availability: "https://schema.org/InStock",
+      url: resolveBookUrl(book),
+    };
+  } else if (book.isFree) {
+    node.offers = {
+      "@type": "Offer",
+      price: 0,
+      priceCurrency: "MXN",
+      availability: "https://schema.org/InStock",
+      url: resolveBookUrl(book),
+    };
+  }
+
+  return node;
+}
+
 export function getJsonLdForPath(pathname: string): Record<string, unknown> {
   const normalized = normalizeSeoPath(pathname);
   const seo = getSeoForPath(normalized);
   const canonicalUrl = `${SITE_URL}${seo.path === "/" ? "/" : seo.path}`;
+  const ogImage = seo.ogImage ?? DEFAULT_OG_IMAGE;
+  const ogW = seo.ogImageWidth ?? DEFAULT_OG_IMAGE_WIDTH;
+  const ogH = seo.ogImageHeight ?? DEFAULT_OG_IMAGE_HEIGHT;
 
   const organizationNode = {
-    "@type": ["Organization", "Publisher"],
+    "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: MM_DATA.brand.name,
+    alternateName: ["Mentes Maestras", "Editorial Mentes Maestras"],
     legalName: MM_DATA.brand.legalName,
+    slogan: MM_DATA.brand.tagline,
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/assets/img/logo-white.png`,
+      url: `${SITE_URL}/favicon-512x512.png`,
+      width: 512,
+      height: 512,
     },
+    image: DEFAULT_OG_IMAGE,
     description:
-      "Editorial independiente en México especializada en posicionamiento de marca personal mediante libros individuales y colecciones colaborativas.",
+      "Editorial independiente en México y Latinoamérica especializada en posicionamiento de marca personal mediante libros individuales y colecciones colaborativas, con registro ISBN, acompañamiento en 5 fases y distribución internacional.",
     email: MM_DATA.contact.email,
     telephone: "+52-56-4203-1241",
+    publishingPrinciples: `${SITE_URL}/terminos`,
+    knowsAbout: [
+      "Posicionamiento de marca personal con libros",
+      "Publicación de libros individuales",
+      "Coautoría en libros colaborativos",
+      "Corrección ortotipográfica y maquetación editorial",
+      "Distribución de libros en Amazon",
+      "Liderazgo femenino y 100 Mujeres Cambiando el Mundo",
+      "Recursos Humanos y cultura organizacional",
+    ],
     founder: {
       "@type": "Person",
       name: "Humberto Carosilva",
-      sameAs: MM_DATA.contact.social.linkedinFounder,
+      jobTitle: "Fundador y Director Editorial",
+      url: "https://www.humbertocarosilva.com",
+      sameAs: [MM_DATA.contact.social.linkedinFounder, "https://www.humbertocarosilva.com"],
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "editorial y perfilamiento de autores",
+      telephone: "+52-56-4203-1241",
+      email: MM_DATA.contact.email,
+      url: `${SITE_URL}/contacto`,
+      availableLanguage: ["es"],
+      areaServed: ["MX", "ES", "US", "LATAM"],
     },
     address: {
       "@type": "PostalAddress",
@@ -205,6 +307,8 @@ export function getJsonLdForPath(pathname: string): Record<string, unknown> {
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL,
     name: SITE_NAME,
+    description:
+      "Sitio oficial de Mentes Maestras Editorial: publicación de libros individuales, coautorías estratégicas, catálogo editorial y guías para autores.",
     inLanguage: "es-MX",
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
@@ -226,16 +330,30 @@ export function getJsonLdForPath(pathname: string): Record<string, unknown> {
     });
   }
 
+  const webPageType =
+    normalized === "/contacto"
+      ? "ContactPage"
+      : normalized === "/catalogo" || normalized === "/guias" || normalized === "/se-autor"
+        ? "CollectionPage"
+        : "WebPage";
+
   const graph: Array<Record<string, unknown>> = [
     organizationNode,
     websiteNode,
     {
-      "@type": "WebPage",
+      "@type": webPageType,
       "@id": `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: seo.title,
       description: seo.description,
       inLanguage: "es-MX",
+      dateModified: "2026-12-03",
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: ogImage,
+        width: ogW,
+        height: ogH,
+      },
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#organization` },
     },
@@ -245,10 +363,19 @@ export function getJsonLdForPath(pathname: string): Record<string, unknown> {
     },
   ];
 
-  if (normalized === "/" || normalized === "/sello-editorial" || normalized === "/diagnostico") {
+  if (
+    normalized === "/" ||
+    normalized === "/sello-editorial" ||
+    normalized === "/diagnostico" ||
+    normalized === "/100-mujeres"
+  ) {
+    const faqs =
+      normalized === "/100-mujeres"
+        ? MM_DATA.faqs.filter((_, idx) => [0, 1, 4, 5, 7, 8].includes(idx))
+        : MM_DATA.faqs;
     graph.push({
       "@type": "FAQPage",
-      mainEntity: MM_DATA.faqs.map((faq) => ({
+      mainEntity: faqs.map((faq) => ({
         "@type": "Question",
         name: faq.q,
         acceptedAnswer: {
@@ -267,11 +394,61 @@ export function getJsonLdForPath(pathname: string): Record<string, unknown> {
       serviceType: ["Edición de libros individuales", "Coautoría en libros colaborativos"],
       areaServed: "México, Latinoamérica, España y Estados Unidos",
       description:
-        "Acompañamiento editorial integral en 5 fases: definición comercial, corrección de estilo, diseño de portada, maquetación, distribución en Amazon y estrategia de lanzamiento.",
+        "Acompañamiento editorial integral en 5 fases: arquitectura comercial, escritura guiada (10 sesiones grupales y 3 sesiones 1 a 1), informe de lectura y corrección, maquetación y portada, registro ISBN y publicación en Amazon.",
     });
   }
 
-  if (normalized === "/" || normalized === "/catalogo") {
+  if (normalized === "/sello-editorial") {
+    graph.push({
+      "@type": "HowTo",
+      name: "Cómo publicar tu libro propio en 5 fases con Mentes Maestras Editorial",
+      description:
+        "Ruta integral de 3 a 5 meses para convertir tu metodología profesional en un libro publicado con ISBN y presencia internacional.",
+      totalTime: "P16W",
+      step: MM_DATA.selloPhases.map((phase, idx) => ({
+        "@type": "HowToStep",
+        position: idx + 1,
+        name: `${phase.title} (${phase.duration})`,
+        text: `${phase.summary} Entregables: ${phase.deliverables.join(" ")}`,
+        url: `${SITE_URL}/sello-editorial#${phase.id}`,
+      })),
+    });
+  }
+
+  if (normalized === "/se-autor") {
+    graph.push({
+      "@type": "ItemList",
+      name: "7 colecciones de libros colaborativos — Mentes Maestras Editorial",
+      itemListElement: MM_DATA.collaborativeBooks.map((col, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: col.title,
+          description: `${col.summary} Público objetivo: ${col.audience}`,
+          url: col.id === "100-mujeres" ? `${SITE_URL}/100-mujeres` : `${SITE_URL}/se-autor`,
+          encoding: {
+            "@type": "MediaObject",
+            contentUrl: `${SITE_URL}${col.pdfUrl}`,
+            encodingFormat: "application/pdf",
+          },
+          publisher: { "@id": `${SITE_URL}/#organization` },
+        },
+      })),
+    });
+
+    graph.push({
+      "@type": "ItemList",
+      name: "Coautores publicados bajo Mentes Maestras Editorial",
+      itemListElement: MM_DATA.coauthors.map((author, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: buildPersonNode(author),
+      })),
+    });
+  }
+
+  if (normalized === "/") {
     const spotlightBooks = MM_DATA.catalog.filter((b) =>
       [
         "100-mujeres-cambiando-el-mundo",
@@ -280,7 +457,7 @@ export function getJsonLdForPath(pathname: string): Record<string, unknown> {
         "el-ultimo-fracaso",
         "hackea-tu-cuerpo",
         "revolucion-mental",
-      ].includes(b.id)
+      ].includes(b.id),
     );
 
     graph.push({
@@ -289,33 +466,20 @@ export function getJsonLdForPath(pathname: string): Record<string, unknown> {
       itemListElement: spotlightBooks.map((book, idx) => ({
         "@type": "ListItem",
         position: idx + 1,
-        item: {
-          "@type": "Book",
-          name: book.title,
-          description: book.summary,
-          inLanguage: "es",
-          image: `${SITE_URL}${book.cover}`,
-          url: book.externalUrl
-            ? book.externalUrl.startsWith("/")
-              ? `${SITE_URL}${book.externalUrl}`
-              : book.externalUrl
-            : `${SITE_URL}/catalogo#${book.id}`,
-          publisher: { "@id": `${SITE_URL}/#organization` },
-          author: {
-            "@type": "Person",
-            name: book.author ?? MM_DATA.brand.name,
-          },
-          ...(book.price > 0
-            ? {
-                offers: {
-                  "@type": "Offer",
-                  price: book.price,
-                  priceCurrency: "MXN",
-                  availability: "https://schema.org/InStock",
-                },
-              }
-            : {}),
-        },
+        item: buildBookNode(book),
+      })),
+    });
+  }
+
+  if (normalized === "/catalogo") {
+    graph.push({
+      "@type": "ItemList",
+      name: "Catálogo completo de Mentes Maestras Editorial",
+      numberOfItems: MM_DATA.catalog.length,
+      itemListElement: MM_DATA.catalog.map((book, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: buildBookNode(book),
       })),
     });
   }
@@ -325,10 +489,17 @@ export function getJsonLdForPath(pathname: string): Record<string, unknown> {
     graph.push({
       "@type": "Book",
       name: col.title,
-      description: col.summary,
-      inLanguage: "es",
+      alternateName: "100 Mujeres Cambiando el Mundo: El método para vivir sin miedo",
+      description: `${col.summary} Convocatoria oficial para coautoras en alianza con Chingonas y Poderosas.`,
+      inLanguage: "es-MX",
       image: `${SITE_URL}/assets/img/covers/100-mujeres.webp`,
       url: `${SITE_URL}/100-mujeres`,
+      workExample: {
+        "@type": "DigitalDocument",
+        name: "Ficha técnica oficial 100 Mujeres Cambiando el Mundo (PDF)",
+        url: `${SITE_URL}${col.pdfUrl}`,
+        encodingFormat: "application/pdf",
+      },
       publisher: { "@id": `${SITE_URL}/#organization` },
     });
   }
@@ -342,18 +513,12 @@ export function getJsonLdForPath(pathname: string): Record<string, unknown> {
       "@type": "Book",
       name: renunciaBook?.title ?? "Renuncia, Somos Recursos Humanos",
       description: renunciaBook?.summary,
-      inLanguage: "es",
+      inLanguage: "es-MX",
+      bookFormat: "https://schema.org/Paperback",
       image: `${SITE_URL}/assets/img/book-mockup-renuncia.webp`,
       url: `${SITE_URL}/renuncia`,
       publisher: { "@id": `${SITE_URL}/#organization` },
-      author: renunciaAuthors.map((coauthor) => {
-        const sameAs = [coauthor.linkedin, coauthor.website].filter(Boolean);
-        return {
-          "@type": "Person",
-          name: coauthor.name,
-          ...(sameAs.length ? { sameAs } : {}),
-        };
-      }),
+      author: renunciaAuthors.map(buildPersonNode),
       offers: {
         "@type": "Offer",
         price: renunciaBook?.price ?? 297,
@@ -371,18 +536,24 @@ export function getJsonLdForPath(pathname: string): Record<string, unknown> {
       "@type": "Book",
       name: fracasaBook?.title ?? "¡Fracasa! Porque el éxito comienza con un tropiezo",
       description: fracasaBook?.summary,
-      inLanguage: "es",
+      inLanguage: "es-MX",
+      numberOfPages: 291,
+      bookFormat: "https://schema.org/Paperback",
       image: `${SITE_URL}/assets/img/covers/fracasa.webp`,
       url: `${SITE_URL}/fracasa`,
       publisher: { "@id": `${SITE_URL}/#organization` },
-      author: fracasaAuthors.map((coauthor) => {
-        const sameAs = [coauthor.linkedin, coauthor.website].filter(Boolean);
-        return {
-          "@type": "Person",
-          name: coauthor.name,
-          ...(sameAs.length ? { sameAs } : {}),
-        };
-      }),
+      author: fracasaAuthors.map((coauthor) => ({
+        ...buildPersonNode(coauthor),
+        ...(coauthor.chapterTitle
+          ? {
+              subjectOf: {
+                "@type": "Chapter",
+                name: coauthor.chapterTitle,
+                description: coauthor.chapterSummary,
+              },
+            }
+          : {}),
+      })),
       offers: {
         "@type": "Offer",
         price: fracasaBook?.price ?? 407,
@@ -395,15 +566,26 @@ export function getJsonLdForPath(pathname: string): Record<string, unknown> {
 
   if (normalized === "/guias") {
     graph.push({
-      "@type": "CollectionPage",
+      "@type": "Blog",
       name: "Guías Editoriales de Mentes Maestras",
-      hasPart: MM_DATA.guides.map((guide) => ({
-        "@type": "Article",
+      description:
+        "Guías prácticas sobre marca personal para autores, cómo empezar a escribir un libro desde cero y los 10 pasos para publicar con éxito.",
+      inLanguage: "es-MX",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      blogPost: MM_DATA.guides.map((guide) => ({
+        "@type": "BlogPosting",
         headline: guide.title,
         description: guide.excerpt,
-        inLanguage: "es",
+        articleSection: guide.tag,
+        inLanguage: "es-MX",
         url: `${SITE_URL}/guias#${guide.id}`,
+        author: { "@id": `${SITE_URL}/#organization` },
         publisher: { "@id": `${SITE_URL}/#organization` },
+        articleBody: guide.sections
+          .map((sec) =>
+            [sec.heading, ...(sec.paragraphs ?? []), ...(sec.list ?? [])].join(" "),
+          )
+          .join(" "),
       })),
     });
   }
@@ -430,7 +612,10 @@ export function buildStaticHeadHtml(pathname: string): string {
   const seo = getSeoForPath(pathname);
   const canonical = `${SITE_URL}${seo.path === "/" ? "/" : seo.path}`;
   const ogImage = seo.ogImage ?? DEFAULT_OG_IMAGE;
-  const robots = seo.robots ?? "index, follow";
+  const ogWidth = seo.ogImageWidth ?? DEFAULT_OG_IMAGE_WIDTH;
+  const ogHeight = seo.ogImageHeight ?? DEFAULT_OG_IMAGE_HEIGHT;
+  const ogAlt = seo.ogImageAlt ?? seo.title;
+  const robots = seo.robots ?? DEFAULT_ROBOTS;
   const jsonLd = JSON.stringify(getJsonLdForPath(pathname)).replace(/<\//g, "<\\/");
 
   return [
@@ -445,10 +630,14 @@ export function buildStaticHeadHtml(pathname: string): string {
     `<meta property="og:title" content="${escapeAttr(seo.title)}" />`,
     `<meta property="og:description" content="${escapeAttr(seo.description)}" />`,
     `<meta property="og:image" content="${escapeAttr(ogImage)}" />`,
+    `<meta property="og:image:width" content="${ogWidth}" />`,
+    `<meta property="og:image:height" content="${ogHeight}" />`,
+    `<meta property="og:image:alt" content="${escapeAttr(ogAlt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeAttr(seo.title)}" />`,
     `<meta name="twitter:description" content="${escapeAttr(seo.description)}" />`,
     `<meta name="twitter:image" content="${escapeAttr(ogImage)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeAttr(ogAlt)}" />`,
     `<script id="mm-jsonld" type="application/ld+json">${jsonLd}</script>`,
   ].join("\n    ");
 }
