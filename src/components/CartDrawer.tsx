@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import { MM_DATA } from "@/data/editorialData";
 import { useCart } from "@/context/CartContext";
 import { formatMXN } from "@/lib/utils";
 import { useDialogFocus } from "@/lib/useDialogFocus";
@@ -159,6 +160,15 @@ export function CartDrawer() {
                   className="w-full"
                 >
                   Enviar pedido por WhatsApp →
+                </MagneticButton>
+                <MagneticButton
+                  href={MM_DATA.contact.storeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="outline"
+                  className="w-full"
+                >
+                  Comprar directo en tienda online ↗
                 </MagneticButton>
                 {resolvedItems.length > 0 && (
                   <button

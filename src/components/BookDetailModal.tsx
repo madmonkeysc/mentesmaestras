@@ -1,4 +1,4 @@
-import type { CatalogBook } from "@/data/editorialData";
+import { MM_DATA, type CatalogBook } from "@/data/editorialData";
 import { useCart } from "@/context/CartContext";
 import { useCienMujeresModal } from "@/context/CienMujeresModalContext";
 import { waLink } from "@/lib/utils";
@@ -75,6 +75,17 @@ export function BookDetailModal({ book, onClose }: BookDetailModalProps) {
               >
                 Agregar a lista de pedido
               </MagneticButton>
+              {book.price > 0 && !book.isFree && (
+                <MagneticButton
+                  href={MM_DATA.contact.storeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="outline"
+                  size="sm"
+                >
+                  Comprar en tienda online ↗
+                </MagneticButton>
+              )}
               <MagneticButton
                 href={waLink(
                   book.isFree

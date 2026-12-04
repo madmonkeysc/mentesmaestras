@@ -118,6 +118,7 @@ export const MM_DATA = {
     email: "contacto@mentesmaestraseditorial.com",
     emailAlt: "mentes.maestraseditorial@gmail.com",
     address: "Lomas del Mirador 117, Ciudad Corregidora, Querétaro, C.P. 76116, México",
+    storeUrl: "https://store.mentesmaestraseditorial.com",
     amazonRenunciaUrl: "https://a.co/d/c2id7Mp",
     social: {
       whatsapp:

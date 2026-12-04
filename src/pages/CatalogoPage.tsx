@@ -163,14 +163,24 @@ export function CatalogoPage() {
                 </h1>
 
                 <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#ABA69D]">
-                  Explora por categoría o busca tu título ideal. Arma tu lista de pedido en un clic
-                  para recibir confirmación y envío directo por WhatsApp (precios en MXN).
+                  Explora por categoría o busca tu título ideal. Compra directo en nuestra tienda
+                  en línea o arma tu lista de pedido para recibir confirmación por WhatsApp (precios
+                  en MXN).
                 </p>
               </div>
 
               <div className="flex shrink-0 flex-wrap items-center gap-3">
                 <MagneticButton href="#biblioteca" variant="gold" size="md">
                   Explorar biblioteca ↓
+                </MagneticButton>
+                <MagneticButton
+                  href={MM_DATA.contact.storeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="dark-outline"
+                  size="md"
+                >
+                  Ir a tienda online ↗
                 </MagneticButton>
                 <MagneticButton onClick={openDrawer} variant="dark-outline" size="md">
                   <ShoppingBag className="h-4 w-4 stroke-[1.5] text-[#FCF200]" />

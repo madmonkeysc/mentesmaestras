@@ -51,7 +51,7 @@ export function Footer() {
         socials={[
           { icon: "chat", label: "WhatsApp Editorial", href: MM_DATA.contact.social.whatsapp },
           { icon: "linkedin", label: "LinkedIn", href: MM_DATA.contact.social.linkedinFounder },
-          { icon: "globe", label: "Renuncia en Amazon", href: MM_DATA.contact.amazonRenunciaUrl },
+          { icon: "globe", label: "Tienda en línea", href: MM_DATA.contact.storeUrl },
         ]}
         columns={[
           {
@@ -68,6 +68,7 @@ export function Footer() {
           {
             title: "autores",
             links: [
+              { label: "Tienda Online ↗", href: MM_DATA.contact.storeUrl },
               { label: "Diagnóstico", href: "/diagnostico" },
               { label: "Guías Editoriales", href: "/guias" },
               { label: "Contacto", href: "/contacto" },

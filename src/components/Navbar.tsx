@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, ShoppingBag, X } from "lucide-react";
+import { MM_DATA } from "@/data/editorialData";
 import { useCart } from "@/context/CartContext";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +14,11 @@ const NAV_LINKS = [
   { to: "/guias", label: "Guías" },
   { to: "/contacto", label: "Contacto" },
 ];
+
+const STORE_NAV_LINK = {
+  href: MM_DATA.contact.storeUrl,
+  label: "Tienda ↗",
+};
 
 export function Navbar() {
   const { pathname } = useLocation();
@@ -74,6 +80,14 @@ export function Navbar() {
               </Link>
             );
           })}
+          <a
+            href={STORE_NAV_LINK.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whitespace-nowrap px-3.5 py-2 font-sans text-sm font-medium text-[#FCF200] transition-colors duration-150 hover:text-white"
+          >
+            {STORE_NAV_LINK.label}
+          </a>
         </nav>
 
         <div className="flex items-center gap-2.5">
@@ -135,6 +149,15 @@ export function Navbar() {
                   </Link>
                 );
               })}
+              <a
+                href={STORE_NAV_LINK.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3.5 py-2.5 font-sans text-sm font-medium text-[#FCF200] transition-colors duration-150 hover:bg-white/[0.04] hover:text-white"
+              >
+                Tienda en línea ↗
+              </a>
               <Link
                 to="/diagnostico"
                 onClick={() => setMobileOpen(false)}

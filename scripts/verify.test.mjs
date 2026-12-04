@@ -176,6 +176,7 @@ test("Dist prerenderizado: jerarquía H1/H2/H3, favicon, JSON-LD válido, 0 zyro
     const html = fs.readFileSync(filePath, "utf8");
     assert.ok(html.includes('href="/favicon.ico"'), `Falta favicon.ico en ${route}`);
     assert.ok(html.includes('href="/apple-touch-icon.png"'), `Falta apple-touch-icon en ${route}`);
+    assert.ok(html.includes("https://store.mentesmaestraseditorial.com"), `Falta enlace tienda en ${route}`);
     assert.ok(html.includes("max-image-preview:large"), `Falta max-image-preview en ${route}`);
     assert.ok(html.includes('property="og:image:width"'), `Falta og:image:width en ${route}`);
     const ldMatch = html.match(/<script id="mm-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/);

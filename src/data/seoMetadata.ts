@@ -297,6 +297,7 @@ export function getJsonLdForPath(pathname: string): Record<string, unknown> {
     },
     areaServed: ["MX", "ES", "US", "LATAM"],
     sameAs: [
+      MM_DATA.contact.storeUrl,
       MM_DATA.contact.social.linkedinFounder,
       MM_DATA.contact.amazonRenunciaUrl,
     ].filter(Boolean),
