@@ -244,7 +244,7 @@ export function CienMujeresPage() {
                 badge="01 · Autoridad"
                 title="Autoridad por asociación en escenarios y medios"
                 description="Pasa de competir en el feed a compartir portada con 99 mujeres líderes, elevando tu credibilidad ante clientes, prensa y congresos."
-                image="/assets/img/cm-authority-stage.jpg"
+                image="/assets/img/cm-authority-stage.webp"
                 imageAlt="Mujer conferencista sosteniendo su libro en escenario minimalista"
                 tags={["Autoridad", "Escenarios"]}
                 onClick={openModal}
@@ -259,7 +259,7 @@ export function CienMujeresPage() {
                 badge="02 · Embudo QR"
                 title="Tu capítulo convertido en vendedor 24/7"
                 description="Integramos un código QR o enlace estratégico en tu historia para llevar a cada lector directo a tu consultoría o agenda."
-                image="/assets/img/cm-qr-funnel.jpg"
+                image="/assets/img/cm-qr-funnel.webp"
                 imageAlt="Libro abierto con teléfono y pluma sobre escritorio arquitectónico"
                 tags={["Código Cien", "Alto Valor"]}
                 href="#codigo-cien"
@@ -274,7 +274,7 @@ export function CienMujeresPage() {
                 badge="03 · Ola Orgánica"
                 title="Lanzamiento colectivo que rompe el algoritmo"
                 description="Cuando 100 autoras impulsan la misma obra en sintonía, multiplicas alcance orgánico sin quemar presupuesto en solitario."
-                image="/assets/img/cm-organic-wave.jpg"
+                image="/assets/img/cm-organic-wave.webp"
                 imageAlt="Tres mujeres empresarias conversando alrededor de una mesa con libros"
                 tags={["Amazon", "100 Voces"]}
                 href="#oferta-irresistible"

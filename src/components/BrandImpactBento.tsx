@@ -10,7 +10,7 @@ const IMPACT_CARDS = [
     title: "Autoridad en escenarios y medios",
     description:
       "Pasa de competir en el feed a ser figura citada en congresos, pódcasts, prensa especializada y mesas directivas.",
-    image: "/assets/img/impact-stage.jpg",
+    image: "/assets/img/impact-stage.webp",
     imageAlt: "Autor conferencista sosteniendo su libro bajo iluminación escénica minimalista",
     tags: ["Autoridad", "Escenarios"],
     to: "/sello-editorial",
@@ -20,7 +20,7 @@ const IMPACT_CARDS = [
     title: "Filtro previo que eleva tus honorarios",
     description:
       "Tus prospectos comprenden tu metodología antes de llamarte, dejando atrás las negociaciones basadas solo en precio.",
-    image: "/assets/img/impact-consulting.jpg",
+    image: "/assets/img/impact-consulting.webp",
     imageAlt: "Escritorio minimalista con libro de pasta dura y pluma fuente",
     tags: ["Marca Personal", "Alto Valor"],
     href: "#diagnostico",

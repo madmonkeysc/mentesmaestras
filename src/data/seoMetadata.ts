@@ -295,7 +295,11 @@ export function getJsonLdForPath(pathname: string): Record<string, unknown> {
           description: book.summary,
           inLanguage: "es",
           image: `${SITE_URL}${book.cover}`,
-          url: book.externalUrl ?? `${SITE_URL}/catalogo#${book.id}`,
+          url: book.externalUrl
+            ? book.externalUrl.startsWith("/")
+              ? `${SITE_URL}${book.externalUrl}`
+              : book.externalUrl
+            : `${SITE_URL}/catalogo#${book.id}`,
           publisher: { "@id": `${SITE_URL}/#organization` },
           author: {
             "@type": "Person",

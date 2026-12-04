@@ -18,7 +18,7 @@ const COAUTHOR_NOTCHED_CARDS = [
     title: "Publica acompañado de referentes de tu industria",
     description:
       "Eleva tu marca personal compartiendo portada, narrativa y prestigio editorial junto a especialistas y líderes consolidados.",
-    image: "/assets/img/cm-organic-wave.jpg",
+    image: "/assets/img/cm-organic-wave.webp",
     imageAlt: "Grupo de líderes conversando con ejemplares impresos en sesión editorial",
     tags: ["Coautoría", "Prestigio"],
     href: "#colecciones",
@@ -28,7 +28,7 @@ const COAUTHOR_NOTCHED_CARDS = [
     title: "Menor inversión inicial y calendario ágil",
     description:
       "Divide los costos de producción editorial sin sacrificar corrección de estilo, diseño profesional ni publicación bajo nuestro sello.",
-    image: "/assets/img/impact-consulting.jpg",
+    image: "/assets/img/impact-consulting.webp",
     imageAlt: "Escritorio editorial minimalista con libro de pasta dura y pluma",
     tags: ["8–12 semanas", "Acompañamiento"],
     href: "#postulacion-coautor",
@@ -38,7 +38,7 @@ const COAUTHOR_NOTCHED_CARDS = [
     title: "Lanzamiento multiplicado por toda la red",
     description:
       "Cuando cada coautor comparte la obra con su audiencia y clientes, tu capítulo llega a nuevas mesas directivas y escenarios.",
-    image: "/assets/img/cm-authority-stage.jpg",
+    image: "/assets/img/cm-authority-stage.webp",
     imageAlt: "Autor en escenario presentando libro frente a audiencia",
     tags: ["Amazon", "Visibilidad"],
     href: "#caso-renuncia",

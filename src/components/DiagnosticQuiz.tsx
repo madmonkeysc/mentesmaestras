@@ -191,7 +191,7 @@ export function DiagnosticQuiz() {
         </div>
       </div>
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         {currentQuestion ? (
           <motion.div
             key={currentQuestion.id}

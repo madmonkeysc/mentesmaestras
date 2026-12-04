@@ -34,7 +34,6 @@ interface Peep {
   render: (ctx: CanvasRenderingContext2D) => void;
 }
 
-const DEFAULT_SPRITE_SRC = "/assets/img/open-peeps-sheet.png";
 const X_DURATION = 10;
 const Y_DURATION = 0.25;
 
@@ -325,20 +324,3 @@ export const CrowdCanvas = ({
     />
   );
 };
-
-export const Skiper39 = () => {
-  return (
-    <div className="relative h-full w-full overflow-hidden bg-white text-black">
-      <div className="top-20 absolute left-1/2 grid -translate-x-1/2 content-start justify-items-center gap-6 text-center text-black">
-        <span className="relative max-w-[12ch] text-xs uppercase leading-tight opacity-40 after:absolute after:left-1/2 after:top-full after:h-16 after:w-px after:bg-gradient-to-b after:from-white after:to-black after:content-['']">
-          Crowd Canvas
-        </span>
-      </div>
-      <div className="absolute bottom-0 h-full w-full">
-        <CrowdCanvas src={DEFAULT_SPRITE_SRC} rows={15} cols={7} />
-      </div>
-    </div>
-  );
-};
-
-export default Skiper39;

@@ -17,11 +17,44 @@ export default defineConfig(({ isSsrBuild }) => ({
       ? undefined
       : {
           output: {
-            manualChunks: {
-              "vendor-motion": ["framer-motion"],
-              "vendor-globe": ["cobe"],
-              "vendor-router": ["react-router-dom"],
-              "vendor-icons": ["lucide-react"],
+            manualChunks(id) {
+              const norm = id.replace(/\\/g, "/");
+              if (norm.includes("/node_modules/")) {
+                if (norm.includes("/framer-motion/")) return "vendor-motion";
+                if (norm.includes("/cobe/")) return "vendor-globe";
+                if (
+                  norm.includes("/react-router/") ||
+                  norm.includes("/react-router-dom/") ||
+                  norm.includes("/@remix-run/")
+                ) {
+                  return "vendor-router";
+                }
+                if (norm.includes("/lucide-react/")) return "vendor-icons";
+                if (norm.includes("/qrcode/")) return "vendor-qrcode";
+                if (
+                  norm.includes("/react/") ||
+                  norm.includes("/react-dom/") ||
+                  norm.includes("/scheduler/")
+                ) {
+                  return "vendor-react";
+                }
+                return undefined;
+              }
+              if (
+                norm.endsWith("/src/data/editorialData.ts") ||
+                norm.endsWith("/src/data/seoMetadata.ts")
+              ) {
+                return "editorial-data";
+              }
+              if (
+                norm.endsWith("/src/components/ui/team-lanyard-rail.tsx") ||
+                norm.endsWith("/src/components/ui/pushpin-tear-footer.tsx") ||
+                norm.endsWith("/src/components/ui/testimonial-globe.tsx") ||
+                norm.endsWith("/src/components/ui/photo-deck.tsx")
+              ) {
+                return "ui-interactive";
+              }
+              return undefined;
             },
           },
         },

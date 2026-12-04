@@ -1,6 +1,5 @@
 import { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import { MM_DATA, type CatalogBook } from "@/data/editorialData";
 import { HERO_COVERFLOW_BOOKS } from "@/data/heroBooks";
 import { useCienMujeresModal } from "@/context/CienMujeresModalContext";
@@ -22,7 +21,6 @@ const EDITORIAL_PILLARS = [
 
 export function HeroTheatre3D({ onSelectBook }: HeroTheatre3DProps) {
   const navigate = useNavigate();
-  const prefersReduced = useReducedMotion();
   const { openModal } = useCienMujeresModal();
 
   const handleBookCta = useCallback(
@@ -46,12 +44,7 @@ export function HeroTheatre3D({ onSelectBook }: HeroTheatre3DProps) {
   );
 
   const headerHook = (
-    <motion.div
-      initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="mx-auto max-w-3xl text-center"
-    >
+    <div className="mx-auto max-w-3xl text-center">
       <p className="mb-3 font-mono text-xs text-[#ABA69D]">
         Mentes Maestras Editorial · México y Latinoamérica
       </p>
@@ -60,16 +53,11 @@ export function HeroTheatre3D({ onSelectBook }: HeroTheatre3DProps) {
         No escribas solo un libro. Construye tu{" "}
         <span className="text-[#FCF200]">autoridad</span>
       </h1>
-    </motion.div>
+    </div>
   );
 
   const libraryCta = (
-    <motion.div
-      initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="mx-auto flex max-w-3xl flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-5 text-center sm:flex-row sm:text-left"
-    >
+    <div className="mx-auto flex max-w-3xl flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-5 text-center sm:flex-row sm:text-left">
       <p className="text-sm text-[#ABA69D]">
         Descubre tu ruta editorial en 60 segundos o explora nuestras {MM_DATA.catalog.length} obras
       </p>
@@ -81,7 +69,7 @@ export function HeroTheatre3D({ onSelectBook }: HeroTheatre3DProps) {
           Explorar catálogo
         </MagneticButton>
       </div>
-    </motion.div>
+    </div>
   );
 
   return (

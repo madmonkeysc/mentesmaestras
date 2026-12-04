@@ -121,7 +121,7 @@ export const MM_DATA = {
     amazonRenunciaUrl: "https://a.co/d/c2id7Mp",
     social: {
       whatsapp:
-        "https://api.whatsapp.com/send?phone=+525642031241&text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20posicionar%20mi%20marca%20personal%20con%20un%20libro.",
+        "https://wa.me/525642031241?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20posicionar%20mi%20marca%20personal%20con%20un%20libro.",
       linkedinFounder: "https://www.linkedin.com/in/hcarosilva/",
       instagram: "",
       facebook: "",
@@ -138,7 +138,7 @@ export const MM_DATA = {
         "Una obra colectiva de fuerza, resiliencia y liderazgo femenino diseñada para proyectar tu historia profesional y personal en un testimonio de alcance global.",
       audience:
         "Mujeres líderes, empresarias, especialistas y agentes de cambio que desean dejar huella y fortalecer su autoridad.",
-      pdfUrl: "https://assets.zyrosite.com/AMqxN9pKkpSwr7xD/100-mujeres---mentes-maestras-YD0vKr7O8VcrGX9p.pdf",
+      pdfUrl: "/assets/docs/100-mujeres-ficha.pdf",
     },
     {
       id: "lideres-ec",
@@ -148,7 +148,7 @@ export const MM_DATA = {
         "Reúne a fundadores, directivos y mentores que comparten aprendizajes reales de estrategia, ejecución y mentalidad empresarial.",
       audience:
         "Emprendedores, consultores y líderes de negocio que buscan posicionarse frente a clientes corporativos y audiencias digitales.",
-      pdfUrl: "https://assets.zyrosite.com/AMqxN9pKkpSwr7xD/liideres-ec---mentes-maestras-dJoNKl89XRh7BJDO.pdf",
+      pdfUrl: "/assets/docs/lideres-ec-ficha.pdf",
     },
     {
       id: "recursos-humanos",
@@ -158,7 +158,7 @@ export const MM_DATA = {
         "Experiencias prácticas sobre gestión del talento, transformación cultural y liderazgo humano dentro de las organizaciones.",
       audience:
         "Directores, gerentes y consultores de Capital Humano que desean consolidar su voz en el sector.",
-      pdfUrl: "https://assets.zyrosite.com/AMqxN9pKkpSwr7xD/recursos-humanos---mentes-maestras-m5Kr0Pe1RXH6jlK1.pdf",
+      pdfUrl: "/assets/docs/recursos-humanos-ficha.pdf",
     },
     {
       id: "empleabilidad",
@@ -168,7 +168,7 @@ export const MM_DATA = {
         "Claves actuales de atracción de talento, marca profesional, reconversión laboral y crecimiento estratégico en el mercado.",
       audience:
         "Especialistas en desarrollo profesional, reclutamiento, coaching ejecutivo y mentores de carrera.",
-      pdfUrl: "https://assets.zyrosite.com/AMqxN9pKkpSwr7xD/empleabilidad---mentes-maestras-mk35Vl0Rg4Iz2k5n.pdf",
+      pdfUrl: "/assets/docs/empleabilidad-ficha.pdf",
     },
     {
       id: "inspirando-mujeres",
@@ -178,7 +178,7 @@ export const MM_DATA = {
         "Relatos y metodologías de mujeres que transformaron obstáculos en propósito, comunidad y proyectos sostenibles.",
       audience:
         "Mentoras, coaches, autoras emergentes y profesionistas comprometidas con inspirar a nuevas generaciones.",
-      pdfUrl: "https://assets.zyrosite.com/AMqxN9pKkpSwr7xD/inspirando-mujeres---mentes-maestras-6-dWx0KnGRoEfl25v6.pdf",
+      pdfUrl: "/assets/docs/inspirando-mujeres-ficha.pdf",
     },
     {
       id: "emprendimiento",
@@ -188,7 +188,7 @@ export const MM_DATA = {
         "Lecciones concretas sobre validación de ideas, ventas, resiliencia y construcción de empresas rentables desde la experiencia.",
       audience:
         "Fundadores, creadores de productos y asesores que desean respaldar su metodología en un libro publicado.",
-      pdfUrl: "https://assets.zyrosite.com/AMqxN9pKkpSwr7xD/emprendimiento---mentes-maestras-5-A1ar0eDMROu5GD4O.pdf",
+      pdfUrl: "/assets/docs/emprendimiento-ficha.pdf",
     },
     {
       id: "finanzas",
@@ -198,7 +198,7 @@ export const MM_DATA = {
         "Principios claros para tomar mejores decisiones patrimoniales, de inversión y de salud financiera personal o corporativa.",
       audience:
         "Asesores financieros, contadores, educadores económicos e inversionistas que buscan confianza y alcance.",
-      pdfUrl: "https://assets.zyrosite.com/AMqxN9pKkpSwr7xD/finanzas-ficha---mentes-maestras-AR0VKenrNOSn34V7.pdf",
+      pdfUrl: "/assets/docs/finanzas-ficha.pdf",
     },
   ] satisfies CollaborativeBook[],
 
@@ -516,8 +516,7 @@ export const MM_DATA = {
       badge: "Próximo lanzamiento",
       author: "100 Coautoras · Mentes Maestras",
       internalRoute: "/100-mujeres",
-      externalUrl:
-        "https://assets.zyrosite.com/AMqxN9pKkpSwr7xD/100-mujeres---mentes-maestras-YD0vKr7O8VcrGX9p.pdf",
+      externalUrl: "/assets/docs/100-mujeres-ficha.pdf",
       externalLabel: "Descargar ficha PDF",
       summary:
         "El método para vivir sin miedo. Obra colaborativa insignia en alianza con Chingonas y Poderosas diseñada para reunir 100 historias reales de liderazgo y transformación.",

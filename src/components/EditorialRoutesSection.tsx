@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 interface RouteGroup {
   heading: string;
@@ -95,8 +95,6 @@ const COMPARE_COLUMNS: CompareRouteColumn[] = [
 ];
 
 export function EditorialRoutesSection() {
-  const prefersReduced = useReducedMotion();
-
   return (
     <section
       id="caminos"
@@ -111,16 +109,9 @@ export function EditorialRoutesSection() {
 
         <div className="mx-auto grid max-w-[1120px] grid-cols-1 overflow-hidden rounded-2xl border border-black/[0.08] md:grid-cols-2">
           {COMPARE_COLUMNS.map((col, colIdx) => (
-            <motion.div
+            <ScrollReveal
               key={col.id}
-              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: prefersReduced ? 0 : 0.4,
-                delay: prefersReduced ? 0 : colIdx * 0.06,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              delay={colIdx * 0.06}
               className={`flex flex-col justify-between px-6 py-10 sm:px-10 md:px-12 md:py-12 ${col.surfaceClass}`}
             >
               <div>
@@ -162,7 +153,7 @@ export function EditorialRoutesSection() {
                   {col.secondaryLabel}
                 </Link>
               </div>
-            </motion.div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

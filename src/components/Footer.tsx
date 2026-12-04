@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { MM_DATA } from "@/data/editorialData";
-import { submitEditorialLead } from "@/lib/leadCapture";
+import { hasCrmWebhook, submitEditorialLead } from "@/lib/leadCapture";
+import { waLink } from "@/lib/utils";
 import { PushpinTearFooter } from "@/components/ui/pushpin-tear-footer";
 
 export function Footer() {
+  const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null);
+
   return (
     <div className="w-full border-t border-white/[0.08] bg-[#0C0B0A]">
       <PushpinTearFooter
@@ -91,8 +95,40 @@ export function Footer() {
             source: "footer-newsletter",
             email: subscriberEmail,
           });
+          setSubscribedEmail(subscriberEmail);
         }}
       />
+
+      {subscribedEmail && !hasCrmWebhook() && (
+        <div
+          role="status"
+          className="border-t border-white/[0.08] bg-[#171615] py-3.5 text-xs text-[#EDEAE2]"
+        >
+          <div className="container mx-auto flex max-w-[1200px] flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 text-center">
+            <span>
+              Suscripción registrada para{" "}
+              <strong className="font-medium text-white">{subscribedEmail}</strong>. Confirmar envío
+              directo:
+            </span>
+            <a
+              href={`mailto:${MM_DATA.contact.email}?subject=${encodeURIComponent("Alta al newsletter editorial")}&body=${encodeURIComponent(`Hola Mentes Maestras Editorial, deseo recibir novedades y convocatorias en: ${subscribedEmail}`)}`}
+              className="font-medium text-[#FCF200] underline underline-offset-4 hover:text-white"
+            >
+              Confirmar alta por correo →
+            </a>
+            <a
+              href={waLink(
+                `Hola Mentes Maestras Editorial, me suscribí al boletín con el correo ${subscribedEmail}.`,
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#C8C3B9] underline underline-offset-4 hover:text-white"
+            >
+              O por WhatsApp ↗
+            </a>
+          </div>
+        </div>
+      )}
 
       <div className="border-t border-white/[0.08] bg-[#0C0B0A] py-5 pb-16 text-xs text-[#ABA69D] sm:pb-6 sm:text-sm">
         <div className="container mx-auto flex max-w-[1200px] flex-col items-center justify-center gap-3 px-5 text-center">

@@ -27,7 +27,7 @@ const CONTACT_PATHS = [
     title: "7 colecciones colaborativas y 100 Mujeres",
     description:
       "Suma tu capítulo junto a especialistas de tu industria, comparte producción y multiplica el alcance desde el primer lanzamiento.",
-    image: "/assets/img/cm-organic-wave.jpg",
+    image: "/assets/img/cm-organic-wave.webp",
     imageAlt: "Líderes dialogando en sesión editorial colaborativa de Mentes Maestras",
     tags: ["Coautoría", "Comunidad"],
     to: "/se-autor",
@@ -37,7 +37,7 @@ const CONTACT_PATHS = [
     title: "Ejemplares físicos, Amazon y lotes corporativos",
     description:
       "Adquiere títulos publicados, solicita paquetes impresos para eventos o conoce los próximos lanzamientos de la casa editorial.",
-    image: "/assets/img/impact-consulting.jpg",
+    image: "/assets/img/impact-consulting.webp",
     imageAlt: "Escritorio editorial minimalista con libro de pasta dura y pluma",
     tags: ["Catálogo", "Empresas"],
     to: "/catalogo",
@@ -151,7 +151,7 @@ export function ContactoPage() {
 
             <div className="mt-12 grid grid-cols-2 gap-6 border-t border-white/[0.08] pt-8 sm:grid-cols-4">
               <div className="flex flex-col">
-                <span className="font-mono text-xs text-[#7D7870]">
+                <span className="font-mono text-xs text-[#9C968D]">
                   WhatsApp editorial
                 </span>
                 <a
@@ -164,7 +164,7 @@ export function ContactoPage() {
                 </a>
               </div>
               <div className="flex flex-col">
-                <span className="font-mono text-xs text-[#7D7870]">
+                <span className="font-mono text-xs text-[#9C968D]">
                   Correo principal
                 </span>
                 <a
@@ -175,7 +175,7 @@ export function ContactoPage() {
                 </a>
               </div>
               <div className="flex flex-col">
-                <span className="font-mono text-xs text-[#7D7870]">
+                <span className="font-mono text-xs text-[#9C968D]">
                   Sede editorial
                 </span>
                 <span className="mt-1.5 font-sans text-base font-medium text-white sm:text-lg">
@@ -183,7 +183,7 @@ export function ContactoPage() {
                 </span>
               </div>
               <div className="flex flex-col">
-                <span className="font-mono text-xs text-[#7D7870]">
+                <span className="font-mono text-xs text-[#9C968D]">
                   Cobertura
                 </span>
                 <span className="mt-1.5 font-sans text-base font-medium text-white sm:text-lg">
@@ -398,7 +398,7 @@ export function ContactoPage() {
                       value={nlEmail}
                       onChange={(e) => setNlEmail(e.target.value)}
                       placeholder="tu@correo.com"
-                      className="flex-1 rounded-lg border border-white/[0.1] bg-[#171615] px-4 py-2.5 text-sm text-white placeholder:text-[#7D7870] focus:border-[#FCF200] focus:outline-none"
+                      className="flex-1 rounded-lg border border-white/[0.1] bg-[#171615] px-4 py-2.5 text-sm text-white placeholder:text-[#9C968D] focus:border-[#FCF200] focus:outline-none"
                     />
                     <MagneticButton type="submit" variant="gold" size="sm">
                       Suscribirme

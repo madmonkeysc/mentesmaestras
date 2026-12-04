@@ -17,10 +17,15 @@ export function GuiasPage() {
 
   useEffect(() => {
     const hashId = hash.replace(/^#/, "");
-    if (hashId && MM_DATA.guides.some((g) => g.id === hashId)) {
-      setSelectedId(hashId);
-    }
-  }, [hash]);
+    if (!hashId || !MM_DATA.guides.some((g) => g.id === hashId)) return;
+    setSelectedId(hashId);
+    const id = window.setTimeout(() => {
+      document
+        .getElementById("lectura-guia")
+        ?.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+    }, 120);
+    return () => window.clearTimeout(id);
+  }, [hash, prefersReduced]);
 
   const currentIdx = Math.max(
     0,
@@ -121,7 +126,7 @@ export function GuiasPage() {
         <div className="container mx-auto max-w-[1200px] px-5">
           <div className="grid items-start gap-8 lg:grid-cols-[1fr_320px]">
             <article className="rounded-2xl border border-black/[0.08] bg-white p-6 sm:p-10">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={currentGuide.id}
                   initial={prefersReduced ? false : { opacity: 0, y: 10 }}

@@ -13,7 +13,7 @@ const RENUNCIA_HIGHLIGHTS = [
     title: "Aciertos y errores sin discursos vacíos",
     description:
       "Cada coautor comparte los métodos que revolucionaron su carrera y las lecciones reales detrás de las decisiones difíciles en capital humano.",
-    image: "/assets/img/cm-organic-wave.jpg",
+    image: "/assets/img/cm-organic-wave.webp",
     imageAlt: "Líderes y especialistas dialogando en sesión editorial de Mentes Maestras",
     tags: ["Casos Reales", "RH"],
     href: "#autores-renuncia",
@@ -23,7 +23,7 @@ const RENUNCIA_HIGHLIGHTS = [
     title: "Décadas en industrias automotriz, manufactura y consultoría",
     description:
       "Diez referentes de Recursos Humanos con trayectorias que suman más de un siglo dirigiendo plantas, equipos y firmas multinacionales.",
-    image: "/assets/img/impact-consulting.jpg",
+    image: "/assets/img/impact-consulting.webp",
     imageAlt: "Escritorio editorial minimalista con ejemplar de pasta dura y pluma",
     tags: ["+150 años sumados", "Liderazgo"],
     href: "#autores-renuncia",

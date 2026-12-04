@@ -45,7 +45,7 @@ export function BookDetailModal({ book, onClose }: BookDetailModalProps) {
             <div className="mt-6 flex flex-wrap gap-2.5">
               {book.id === "100-mujeres-cambiando-el-mundo" && (
                 <MagneticButton
-                  variant="sheen"
+                  variant="gold"
                   size="sm"
                   onClick={() => {
                     onClose();
@@ -58,7 +58,7 @@ export function BookDetailModal({ book, onClose }: BookDetailModalProps) {
               {book.internalRoute && (
                 <MagneticButton
                   to={book.internalRoute}
-                  variant={book.id === "100-mujeres-cambiando-el-mundo" ? "outline" : "sheen"}
+                  variant={book.id === "100-mujeres-cambiando-el-mundo" ? "outline" : "gold"}
                   size="sm"
                   onClick={onClose}
                 >

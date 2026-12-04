@@ -1,0 +1,76 @@
+Options -Indexes
+DirectorySlash Off
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS and canonical non-www domain
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://mentesmaestraseditorial.com%{REQUEST_URI} [R=301,L]
+
+  # Legacy .html and old slug 301 redirects
+  RewriteRule ^index\.html$ / [R=301,L,NC]
+  RewriteRule ^100-mujeres\.html$ /100-mujeres [R=301,L,NC]
+  RewriteRule ^sello-editorial\.html$ /sello-editorial [R=301,L,NC]
+  RewriteRule ^se-autor\.html$ /se-autor [R=301,L,NC]
+  RewriteRule ^renuncia\.html$ /renuncia [R=301,L,NC]
+  RewriteRule ^renuncia-somos-recursos-humanos/?$ /renuncia [R=301,L,NC]
+  RewriteRule ^fracasa\.html$ /fracasa [R=301,L,NC]
+  RewriteRule ^fracasa-porque-el-exito-comienza-con-un-tropiezo1?/?$ /fracasa [R=301,L,NC]
+  RewriteRule ^catalogo\.html$ /catalogo [R=301,L,NC]
+  RewriteRule ^guias\.html$ /guias [R=301,L,NC]
+  RewriteRule ^diagnostico\.html$ /diagnostico [R=301,L,NC]
+  RewriteRule ^contacto\.html$ /contacto [R=301,L,NC]
+  RewriteRule ^privacidad\.html$ /privacidad [R=301,L,NC]
+  RewriteRule ^reembolsos\.html$ /reembolsos [R=301,L,NC]
+  RewriteRule ^terminos\.html$ /terminos [R=301,L,NC]
+
+  # Remove trailing slash on non-root URLs to match canonical & sitemap.xml
+  RewriteCond %{REQUEST_URI} ^(.+)/+$
+  RewriteRule ^ %1 [R=301,L]
+
+  # Internally serve prerendered <route>/index.html without DirectorySlash 301
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*)$ $1/index.html [L]
+
+  # SPA fallback so unknown routes render React NotFoundPage
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType application/pdf "access plus 1 month"
+  ExpiresByType text/plain "access plus 1 hour"
+  ExpiresByType application/xml "access plus 1 hour"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-XSS-Protection "0"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://crm.mentesmaestraseditorial.com; object-src 'none'; base-uri 'self'; form-action 'self' https://crm.mentesmaestraseditorial.com; frame-ancestors 'self';"
+  <FilesMatch "\.(js|css|webp|jpg|jpeg|png|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

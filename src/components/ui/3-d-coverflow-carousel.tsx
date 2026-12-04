@@ -246,9 +246,8 @@ export function CoverFlowCarousel({
 
   const stageMarkup = (
     <div
-      className={`relative z-10 flex w-full flex-col items-center select-none ${
-        embedded ? "" : "mx-auto max-w-6xl px-4"
-      }`}
+      className={`relative z-10 flex w-full flex-col items-center select-none ${embedded ? "" : "mx-auto max-w-6xl px-4"
+        }`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onWheel={handleWheel}

@@ -23,22 +23,19 @@ export function BookCard({ book, onSelect }: BookCardProps) {
           : "border-black/[0.08] hover:border-black/[0.18]",
       )}
     >
-      <div
+      <button
+        type="button"
         onClick={() => onSelect(book)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onSelect(book);
-          }
-        }}
-        className="relative aspect-[3/4] cursor-pointer overflow-hidden bg-[#171615]"
+        aria-label={`Ver ficha editorial de ${book.title}`}
+        className="relative block aspect-[3/4] w-full cursor-pointer overflow-hidden bg-[#171615] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FCF200]"
       >
         <img
           src={book.cover}
           alt={`Portada de ${book.title}`}
+          width={600}
+          height={800}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover"
         />
         <span
@@ -53,7 +50,7 @@ export function BookCard({ book, onSelect }: BookCardProps) {
         >
           {book.badge || book.categoryLabel}
         </span>
-      </div>
+      </button>
 
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>

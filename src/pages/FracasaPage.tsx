@@ -35,7 +35,7 @@ const FRACASA_HIGHLIGHTS = [
     title: "Finanzas sanas, equilibrio de vida y método CAPAAS",
     description:
       "Aprendizajes reales sobre equilibrio entre familia y negocio, contabilidad inteligente y cómo convertir un tropiezo laboral en firma propia.",
-    image: "/assets/img/impact-consulting.jpg",
+    image: "/assets/img/impact-consulting.webp",
     imageAlt: "Escritorio editorial minimalista con ejemplar de pasta dura y pluma",
     tags: ["Capítulos 4–6", "Estrategia"],
     href: "#autores-fracasa",

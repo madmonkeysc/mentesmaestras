@@ -3,6 +3,9 @@ import { flushSync } from "react-dom";
 import createGlobe from "cobe";
 import type { Globe } from "cobe";
 
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
+
 type Vec3 = [number, number, number];
 type GlState = "pending" | "ready" | "unavailable";
 type Tone = 1 | 2 | 3 | 4 | 5;
@@ -733,7 +736,7 @@ export const TestimonialGlobe = React.forwardRef<HTMLElement, TestimonialGlobePr
   );
 
   // Keep the loop's copy of props and state current.
-  React.useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const s = live.current;
     if (s.vectors.length !== items.length) {
       s.front = -1;
@@ -775,7 +778,7 @@ export const TestimonialGlobe = React.forwardRef<HTMLElement, TestimonialGlobePr
     kickRef.current();
   });
 
-  React.useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     const measure = () => setWidth(root.clientWidth);
@@ -806,7 +809,7 @@ export const TestimonialGlobe = React.forwardRef<HTMLElement, TestimonialGlobePr
     kickRef.current();
   }, []);
 
-  React.useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     measureAnchor();
     const stage = stageRef.current;
     const region = regionRef.current;
@@ -925,7 +928,7 @@ export const TestimonialGlobe = React.forwardRef<HTMLElement, TestimonialGlobePr
   }, []);
 
   // Place the pins before the first paint and on every resize, without waiting for WebGL.
-  React.useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     place(performance.now());
   }, [place, diameter, pinSize, featured, wide, count]);
 
@@ -1122,7 +1125,7 @@ export const TestimonialGlobe = React.forwardRef<HTMLElement, TestimonialGlobePr
   if (cards.shown !== featured) {
     setCards({ shown: featured, leaving: reduced ? null : cards.shown, key: cards.key + 1 });
   }
-  React.useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     // The sizer cards fix the region's size, so a swap never moves the leader's anchor: no forced layout here.
     if (cards.key === 0 || live.current.reduced) return;
     const enter = cardRef.current;

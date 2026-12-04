@@ -32,7 +32,7 @@ const CATALOG_ROUTES_SHOWCASE = [
     title: "100 Mujeres Cambiando el Mundo",
     description:
       "Obra colectiva de liderazgo femenino en alianza con Chingonas y Poderosas. Convocatoria abierta para coautoras.",
-    image: "/assets/img/cm-authority-stage.jpg",
+    image: "/assets/img/cm-authority-stage.webp",
     imageAlt: "Líder presentando libro en escenario con estética editorial de alto nivel",
     tags: ["Coautoría", "Edición Dorada"],
     to: "/100-mujeres",
@@ -43,7 +43,7 @@ const CATALOG_ROUTES_SHOWCASE = [
     title: "Renuncia, Somos Recursos Humanos",
     description:
       "Conoce la obra publicada en Amazon y descubre los perfiles completos de sus 10 coautores especialistas en talento.",
-    image: "/assets/img/cm-organic-wave.jpg",
+    image: "/assets/img/cm-organic-wave.webp",
     imageAlt: "Grupo de especialistas conversando en sesión editorial de Mentes Maestras",
     tags: ["10 Coautores", "Amazon"],
     to: "/renuncia",
@@ -198,9 +198,13 @@ export function CatalogoPage() {
       {/* 2. BIBLIOTECA FILTRABLE */}
       <section
         id="biblioteca"
+        aria-labelledby="catalogo-grid-heading"
         className="bg-[#F7F5F0] py-20 text-[#161513] sm:py-24"
       >
         <div className="container mx-auto max-w-[1200px] px-5">
+          <h2 id="catalogo-grid-heading" className="sr-only">
+            Catálogo editorial filtrable de obras
+          </h2>
           {/* Toolbar arquitectónica */}
           <div className="mb-10 rounded-2xl border border-black/[0.08] bg-white p-5 sm:p-6">
             <div className="flex flex-col justify-between gap-4 border-b border-black/[0.08] pb-5 md:flex-row md:items-center">

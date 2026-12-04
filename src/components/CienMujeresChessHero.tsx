@@ -12,17 +12,17 @@ interface PortraitTile {
 
 const WOMEN_PORTRAITS: PortraitTile[] = [
   { src: "/assets/img/authors/victoria.jpg" },
-  { src: "/assets/img/women/mujer-1.jpg" },
+  { src: "/assets/img/women/mujer-1.webp" },
   { src: "/assets/img/authors/francia.jpg" },
-  { src: "/assets/img/women/mujer-2.jpg" },
+  { src: "/assets/img/women/mujer-2.webp" },
   { src: "/assets/img/authors/xiomara.jpg" },
-  { src: "/assets/img/women/mujer-3.jpg" },
+  { src: "/assets/img/women/mujer-3.webp" },
   { src: "/assets/img/authors/berenice.jpg" },
-  { src: "/assets/img/women/mujer-4.jpg" },
+  { src: "/assets/img/women/mujer-4.webp" },
   { src: "/assets/img/authors/rosy.jpg" },
-  { src: "/assets/img/women/mujer-5.jpg" },
+  { src: "/assets/img/women/mujer-5.webp" },
   { src: "/assets/img/authors/marisol.jpg" },
-  { src: "/assets/img/women/mujer-6.jpg" },
+  { src: "/assets/img/women/mujer-6.webp" },
   { src: "/assets/img/authors/luisa.jpg" },
 ];
 

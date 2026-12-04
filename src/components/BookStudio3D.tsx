@@ -120,7 +120,7 @@ export function BookStudio3D() {
                     placeholder="Ej. Sofía Martínez"
                     value={author}
                     onChange={(e) => setAuthor(e.target.value)}
-                    className="h-11 w-full rounded-lg border border-white/[0.1] bg-[#0C0B0A] px-3.5 text-sm text-[#F3F1EC] placeholder:text-[#7D7870] focus:border-[#FCF200] focus:outline-none"
+                    className="h-11 w-full rounded-lg border border-white/[0.1] bg-[#0C0B0A] px-3.5 text-sm text-[#F3F1EC] placeholder:text-[#9C968D] focus:border-[#FCF200] focus:outline-none"
                   />
                 </div>
 
@@ -135,7 +135,7 @@ export function BookStudio3D() {
                     placeholder="Ej. El Método que Transforma Equipos"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="h-11 w-full rounded-lg border border-white/[0.1] bg-[#0C0B0A] px-3.5 text-sm text-[#F3F1EC] placeholder:text-[#7D7870] focus:border-[#FCF200] focus:outline-none"
+                    className="h-11 w-full rounded-lg border border-white/[0.1] bg-[#0C0B0A] px-3.5 text-sm text-[#F3F1EC] placeholder:text-[#9C968D] focus:border-[#FCF200] focus:outline-none"
                   />
                 </div>
 
@@ -150,7 +150,7 @@ export function BookStudio3D() {
                     placeholder="Ej. Guía práctica para convertir experiencia en autoridad"
                     value={subtitle}
                     onChange={(e) => setSubtitle(e.target.value)}
-                    className="h-11 w-full rounded-lg border border-white/[0.1] bg-[#0C0B0A] px-3.5 text-sm text-[#F3F1EC] placeholder:text-[#7D7870] focus:border-[#FCF200] focus:outline-none"
+                    className="h-11 w-full rounded-lg border border-white/[0.1] bg-[#0C0B0A] px-3.5 text-sm text-[#F3F1EC] placeholder:text-[#9C968D] focus:border-[#FCF200] focus:outline-none"
                   />
                 </div>
 
@@ -245,7 +245,7 @@ export function BookStudio3D() {
               <div className="book-3d-pages" aria-hidden="true" />
             </motion.div>
             <div className="book-3d-shadow" aria-hidden="true" />
-            <span className="mt-3 font-mono text-xs text-[#7D7870]">
+            <span className="mt-3 font-mono text-xs text-[#9C968D]">
               Vista previa 3D interactiva en vivo
             </span>
           </div>

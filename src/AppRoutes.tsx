@@ -4,6 +4,7 @@ import { CartProvider } from "@/context/CartContext";
 import { QuizProvider } from "@/context/QuizContext";
 import { CienMujeresModalProvider } from "@/context/CienMujeresModalContext";
 import { Layout } from "@/components/Layout";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { HomePage } from "@/pages/HomePage";
 import { SelloEditorialPage } from "@/pages/SelloEditorialPage";
@@ -56,7 +57,8 @@ export function AppShell() {
         <QuizProvider>
           <CienMujeresModalProvider>
             <Layout>
-              <Routes>
+              <ErrorBoundary>
+                <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/sello-editorial" element={<SelloEditorialPage />} />
                 <Route path="/se-autor" element={<SeAutorPage />} />
@@ -100,7 +102,8 @@ export function AppShell() {
                 <Route path="/reembolsos.html" element={<Navigate to="/reembolsos" replace />} />
                 <Route path="/terminos.html" element={<Navigate to="/terminos" replace />} />
                 <Route path="*" element={<NotFoundPage />} />
-              </Routes>
+                </Routes>
+              </ErrorBoundary>
             </Layout>
           </CienMujeresModalProvider>
         </QuizProvider>

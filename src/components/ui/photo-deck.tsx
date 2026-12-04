@@ -14,6 +14,9 @@ import {
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
+
 /* ---------- odometer ---------- */
 
 function Reel({ digit, lh }: { digit: number; lh: number }) {
@@ -472,7 +475,7 @@ function InteractivePhotoDeck({
     setIndex((i) => (i - 1 + photos.length) % photos.length);
   }, [order, photos.length]);
 
-  React.useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!entering.current) return;
     entering.current = false;
     x.set(-520);

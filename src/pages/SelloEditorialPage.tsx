@@ -38,7 +38,7 @@ const SELLO_NOTCHED_CARDS = [
     title: "Estrategia de lanzamiento y autoridad",
     description:
       "Convertimos la salida de tu obra en una plataforma para conferencias, consultoría premium, medios y entrevistas.",
-    image: "/assets/img/impact-stage.jpg",
+    image: "/assets/img/impact-stage.webp",
     imageAlt: "Autor conferencista sosteniendo su libro bajo iluminación escénica",
     tags: ["Amazon", "Lanzamiento"],
     href: "#perfil-autor-sello",
@@ -263,16 +263,14 @@ export function SelloEditorialPage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActivePhaseId(phase.id)}
-                    className={`w-full rounded-xl border p-5 text-left transition-colors duration-150 ${
-                      active
-                        ? "border-[#FCF200]/65 bg-[#171615] text-[#F3F1EC]"
-                        : "border-white/[0.08] bg-[#141311] text-[#ABA69D] hover:border-white/[0.2]"
-                    }`}
+                    className={`w-full rounded-xl border p-5 text-left transition-colors duration-150 ${active
+                      ? "border-[#FCF200]/65 bg-[#171615] text-[#F3F1EC]"
+                      : "border-white/[0.08] bg-[#141311] text-[#ABA69D] hover:border-white/[0.2]"
+                      }`}
                   >
                     <span
-                      className={`font-mono text-xs font-medium ${
-                        active ? "text-[#FCF200]" : "text-[#7D7870]"
-                      }`}
+                      className={`font-mono text-xs font-medium ${active ? "text-[#FCF200]" : "text-[#9C968D]"
+                        }`}
                     >
                       Fase {phase.code} · {phase.duration}
                     </span>
@@ -285,7 +283,7 @@ export function SelloEditorialPage() {
             </div>
 
             <div className="rounded-2xl border border-white/[0.08] bg-[#171615] p-7 sm:p-10">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={currentPhase.id}
                   initial={prefersReduced ? false : { opacity: 0, y: 8 }}
@@ -302,7 +300,7 @@ export function SelloEditorialPage() {
                   <p className="mt-3 text-sm leading-relaxed text-[#ABA69D] sm:text-base">
                     {currentPhase.summary}
                   </p>
-                  <h4 className="mt-7 font-mono text-xs text-[#7D7870]">
+                  <h4 className="mt-7 font-mono text-xs text-[#9C968D]">
                     Entregables concretos
                   </h4>
                   <ul className="mt-3 space-y-2.5 text-sm text-[#F3F1EC]">

@@ -1,25 +1,15 @@
-import { useEffect } from "react";
+import { useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCienMujeresModal } from "@/context/CienMujeresModalContext";
 import { CienMujeresForm } from "@/components/CienMujeresForm";
+import { useDialogFocus } from "@/lib/useDialogFocus";
 
 export function CienMujeresModal() {
   const { isOpen, closeModal } = useCienMujeresModal();
   const prefersReduced = useReducedMotion();
+  const panelRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeModal();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [isOpen, closeModal]);
+  useDialogFocus(isOpen, panelRef, closeModal);
 
   return (
     <AnimatePresence>
@@ -36,6 +26,7 @@ export function CienMujeresModal() {
           className="fixed inset-0 z-[135] flex items-center justify-center bg-[#0C0B0A]/80 p-3 backdrop-blur-md sm:p-5"
         >
           <motion.div
+            ref={panelRef}
             initial={prefersReduced ? false : { opacity: 0, scale: 0.98, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, scale: 0.98, y: 8 }}

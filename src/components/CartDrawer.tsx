@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatMXN } from "@/lib/utils";
+import { useDialogFocus } from "@/lib/useDialogFocus";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
 export function CartDrawer() {
@@ -19,15 +20,9 @@ export function CartDrawer() {
   } = useCart();
 
   const prefersReduced = useReducedMotion();
+  const panelRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeDrawer();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, closeDrawer]);
+  useDialogFocus(isOpen, panelRef, closeDrawer);
 
   const hasUnpriced = resolvedItems.some(({ book }) => book.price <= 0 && !book.isFree);
   const displayTotal = hasUnpriced
@@ -51,6 +46,7 @@ export function CartDrawer() {
           className="fixed inset-0 z-[130] flex justify-end bg-[#0C0B0A]/65 backdrop-blur-sm"
         >
           <motion.aside
+            ref={panelRef}
             initial={prefersReduced ? false : { x: "100%" }}
             animate={{ x: 0 }}
             exit={prefersReduced ? undefined : { x: "100%" }}

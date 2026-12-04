@@ -7,7 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function waLink(message: string): string {
-  return `https://api.whatsapp.com/send?phone=+${MM_DATA.contact.whatsappPhone}&text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${MM_DATA.contact.whatsappPhone}?text=${encodeURIComponent(message)}`;
 }
 
 export function validEmail(email: string): boolean {
