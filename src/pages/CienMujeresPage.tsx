@@ -3,7 +3,7 @@ import { Check, ShieldCheck, X } from "lucide-react";
 import { MM_DATA, type FaqItem } from "@/data/editorialData";
 import { useCienMujeresModal } from "@/context/CienMujeresModalContext";
 import { waLink } from "@/lib/utils";
-import { CienMujeresChessHero } from "@/components/CienMujeresChessHero";
+import { CienMujeresHero } from "@/components/CienMujeresHero";
 import { AUTHOR_BADGE_META } from "@/components/CoauthorGallery";
 import { CodigoCienLeadMagnet } from "@/components/CodigoCienLeadMagnet";
 import { FaqSection } from "@/components/FaqSection";
@@ -199,8 +199,8 @@ export function CienMujeresPage() {
 
   return (
     <>
-      {/* 1. HERO AJEDREZ NEUTRO + TOQUES DORADOS DE ÉLITE */}
-      <CienMujeresChessHero />
+      {/* 1. HERO MURO DE AUTORIDAD DUOTONO CON COAUTORAS Y CUPOS ABIERTOS */}
+      <CienMujeresHero />
 
       {/* 2. LEAD MAGNET REAL: CÓDIGO CIEN (PDF DESCARGABLE) */}
       <CodigoCienLeadMagnet />

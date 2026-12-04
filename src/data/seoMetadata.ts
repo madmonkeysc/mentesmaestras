@@ -546,12 +546,12 @@ export function getJsonLdForPath(pathname: string): Record<string, unknown> {
         ...buildPersonNode(coauthor),
         ...(coauthor.chapterTitle
           ? {
-              subjectOf: {
-                "@type": "Chapter",
-                name: coauthor.chapterTitle,
-                description: coauthor.chapterSummary,
-              },
-            }
+            subjectOf: {
+              "@type": "Chapter",
+              name: coauthor.chapterTitle,
+              description: coauthor.chapterSummary,
+            },
+          }
           : {}),
       })),
       offers: {
